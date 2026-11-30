@@ -408,5 +408,216 @@ window.IWANT_PROJECTS = [
     "devText": "共通テスト地理を、\n資料の型から解く。",
     "devNote": "地理マスター / 開発中",
     "group": "dev"
+  },
+  {
+    "name": "kairan",
+    "category": "PHOTO / IN REVIEW",
+    "label": "12 / PHOTO",
+    "copy": "招待した友だちだけのグループで、1枚の写真を順番にまわす。\n落書きを重ねて、1枚を仕上げる。",
+    "note": "iPhone / iOS 17以降・App Storeでは未公開",
+    "headline": "写真をまわして、\n落書きを重ねる。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "友だちを呼ぶ",
+        "招待カード・リンク・QRで呼べます。グループは16人まで。"
+      ],
+      [
+        "登録はいらない",
+        "会員登録やパスワードは不要。iCloudにサインインして使います。"
+      ]
+    ],
+    "url": "",
+    "support": "https://ottub.github.io/kairan/support.html",
+    "version": "IN DEVELOPMENT",
+    "state": "公開準備中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "遊ぶ",
+    "field": "写真の回覧板",
+    "devText": "写真をまわして、\n落書きを重ねる。",
+    "devNote": "kairan / 公開準備中",
+    "group": "dev"
+  },
+  {
+    "name": "日本史マスター",
+    "category": "HISTORY / IN DEVELOPMENT",
+    "label": "13 / HISTORY",
+    "copy": "共通テストの日本史を、本番と同じ紙面の冊子で解く。\n大問1つ分を、1冊ずつ。",
+    "note": "App Storeでは未公開",
+    "headline": "共通テスト日本史を、\n大問ごとに解く。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "大問別演習",
+        "本番の大問1つ分（5問15点）を、1冊ずつ解けます。"
+      ]
+    ],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "学ぶ",
+    "field": "高校日本史",
+    "devText": "共通テスト日本史を、\n大問ごとに解く。",
+    "devNote": "日本史マスター / 開発中",
+    "group": "dev"
+  },
+  {
+    "name": "中学理科マスター",
+    "category": "SCIENCE / IN DEVELOPMENT",
+    "label": "14 / SCIENCE",
+    "copy": "中学1〜3年の理科を、物理・化学・生物・地学の4分野で。\n高校入試の対策まで。",
+    "note": "App Storeでは未公開",
+    "headline": "中学理科を、\n読んで、解いて、動かして。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "読む・解く",
+        "章ごとに、講義を読んで問題を解けます。"
+      ],
+      [
+        "3Dで見る",
+        "指で回したり動かしたりして確かめられます。"
+      ]
+    ],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "学ぶ",
+    "field": "中学理科",
+    "devText": "中学理科を、\n読んで、解いて、動かして。",
+    "devNote": "中学理科マスター / 開発中",
+    "group": "dev"
+  },
+  {
+    "name": "政治経済マスター",
+    "category": "CIVICS / IN DEVELOPMENT",
+    "label": "15 / CIVICS",
+    "copy": "共通テスト「公共，政治・経済」の対策教材。",
+    "note": "App Storeでは未公開",
+    "headline": "共通テストの、\n公共，政治・経済へ。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "学ぶ",
+    "field": "公共，政治・経済",
+    "devText": "共通テストの、\n公共，政治・経済へ。",
+    "devNote": "政治経済マスター / 開発中",
+    "group": "dev"
+  },
+  {
+    "name": "硬筆のけいこ",
+    "category": "HANDWRITING / IN DEVELOPMENT",
+    "label": "16 / HANDWRITING",
+    "copy": "Apple Pencilで、硬筆（ペン字）を練習する。\n普段書く字を、少しきれいに。",
+    "note": "iPad / App Storeでは未公開",
+    "headline": "普段の字を、\n少しきれいに。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "手本と見比べる",
+        "手本の筆順を見て書き、書いた字を手本と見比べます。"
+      ],
+      [
+        "縦書きから",
+        "原稿用紙の紙面で、カタカナ46字から練習できます。"
+      ]
+    ],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "学ぶ",
+    "field": "ペン字",
+    "devText": "普段の字を、\n少しきれいに。",
+    "devNote": "硬筆のけいこ / 開発中",
+    "group": "dev"
+  },
+  {
+    "name": "とこしえ",
+    "category": "GAME / IN DEVELOPMENT",
+    "label": "17 / CITY",
+    "copy": "日本の街を舞台に、市長として都市を育てる。\n財政と住民の要望を見ながら、街をつくる。",
+    "note": "App Storeでは未公開",
+    "headline": "街を育てる、\n市長になる。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "舞台を選ぶ",
+        "夕張・広島・長野など、5つの都市から選べます。"
+      ],
+      [
+        "年表と図鑑",
+        "街の歩みと建物を、年表と図鑑で振り返れます。"
+      ]
+    ],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "遊ぶ",
+    "field": "都市育成",
+    "devText": "街を育てる、\n市長になる。",
+    "devNote": "とこしえ / 開発中",
+    "group": "dev"
+  },
+  {
+    "name": "星章戦記",
+    "category": "GAME / IN DEVELOPMENT",
+    "label": "18 / TACTICS",
+    "copy": "騎士たちを率いて戦う、3Dのシミュレーションゲーム。\nマス目の戦場で、仲間を動かして戦う。",
+    "note": "App Storeでは未公開",
+    "headline": "仲間を動かし、\n戦場を進む。",
+    "icon": "",
+    "screen": "",
+    "screenAlt": "",
+    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "features": [
+      [
+        "マス目の戦場",
+        "草原・村・砦のある盤の上で、仲間を動かして戦います。"
+      ],
+      [
+        "仲間が育つ",
+        "戦うと経験値を得て、レベルが上がります。"
+      ]
+    ],
+    "url": "",
+    "support": "",
+    "version": "IN DEVELOPMENT",
+    "state": "開発中",
+    "price": "開発中のため、内容は変更される場合があります。",
+    "kind": "遊ぶ",
+    "field": "シミュレーションゲーム",
+    "devText": "仲間を動かし、\n戦場を進む。",
+    "devNote": "星章戦記 / 開発中",
+    "group": "dev"
   }
 ];
