@@ -19,7 +19,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "範囲に合わせて",
-        "数学I・A・II・B・C・IIIの幅広い単元と、共通テスト形式の教材59冊を演習。"
+        "数学I・A・II・B・C・IIIの幅広い単元と、共通テスト形式の単元別教材（全15分野）を演習。"
       ],
       [
         "難しさを選んで",
@@ -32,7 +32,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418",
     "support": "https://ottub.github.io/sugoku/support.html",
-    "version": "v2.3.0",
+    "version": "v2.4.0",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金・広告あり",
     "kind": "学ぶ",
@@ -69,7 +69,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E7%89%A9%E7%90%86%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6796362607",
     "support": "https://ottub.github.io/physics/support.html",
-    "version": "v2.2.0",
+    "version": "v2.3.0",
     "state": "App Storeで公開中",
     "price": "無料 / 広告・アプリ内課金なし",
     "kind": "学ぶ",
@@ -96,7 +96,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "解いて身につける",
-        "全1,110問。図表を使った問題も収録。"
+        "全2,936問。教科書レベルと共通テストレベルを切り替えて練習できます。"
       ],
       [
         "続ける仕組み",
@@ -109,7 +109,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E5%8C%96%E5%AD%A6%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6788745347",
     "support": "https://ottub.github.io/chemistry/support.html",
-    "version": "v2.2.0",
+    "version": "v2.4.0",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金あり（化学マスター Pro 買い切り500円）",
     "kind": "学ぶ",
@@ -145,7 +145,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E7%94%9F%E7%89%A9%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6796595184",
     "support": "https://ottub.github.io/biology/support.html",
-    "version": "v2.1.3",
+    "version": "v2.1.4",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金あり（生物マスター Pro 買い切り500円）・広告なし",
     "kind": "学ぶ",
@@ -181,7 +181,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E5%8F%A4%E6%96%87%E8%94%B5/id6811652501",
     "support": "https://ottub.github.io/kobun-zo-site/support.html",
-    "version": "v1.0.1",
+    "version": "v1.0.2",
     "state": "App Storeで公開中",
     "price": "無料・広告あり / アプリ内課金あり（広告非表示 買い切り300円）",
     "kind": "学ぶ",
@@ -213,12 +213,12 @@ window.IWANT_PROJECTS = [
       ],
       [
         "模試で解く",
-        "リーディング40題・リスニング30題の大問別演習と通し模試。"
+        "リーディング56題・リスニング30題の演習と、各7回の通し模試。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E8%8B%B1%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6816360716",
     "support": "https://ottub.github.io/englishmaster/support.html",
-    "version": "v1.1",
+    "version": "v1.2.1",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金あり（有料版・買い切り）・広告あり",
     "kind": "学ぶ",
@@ -255,9 +255,9 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5-%E4%B8%AD%E5%AD%A6/id6821298365",
     "support": "https://ottub.github.io/sugoku-junior/support.html",
-    "version": "v1.0.2",
+    "version": "v1.1.0",
     "state": "App Storeで公開中",
-    "price": "無料 / アプリ内課金あり（買い切りプレミアム）・広告なし",
+    "price": "無料・広告あり / アプリ内課金あり（買い切りプレミアムで広告非表示）",
     "kind": "学ぶ",
     "field": "中学数学",
     "devText": "",
@@ -270,7 +270,7 @@ window.IWANT_PROJECTS = [
     "category": "INFORMATICS / LEARNING",
     "label": "08 / INFORMATICS",
     "copy": "情報Ⅰの講義・単元演習・大問型セットから、60分の共通テスト模試まで。\nプログラムとデータ分析も、手を動かして確かめられます。",
-    "note": "iPhone / iOS 18.0以降",
+    "note": "iPhone・iPad / iOS 18.0以降",
     "headline": "情報Ⅰを、\n講義から模試まで。",
     "icon": "assets/informatics-icon.png",
     "screen": "assets/informatics-screen.png",
@@ -296,9 +296,9 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E6%83%85%E5%A0%B1%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6818530141",
     "support": "https://ottub.github.io/informatics/support.html",
-    "version": "v1.1.0",
+    "version": "v1.1.1",
     "state": "App Storeで公開中",
-    "price": "無料 / アプリ内課金・広告なし",
+    "price": "無料・広告あり / アプリ内課金あり（有料版・買い切り）",
     "kind": "学ぶ",
     "field": "情報Ⅰ",
     "devText": "",
@@ -332,7 +332,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E3%82%AB%E3%83%86%E3%82%AD/id6789912177",
     "support": "https://ottub.github.io/kateki-site/support.html",
-    "version": "v1.2.7",
+    "version": "v1.2.8",
     "state": "App Storeで公開中",
     "price": "無料（無料プランは先生側の画面に広告あり） / アプリ内課金あり（買い切り3,000円・月額1,980円・年額19,000円）",
     "kind": "教える",
