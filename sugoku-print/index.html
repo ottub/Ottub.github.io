@@ -29,6 +29,10 @@ body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","S
 .side summary .n { margin-left:auto; color:var(--muted); font-weight:500; font-size:12px; }
 .side summary:hover { background:var(--soft); }
 .side details.cur > summary { color:var(--accent); }
+.mode { display:flex; gap:2px; padding:3px; margin:0 0 6px; background:#DDE0E5; border-radius:9px; }
+.mode button { flex:1; font:inherit; font-size:13px; font-weight:600; border:0; background:transparent; color:var(--muted); padding:6px 4px; border-radius:7px; cursor:pointer; }
+.mode button[aria-pressed=true] { background:var(--paper); color:var(--fg); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.mode button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .side ul { list-style:none; margin:0 0 6px; padding:0 0 0 22px; }
 .side li a { display:block; padding:5px 10px; border-radius:7px; font-size:14px; color:var(--fg); text-decoration:none; line-height:1.4; }
 .side li a:hover { background:var(--soft); }
@@ -73,27 +77,39 @@ const LEC = {};
 DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => { LEC[l.id] = { ...l, book: b.name }; })));
 const side = document.querySelector('.side'), main = document.querySelector('main');
 const card = l => `<article class="card"><img loading="lazy" src="thumbs/${l.id}.png" alt="${l.t}の問題プリントの1枚目"><div class="meta"><span class="no">${l.book} ${l.no}</span><h3 class="t">${l.t}</h3><div class="btns"><a class="dl q" href="${view(l.id, 'problems')}">問題</a><a class="dl a" href="${view(l.id, 'answers')}">解答</a></div></div></article>`;
-side.innerHTML = COURSES.map((c, ci) => {
-  const n = new Set(c.u.flatMap(u => u.l)).size;
-  return `<details data-ci="${ci}"><summary>${c.name}<span class="n">${n}</span></summary><ul>${c.u.map((u, ui) => `<li><a href="#c${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
-}).join('');
-let cur = -1;
+const MODES = [
+  { key: 'c', label: '数学I〜C', groups: COURSES },
+  { key: 'b', label: '講義の順', groups: DATA.map(b => ({ name: b.name, u: b.c.map(c => ({ t: c.t, l: c.l.map(l => l.id) })) })) },
+];
+let mode = -1, cur = -1;
+function buildSide(mi) {
+  mode = mi; cur = -1;
+  const M = MODES[mi];
+  side.innerHTML = `<div class="mode" role="group" aria-label="並び">${MODES.map((x, i) => `<button type="button" data-mi="${i}" aria-pressed="${i === mi}">${x.label}</button>`).join('')}</div>` +
+    M.groups.map((g, ci) => {
+      const n = new Set(g.u.flatMap(u => u.l)).size;
+      return `<details data-ci="${ci}"><summary>${g.name}<span class="n">${n}</span></summary><ul>${g.u.map((u, ui) => `<li><a href="#${M.key}${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
+    }).join('');
+}
 function show(ci, ui) {
+  const M = MODES[mode];
   if (ci !== cur) {
     cur = ci;
-    const c = COURSES[ci];
-    main.innerHTML = `<h1 class="course">${c.name}</h1>` + c.u.map((u, i) =>
-      `<h2 class="chap" id="c${ci}-u${i}"><small>${i + 1}</small>${u.t}</h2><div class="grid">${u.l.map(id => card(LEC[id])).join('')}</div>`).join('');
+    const g = M.groups[ci];
+    main.innerHTML = `<h1 class="course">${g.name}</h1>` + g.u.map((u, i) =>
+      `<h2 class="chap" id="${M.key}${ci}-u${i}"><small>${M.key === 'b' ? `第${i + 1}章` : i + 1}</small>${u.t}</h2><div class="grid">${u.l.map(id => card(LEC[id])).join('')}</div>`).join('');
     side.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
   }
   side.querySelector(`details[data-ci="${ci}"]`).open = true;
   side.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', +a.dataset.ci === ci && +a.dataset.ui === ui));
-  const hash = ui == null ? `#c${ci}` : `#c${ci}-u${ui}`;
+  const hash = ui == null ? `#${M.key}${ci}` : `#${M.key}${ci}-u${ui}`;
   history.replaceState(null, '', hash);
   try { sessionStorage.setItem('sugoku-print-hash', hash); } catch (e) {}
-  if (ui != null) document.getElementById(`c${ci}-u${ui}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (ui != null) document.getElementById(`${M.key}${ci}-u${ui}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 side.addEventListener('click', e => {
+  const b = e.target.closest('.mode button');
+  if (b) { if (+b.dataset.mi !== mode) { buildSide(+b.dataset.mi); show(0, null); } return; }
   const a = e.target.closest('li a');
   if (a) { e.preventDefault(); show(+a.dataset.ci, +a.dataset.ui); return; }
   const s = e.target.closest('summary');
@@ -101,9 +117,11 @@ side.addEventListener('click', e => {
 });
 let saved = '';
 try { saved = sessionStorage.getItem('sugoku-print-hash') || ''; } catch (e) {}
-const m = (location.hash || saved).match(/^#c(\d+)(?:-u(\d+))?$/);
-const ci0 = m && COURSES[+m[1]] ? +m[1] : 0;
-show(ci0, m && m[2] != null && COURSES[ci0].u[+m[2]] ? +m[2] : null);
+const m = (location.hash || saved).match(/^#([cb])(\d+)(?:-u(\d+))?$/);
+const mi0 = m ? MODES.findIndex(x => x.key === m[1]) : 0;
+buildSide(mi0);
+const G = MODES[mi0].groups, ci0 = m && G[+m[2]] ? +m[2] : 0;
+show(ci0, m && m[3] != null && G[ci0].u[+m[3]] ? +m[3] : null);
 </script>
 </body>
 </html>
