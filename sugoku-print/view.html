@@ -16,7 +16,7 @@ header { position:sticky; top:0; z-index:1; background:rgba(236,238,241,.94); ba
 .back:hover { color:var(--fg); }
 .ttl { flex:1; min-width:180px; }
 .ttl .no { display:block; color:var(--muted); font-size:12px; }
-.ttl h1 { margin:0; font-size:17px; line-height:1.35; }
+.ttl h1 { margin:0; font-size:17px; line-height:1.35; text-wrap:balance; }
 .seg { display:flex; gap:2px; padding:3px; background:#DDE0E5; border-radius:10px; }
 .seg a { text-decoration:none; font-size:14px; font-weight:600; padding:6px 16px; border-radius:8px; color:var(--muted); }
 .seg a[aria-current=page] { background:var(--paper); color:var(--fg); box-shadow:0 1px 3px rgba(0,0,0,.12); }
@@ -61,6 +61,7 @@ if (!hit) {
   const save = document.querySelector('.save');
   save.href = `pdf/${l.id}-${k}.pdf`;
   save.setAttribute('download', `数極_${b.name}${l.no}_${l.t}_${KIND[k]}.pdf`);
+  save.lastChild.textContent = `${KIND[k]}の PDF を保存`;
   const img = new Image();
   img.className = 'sheet';
   img.src = `pages/${l.id}-${k}.webp`;

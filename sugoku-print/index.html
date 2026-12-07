@@ -14,6 +14,7 @@ body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","S
 .hero h1 { margin:0; font-size:30px; letter-spacing:.04em; }
 .hero .bar { width:96px; height:4px; border-radius:2px; background:var(--accent); margin:12px auto 0; }
 .hero p { margin:12px auto 0; color:var(--muted); max-width:560px; font-size:15px; }
+.hero p .ib { display:inline-block; }
 .hero p a { color:var(--accent); }
 .facts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
 .facts span { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 12px; font-size:13px; color:var(--muted); }
@@ -33,6 +34,7 @@ body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","S
 .mode button { flex:1; font:inherit; font-size:13px; font-weight:600; border:0; background:transparent; color:var(--muted); padding:6px 4px; border-radius:7px; cursor:pointer; }
 .mode button[aria-pressed=true] { background:var(--paper); color:var(--fg); box-shadow:0 1px 3px rgba(0,0,0,.12); }
 .mode button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.side .note { margin:6px 8px 4px; font-size:12px; line-height:1.5; color:var(--muted); }
 .side ul { list-style:none; margin:0 0 6px; padding:0 0 0 22px; }
 .side li a { display:block; padding:5px 10px; border-radius:7px; font-size:14px; color:var(--fg); text-decoration:none; line-height:1.4; }
 .side li a:hover { background:var(--soft); }
@@ -43,10 +45,12 @@ main { min-width:0; padding:0 0 20px; }
 .chap small { color:var(--accent); font-size:14px; margin-right:8px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; }
 .card { background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
-.card img { width:100%; aspect-ratio:210/150; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); display:block; background:#fff; }
+.card .th { position:relative; border-bottom:1px solid var(--line); }
+.card .th::after { content:""; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(rgba(255,255,255,0), #fff 92%); pointer-events:none; }
+.card img { width:100%; aspect-ratio:210/150; object-fit:cover; object-position:top; display:block; background:#fff; }
 .card .meta { padding:10px 12px 12px; display:flex; flex-direction:column; gap:8px; flex:1; }
 .card .no { color:var(--muted); font-size:12px; }
-.card .t { font-weight:600; font-size:15px; line-height:1.4; flex:1; margin:0; }
+.card .t { font-weight:600; font-size:15px; line-height:1.4; flex:1; margin:0; text-wrap:balance; }
 .card .btns { display:flex; gap:6px; }
 .dl { flex:1; display:flex; justify-content:center; text-decoration:none; font-size:13px; font-weight:600; border-radius:8px; padding:6px 10px; }
 .dl.q { background:var(--accent); color:#fff; }
@@ -61,7 +65,7 @@ footer a { color:inherit; }
 <div class="hero">
   <h1>数極 学習プリント</h1>
   <div class="bar"></div>
-  <p>アプリ「<a href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer">数極</a>」の講義に沿った、教科書レベルの練習問題です。A4 で印刷でき、問題と解答の2枚が組になっています。</p>
+  <p><span class="ib">アプリ「<a href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer">数極</a>」の講義に沿った、</span><span class="ib">教科書レベルの練習問題です。</span><span class="ib">A4 で印刷でき、</span><span class="ib">問題と解答の2枚が組になっています。</span></p>
   <div class="facts"><span>115講義</span><span>無料・広告なし</span><span>授業・家庭学習に自由に印刷できます</span></div>
 </div>
 <div class="wrap">
@@ -76,7 +80,7 @@ const COURSES = [{"name": "数学I", "u": [{"t": "数と式", "l": ["dai01-1", "
 const LEC = {};
 DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => { LEC[l.id] = { ...l, book: b.name }; })));
 const side = document.querySelector('.side'), main = document.querySelector('main');
-const card = l => `<article class="card"><img loading="lazy" src="thumbs/${l.id}.png" alt="${l.t}の問題プリントの1枚目"><div class="meta"><span class="no">${l.book} ${l.no}</span><h3 class="t">${l.t}</h3><div class="btns"><a class="dl q" href="${view(l.id, 'problems')}">問題</a><a class="dl a" href="${view(l.id, 'answers')}">解答</a></div></div></article>`;
+const card = l => `<article class="card"><div class="th"><img loading="lazy" src="thumbs/${l.id}.png" alt="${l.t}の問題プリントの1枚目"></div><div class="meta"><span class="no">${l.book} ${l.no}</span><h3 class="t">${l.t}</h3><div class="btns"><a class="dl q" href="${view(l.id, 'problems')}">問題</a><a class="dl a" href="${view(l.id, 'answers')}">解答</a></div></div></article>`;
 const MODES = [
   { key: 'c', label: '数学I〜C', groups: COURSES },
   { key: 'b', label: '講義の順', groups: DATA.map(b => ({ name: b.name, u: b.c.map(c => ({ t: c.t, l: c.l.map(l => l.id) })) })) },
@@ -89,8 +93,19 @@ function buildSide(mi) {
     M.groups.map((g, ci) => {
       const n = new Set(g.u.flatMap(u => u.l)).size;
       return `<details data-ci="${ci}"><summary>${g.name}<span class="n">${n}</span></summary><ul>${g.u.map((u, ui) => `<li><a href="#${M.key}${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
-    }).join('');
+    }).join('') + (M.key === 'c' ? '<p class="note">2つの科目にまたがる講義は両方の科目に入れているため、数の合計は115より多くなります。</p>' : '');
 }
+function mark(ci, ui) {
+  side.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', +a.dataset.ci === ci && +a.dataset.ui === ui));
+}
+let lock = 0;
+addEventListener('scroll', () => {
+  if (Date.now() < lock) return;
+  const hs = [...main.querySelectorAll('.chap')];
+  let ui = 0;
+  hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) ui = i; });
+  if (cur >= 0) mark(cur, ui);
+}, { passive: true });
 function show(ci, ui) {
   const M = MODES[mode];
   if (ci !== cur) {
@@ -101,10 +116,11 @@ function show(ci, ui) {
     side.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
   }
   side.querySelector(`details[data-ci="${ci}"]`).open = true;
-  side.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', +a.dataset.ci === ci && +a.dataset.ui === ui));
+  mark(ci, ui == null ? 0 : ui);
   const hash = ui == null ? `#${M.key}${ci}` : `#${M.key}${ci}-u${ui}`;
   history.replaceState(null, '', hash);
   try { sessionStorage.setItem('sugoku-print-hash', hash); } catch (e) {}
+  if (ui != null) lock = Date.now() + 900;
   if (ui != null) document.getElementById(`${M.key}${ci}-u${ui}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 side.addEventListener('click', e => {
