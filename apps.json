@@ -7,7 +7,9 @@
       "field": "高校数学",
       "copy": "高校数学を、単元ごとの演習と「極位戦」で。",
       "icon": "https://ottub.github.io/assets/sugoku-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6788627418"
+      "url": "https://apps.apple.com/jp/app/id6788627418",
+      "headline": "解く。競う。\n数学が、面白くなる。",
+      "screen": "https://ottub.github.io/assets/sugoku-screen.png"
     },
     {
       "id": "6796362607",
@@ -15,7 +17,9 @@
       "field": "高校物理",
       "copy": "高校物理を、図解・アニメーション・実験で。",
       "icon": "https://ottub.github.io/assets/physics-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6796362607"
+      "url": "https://apps.apple.com/jp/app/id6796362607",
+      "headline": "公式の向こうで、\n何が起きている？",
+      "screen": "https://ottub.github.io/assets/physics-screen.png"
     },
     {
       "id": "6788745347",
@@ -23,7 +27,9 @@
       "field": "高校化学",
       "copy": "高校化学の9章48分野を、ひとつのアプリで。",
       "icon": "https://ottub.github.io/assets/chemistry-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6788745347"
+      "url": "https://apps.apple.com/jp/app/id6788745347",
+      "headline": "化学基礎から、\n高分子まで。",
+      "screen": "https://ottub.github.io/assets/chemistry-screen.png"
     },
     {
       "id": "6796595184",
@@ -31,7 +37,9 @@
       "field": "高校生物",
       "copy": "生物基礎と生物を、問題集・講義・3D・バーチャル実験で。",
       "icon": "https://ottub.github.io/assets/biology-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6796595184"
+      "url": "https://apps.apple.com/jp/app/id6796595184",
+      "headline": "図で読み、\n実験で確かめる。",
+      "screen": "https://ottub.github.io/assets/biology-screen.png"
     },
     {
       "id": "6811652501",
@@ -39,7 +47,9 @@
       "field": "高校国語",
       "copy": "古文9作品を、読んで、声に出して、解いて。",
       "icon": "https://ottub.github.io/assets/kobunzo-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6811652501"
+      "url": "https://apps.apple.com/jp/app/id6811652501",
+      "headline": "古文を、\n縦書きで読む。",
+      "screen": "https://ottub.github.io/assets/kobunzo-screen.jpg"
     },
     {
       "id": "6816360716",
@@ -47,7 +57,9 @@
       "field": "英語学習",
       "copy": "英単語・イディオム・文法から、共通テストのリーディング・リスニングまで。",
       "icon": "https://ottub.github.io/assets/english-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6816360716"
+      "url": "https://apps.apple.com/jp/app/id6816360716",
+      "headline": "英語の基礎から、\n共通テストへ。",
+      "screen": "https://ottub.github.io/assets/english-screen.png"
     },
     {
       "id": "6821298365",
@@ -55,7 +67,9 @@
       "field": "中学数学",
       "copy": "中学1〜3年の数学を、単元と難易度を選んで練習。",
       "icon": "https://ottub.github.io/assets/junior-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6821298365"
+      "url": "https://apps.apple.com/jp/app/id6821298365",
+      "headline": "中学数学を、\n自分のペースで。",
+      "screen": "https://ottub.github.io/assets/junior-screen.png"
     },
     {
       "id": "6818530141",
@@ -63,7 +77,9 @@
       "field": "情報Ⅰ",
       "copy": "情報Ⅰの講義・単元演習・大問型セットから、60分の共通テスト模試まで。",
       "icon": "https://ottub.github.io/assets/informatics-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6818530141"
+      "url": "https://apps.apple.com/jp/app/id6818530141",
+      "headline": "情報Ⅰを、\n講義から模試まで。",
+      "screen": "https://ottub.github.io/assets/informatics-screen.png"
     },
     {
       "id": "6789912177",
@@ -71,7 +87,9 @@
       "field": "指導管理",
       "copy": "家庭教師のための指導管理アプリ。",
       "icon": "https://ottub.github.io/assets/kateki-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6789912177"
+      "url": "https://apps.apple.com/jp/app/id6789912177",
+      "headline": "指導の予定も、\n月謝の計算も。",
+      "screen": "https://ottub.github.io/assets/kateki-screen.png"
     },
     {
       "id": "6832473283",
@@ -79,7 +97,9 @@
       "field": "高校国語",
       "copy": "共通テストの国語を、本番と同じ紙面の冊子で解く。",
       "icon": "https://ottub.github.io/assets/kokugo-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6832473283"
+      "url": "https://apps.apple.com/jp/app/id6832473283",
+      "headline": "共通テスト国語を、\n本番と同じ紙面で。",
+      "screen": "https://ottub.github.io/assets/kokugo-screen.png"
     },
     {
       "id": "6832506499",
@@ -87,7 +107,9 @@
       "field": "写真の回覧板",
       "copy": "招待した友だちだけのグループで、1枚の写真を順番にまわす。",
       "icon": "https://ottub.github.io/assets/kairan-icon.png",
-      "url": "https://apps.apple.com/jp/app/id6832506499"
+      "url": "https://apps.apple.com/jp/app/id6832506499",
+      "headline": "写真をまわして、\n落書きを重ねる。",
+      "screen": "https://ottub.github.io/assets/kairan-screen.png"
     }
   ]
 }
