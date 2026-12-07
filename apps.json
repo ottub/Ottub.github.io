@@ -80,6 +80,14 @@
       "copy": "共通テストの国語を、本番と同じ紙面の冊子で解く。",
       "icon": "https://ottub.github.io/assets/kokugo-icon.png",
       "url": "https://apps.apple.com/jp/app/id6832473283"
+    },
+    {
+      "id": "6832506499",
+      "name": "kairan",
+      "field": "写真の回覧板",
+      "copy": "招待した友だちだけのグループで、1枚の写真を順番にまわす。",
+      "icon": "https://ottub.github.io/assets/kairan-icon.png",
+      "url": "https://apps.apple.com/jp/app/id6832506499"
     }
   ]
 }
