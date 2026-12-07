@@ -18,9 +18,20 @@ body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","S
 .hero p a { color:var(--accent); }
 .facts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
 .facts span { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 12px; font-size:13px; color:var(--muted); }
-.dl:focus-visible, .side summary:focus-visible, .side a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.dl:focus-visible, .side summary:focus-visible, .side a:focus-visible, .m-nav button:focus-visible, .search-clear:focus-visible, .clear-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.m-search, .m-nav, .m-note { display:none; }
 .wrap { max-width:1240px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:220px 1fr; gap:28px; align-items:start; }
 .side { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:8px; }
+.side-search { position:relative; display:flex; align-items:center; background:var(--soft); border:1px solid var(--line); border-radius:9px; padding:0 8px; margin:0 0 8px; }
+.side-search:focus-within, .search-box:focus-within { background:var(--paper); border-color:var(--accent); box-shadow:0 0 0 2px rgba(210,59,30,.15); }
+.side-search svg { width:15px; height:15px; color:var(--muted); flex:0 0 auto; }
+.side-search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:13px; color:var(--fg); padding:7px 6px; outline:none; }
+.lec-search::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+.search-clear { display:none; border:0; background:#DDE0E5; color:var(--muted); width:20px; height:20px; border-radius:999px; font:inherit; font-size:13px; line-height:1; padding:0; cursor:pointer; align-items:center; justify-content:center; flex:0 0 auto; }
+.search-clear.show { display:inline-flex; }
+.search-clear:hover { color:var(--fg); }
+.side-body.dimmed { opacity:.55; transition:opacity .15s; }
+.side-body.dimmed:hover { opacity:1; }
 .side details { border-radius:9px; }
 .side details + details { margin-top:2px; }
 .side summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:8px; font-weight:700; font-size:15px; }
@@ -40,6 +51,13 @@ body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","S
 .side li a:hover { background:var(--soft); }
 .side li a[aria-current=true] { background:#FBEAE6; color:var(--accent); font-weight:600; }
 main { min-width:0; padding:0 0 20px; }
+.search-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:4px 0 14px; }
+.search-head h1 { margin:0; font-size:20px; }
+.search-head .cnt { font-size:14px; font-weight:500; color:var(--muted); margin-left:8px; }
+.clear-btn { font:inherit; font-size:13px; font-weight:600; color:var(--fg); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:5px 12px; cursor:pointer; }
+.clear-btn:hover { background:var(--soft); }
+.empty { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:28px 20px; text-align:center; }
+.empty p { margin:0 0 14px; font-size:14px; color:var(--muted); }
 .course { margin:4px 0 0; font-size:24px; }
 .chap { margin:22px 0 10px; font-size:18px; scroll-margin-top:16px; }
 .chap small { color:var(--accent); font-size:14px; margin-right:8px; }
@@ -52,11 +70,48 @@ main { min-width:0; padding:0 0 20px; }
 .card .no { color:var(--muted); font-size:12px; }
 .card .t { font-weight:600; font-size:15px; line-height:1.4; flex:1; margin:0; text-wrap:balance; }
 .card .btns { display:flex; gap:6px; }
-.dl { flex:1; display:flex; justify-content:center; text-decoration:none; font-size:13px; font-weight:600; border-radius:8px; padding:6px 10px; }
-.dl.q { background:var(--accent); color:#fff; }
-.dl.a { border:1px solid var(--accent); color:var(--accent); background:var(--paper); }
-@media (max-width:820px) { .wrap { grid-template-columns:1fr; gap:16px; } .side { position:static; max-height:none; } .side ul { display:flex; flex-wrap:wrap; gap:4px; padding:0 4px 4px 22px; } .side li a { border:1px solid var(--line); } }
-@media (max-width:480px) { .grid { grid-template-columns:1fr 1fr; gap:10px; } }
+.dl { flex:1; display:flex; justify-content:center; text-decoration:none; font-size:13px; font-weight:600; border-radius:8px; padding:6px 10px; transition:background-color .15s, border-color .15s, color .15s; }
+.dl.q { background:#2C3038; color:#fff; }
+.dl.q:hover { background:#1A1A1D; }
+.dl.a { border:1px solid var(--line); color:#3B4048; background:var(--paper); }
+.dl.a:hover { background:var(--soft); border-color:#9DA3AC; color:var(--fg); }
+@media (max-width:820px) {
+  .hero { padding:16px 16px 10px; }
+  .hero h1 { font-size:22px; }
+  .hero .bar { width:72px; height:3px; margin-top:8px; }
+  .hero p { font-size:13px; line-height:1.55; margin-top:8px; }
+  .facts { gap:6px; margin-top:10px; }
+  .facts span { font-size:11px; padding:2px 9px; }
+  .m-search { display:block; padding:0 14px 10px; }
+  .search-box { position:relative; display:flex; align-items:center; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:0 10px; }
+  .search-box svg { width:16px; height:16px; color:var(--muted); flex:0 0 auto; }
+  .search-box input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:16px; line-height:1.4; color:var(--fg); padding:8px 8px; outline:none; }
+  .search-box .search-clear { width:24px; height:24px; font-size:14px; }
+  .m-nav { display:block; position:sticky; top:0; z-index:20; background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .m-nav.dimmed .m-row1, .m-nav.dimmed .m-row2 { opacity:.55; transition:opacity .15s; }
+  .m-row1 { display:flex; align-items:stretch; border-bottom:1px solid #E5E7EB; }
+  .m-tabs { flex:1; min-width:0; display:flex; overflow-x:auto; scrollbar-width:none; padding:0 8px; gap:2px; }
+  .m-tabs::-webkit-scrollbar, .m-row2::-webkit-scrollbar { display:none; }
+  .m-tabs button { flex:0 0 auto; border:0; background:transparent; font:inherit; font-size:14px; font-weight:600; color:var(--muted); padding:9px 10px; white-space:nowrap; cursor:pointer; }
+  .m-tabs button[aria-selected=true] { color:var(--accent); font-weight:700; box-shadow:inset 0 -2px 0 var(--accent); }
+  .m-mode { flex:0 0 auto; border:0; border-left:1px solid #E5E7EB; background:var(--soft); color:var(--fg); font:inherit; font-size:12px; font-weight:600; padding:0 11px; white-space:nowrap; cursor:pointer; }
+  .m-row2 { display:flex; overflow-x:auto; scrollbar-width:none; gap:6px; padding:7px 12px; background:var(--paper); }
+  .m-row2 button { flex:0 0 auto; font:inherit; font-size:13px; color:var(--fg); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:3px 11px; white-space:nowrap; cursor:pointer; line-height:1.4; }
+  .m-row2 button[aria-current=true] { background:#FBEAE6; border-color:#E8B4A8; color:var(--accent); font-weight:600; }
+  .wrap { grid-template-columns:1fr; gap:0; padding:12px 14px 0; }
+  .side { display:none; }
+  .search-head { margin:2px 0 12px; }
+  .search-head h1 { font-size:17px; }
+  .course { margin:0; font-size:20px; }
+  .chap { margin:14px 0 8px; font-size:16px; scroll-margin-top:96px; }
+  .m-note { display:block; margin:16px 0 0; font-size:12px; line-height:1.5; color:var(--muted); }
+}
+@media (max-width:480px) {
+  .grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .card .meta { padding:8px 10px 10px; gap:6px; }
+  .card .t { font-size:14px; line-height:1.35; }
+  .dl { padding:7px 6px; font-size:13px; }
+}
 footer { text-align:center; color:var(--muted); font-size:12px; padding:32px 24px 40px; }
 footer a { color:inherit; }
 </style>
@@ -68,8 +123,29 @@ footer a { color:inherit; }
   <p><span class="ib">アプリ「<a href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer">数極</a>」の講義に沿った、</span><span class="ib">教科書レベルの練習問題です。</span><span class="ib">A4 で印刷でき、</span><span class="ib">問題と解答の2枚が組になっています。</span></p>
   <div class="facts"><span>115講義</span><span>無料・広告なし</span><span>授業・家庭学習に自由に印刷できます</span></div>
 </div>
+<div class="m-search">
+  <div class="search-box">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="m-lec-search" class="lec-search" placeholder="題名で探す（例：三角）" aria-label="講義の題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+</div>
+<nav class="m-nav" aria-label="科目と単元の切り替え">
+  <div class="m-row1">
+    <div class="m-tabs" role="tablist" aria-label="科目"></div>
+    <button type="button" class="m-mode"></button>
+  </div>
+  <div class="m-row2" aria-label="単元"></div>
+</nav>
 <div class="wrap">
-<nav class="side" aria-label="科目と単元"></nav>
+<nav class="side" aria-label="科目と単元">
+  <div class="side-search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="lec-search" class="lec-search" placeholder="題名で探す（例：三角）" aria-label="講義の題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+  <div class="side-body"></div>
+</nav>
 <main></main>
 </div>
 <footer>© 2026 i want ・ <a href="../">i want のトップへ戻る</a></footer>
@@ -77,45 +153,125 @@ footer a { color:inherit; }
 const DATA = [{"name": "代数", "c": [{"n": 1, "t": "集合と場合の数", "l": [{"id": "dai01-1", "no": "1-1", "t": "集合"}, {"id": "dai01-2", "no": "1-2", "t": "場合の数"}, {"id": "dai01-3", "no": "1-3", "t": "順列"}, {"id": "dai01-4", "no": "1-4", "t": "組合せ"}]}, {"n": 2, "t": "式の計算と実数", "l": [{"id": "dai02-1", "no": "2-1", "t": "多項式"}, {"id": "dai02-2", "no": "2-2", "t": "展開の公式と二項定理"}, {"id": "dai02-3", "no": "2-3", "t": "因数分解"}, {"id": "dai02-4", "no": "2-4", "t": "実数"}, {"id": "dai02-5", "no": "2-5", "t": "根号を含む式の計算"}]}, {"n": 3, "t": "1次不等式と2次方程式", "l": [{"id": "dai03-1", "no": "3-1", "t": "1次不等式"}, {"id": "dai03-2", "no": "3-2", "t": "複素数"}, {"id": "dai03-3", "no": "3-3", "t": "2次方程式"}, {"id": "dai03-4", "no": "3-4", "t": "解と係数の関係"}]}, {"n": 4, "t": "2次関数と2次不等式", "l": [{"id": "dai04-1", "no": "4-1", "t": "2次関数のグラフ"}, {"id": "dai04-2", "no": "4-2", "t": "2次関数の最大・最小"}, {"id": "dai04-3", "no": "4-3", "t": "2次不等式"}]}, {"n": 5, "t": "整数と多項式", "l": [{"id": "dai05-1", "no": "5-1", "t": "約数と倍数"}, {"id": "dai05-2", "no": "5-2", "t": "整数の割り算と余り"}, {"id": "dai05-3", "no": "5-3", "t": "ユークリッドの互除法と1次不定方程式"}, {"id": "dai05-4", "no": "5-4", "t": "記数法"}, {"id": "dai05-5", "no": "5-5", "t": "多項式の割り算と因数定理"}, {"id": "dai05-6", "no": "5-6", "t": "分数式と恒等式"}, {"id": "dai05-7", "no": "5-7", "t": "高次方程式"}]}, {"n": 6, "t": "論理と証明", "l": [{"id": "dai06-1", "no": "6-1", "t": "命題と条件"}, {"id": "dai06-2", "no": "6-2", "t": "逆・裏・対偶と証明の方法"}, {"id": "dai06-3", "no": "6-3", "t": "等式の証明"}, {"id": "dai06-4", "no": "6-4", "t": "不等式の証明"}, {"id": "dai06-5", "no": "6-5", "t": "数学的帰納法"}]}, {"n": 7, "t": "数列", "l": [{"id": "dai07-1", "no": "7-1", "t": "等差数列"}, {"id": "dai07-2", "no": "7-2", "t": "等比数列"}, {"id": "dai07-3", "no": "7-3", "t": "和の記号Σ"}, {"id": "dai07-4", "no": "7-4", "t": "漸化式"}]}]}, {"name": "幾何", "c": [{"n": 1, "t": "図形の性質", "l": [{"id": "kik01-1", "no": "1-1", "t": "三角形の辺の比"}, {"id": "kik01-2", "no": "1-2", "t": "三角形の外心・内心・重心・垂心"}, {"id": "kik01-3", "no": "1-3", "t": "チェバの定理とメネラウスの定理"}, {"id": "kik01-4", "no": "1-4", "t": "円に内接する四角形"}, {"id": "kik01-5", "no": "1-5", "t": "円と直線"}, {"id": "kik01-6", "no": "1-6", "t": "2つの円"}, {"id": "kik01-7", "no": "1-7", "t": "空間図形"}]}, {"n": 2, "t": "三角比と加法定理", "l": [{"id": "kik02-1", "no": "2-1", "t": "鋭角の三角比"}, {"id": "kik02-2", "no": "2-2", "t": "三角比の拡張"}, {"id": "kik02-3", "no": "2-3", "t": "正弦定理と余弦定理"}, {"id": "kik02-4", "no": "2-4", "t": "図形の計量"}, {"id": "kik02-5", "no": "2-5", "t": "一般角の三角比"}, {"id": "kik02-6", "no": "2-6", "t": "加法定理"}]}, {"n": 3, "t": "点と距離", "l": [{"id": "kik03-1", "no": "3-1", "t": "ベクトル"}, {"id": "kik03-2", "no": "3-2", "t": "座標，成分，複素数平面"}, {"id": "kik03-3", "no": "3-3", "t": "2点間の距離"}, {"id": "kik03-4", "no": "3-4", "t": "内分点・外分点と重心"}]}, {"n": 4, "t": "角と回転", "l": [{"id": "kik04-1", "no": "4-1", "t": "ベクトルの内積"}, {"id": "kik04-2", "no": "4-2", "t": "複素数の極形式"}, {"id": "kik04-3", "no": "4-3", "t": "なす角と垂直"}, {"id": "kik04-4", "no": "4-4", "t": "ド・モアブルの定理"}]}, {"n": 5, "t": "直線と円", "l": [{"id": "kik05-1", "no": "5-1", "t": "直線の方程式"}, {"id": "kik05-2", "no": "5-2", "t": "平行・垂直と距離"}, {"id": "kik05-3", "no": "5-3", "t": "円の方程式"}, {"id": "kik05-4", "no": "5-4", "t": "軌跡"}, {"id": "kik05-5", "no": "5-5", "t": "不等式の表す領域"}]}, {"n": 6, "t": "空間の図形", "l": [{"id": "kik06-1", "no": "6-1", "t": "空間の座標"}, {"id": "kik06-2", "no": "6-2", "t": "空間のベクトル"}, {"id": "kik06-3", "no": "6-3", "t": "位置ベクトルと空間の図形"}, {"id": "kik06-4", "no": "6-4", "t": "球面・直線・平面の方程式"}]}, {"n": 7, "t": "式と曲線", "l": [{"id": "kik07-1", "no": "7-1", "t": "放物線"}, {"id": "kik07-2", "no": "7-2", "t": "楕円"}, {"id": "kik07-3", "no": "7-3", "t": "双曲線"}, {"id": "kik07-4", "no": "7-4", "t": "2次曲線の平行移動と直線"}, {"id": "kik07-5", "no": "7-5", "t": "媒介変数表示"}, {"id": "kik07-6", "no": "7-6", "t": "極座標と極方程式"}]}]}, {"name": "解析", "c": [{"n": 1, "t": "関数とグラフ", "l": [{"id": "kai01-1", "no": "1-1", "t": "関数と値域"}, {"id": "kai01-2", "no": "1-2", "t": "文字を含む2次関数の最大・最小"}, {"id": "kai01-3", "no": "1-3", "t": "2次関数の決定とグラフの移動"}, {"id": "kai01-4", "no": "1-4", "t": "放物線と直線，2次方程式の解"}, {"id": "kai01-5", "no": "1-5", "t": "分数関数"}, {"id": "kai01-6", "no": "1-6", "t": "無理関数"}, {"id": "kai01-7", "no": "1-7", "t": "逆関数と合成関数"}]}, {"n": 2, "t": "指数・対数・三角関数", "l": [{"id": "kai02-1", "no": "2-1", "t": "指数の拡張"}, {"id": "kai02-2", "no": "2-2", "t": "指数関数"}, {"id": "kai02-3", "no": "2-3", "t": "対数とその性質"}, {"id": "kai02-4", "no": "2-4", "t": "対数関数"}, {"id": "kai02-5", "no": "2-5", "t": "弧度法と三角関数のグラフ"}, {"id": "kai02-6", "no": "2-6", "t": "三角関数を含む方程式・不等式"}, {"id": "kai02-7", "no": "2-7", "t": "三角関数の合成といろいろな公式"}]}, {"n": 3, "t": "極限", "l": [{"id": "kai03-1", "no": "3-1", "t": "数列の極限"}, {"id": "kai03-2", "no": "3-2", "t": "無限等比数列"}, {"id": "kai03-3", "no": "3-3", "t": "無限級数"}, {"id": "kai03-4", "no": "3-4", "t": "関数の極限"}, {"id": "kai03-5", "no": "3-5", "t": "三角関数と極限"}, {"id": "kai03-6", "no": "3-6", "t": "関数の連続性"}]}, {"n": 4, "t": "微分", "l": [{"id": "kai04-1", "no": "4-1", "t": "微分係数と導関数"}, {"id": "kai04-2", "no": "4-2", "t": "積・商・合成関数の微分"}, {"id": "kai04-3", "no": "4-3", "t": "三角関数・対数関数・指数関数の導関数"}, {"id": "kai04-4", "no": "4-4", "t": "接線と法線・平均値の定理"}, {"id": "kai04-5", "no": "4-5", "t": "関数の増減と極値"}, {"id": "kai04-6", "no": "4-6", "t": "グラフの凹凸と方程式・不等式"}, {"id": "kai04-7", "no": "4-7", "t": "速度と近似式"}]}, {"n": 5, "t": "積分", "l": [{"id": "kai05-1", "no": "5-1", "t": "不定積分"}, {"id": "kai05-2", "no": "5-2", "t": "置換積分法と部分積分法"}, {"id": "kai05-3", "no": "5-3", "t": "定積分"}, {"id": "kai05-4", "no": "5-4", "t": "定積分で表された関数"}, {"id": "kai05-5", "no": "5-5", "t": "面積"}, {"id": "kai05-6", "no": "5-6", "t": "体積と曲線の長さ"}, {"id": "kai05-7", "no": "5-7", "t": "区分求積法と定積分の不等式"}]}]}, {"name": "統計", "c": [{"n": 1, "t": "確率", "l": [{"id": "t01-1", "no": "1-1", "t": "確率"}, {"id": "t01-2", "no": "1-2", "t": "独立な試行と条件付き確率"}]}, {"n": 2, "t": "確率と漸化式", "l": [{"id": "t02-1", "no": "2-1", "t": "確率の漸化式"}, {"id": "t02-2", "no": "2-2", "t": "3つ以上の状態"}, {"id": "t02-3", "no": "2-3", "t": "いろいろな漸化式"}]}, {"n": 3, "t": "データの分析", "l": [{"id": "t03-1", "no": "3-1", "t": "データの整理と代表値"}, {"id": "t03-2", "no": "3-2", "t": "データの散らばり"}, {"id": "t03-3", "no": "3-3", "t": "データの相関"}]}, {"n": 4, "t": "確率分布", "l": [{"id": "t04-1", "no": "4-1", "t": "確率変数と確率分布"}, {"id": "t04-2", "no": "4-2", "t": "確率変数の和と二項分布"}, {"id": "t04-3", "no": "4-3", "t": "正規分布"}]}, {"n": 5, "t": "統計的な推測", "l": [{"id": "t05-1", "no": "5-1", "t": "母集団と標本"}, {"id": "t05-2", "no": "5-2", "t": "仮説検定"}]}]}];
 const view = (id, k) => `view.html?id=${id}&k=${k}`;
 const COURSES = [{"name": "数学I", "u": [{"t": "数と式", "l": ["dai01-1", "dai02-1", "dai02-2", "dai02-3", "dai02-4", "dai02-5", "dai03-1", "dai06-1", "dai06-2"]}, {"t": "図形と計量", "l": ["kik02-1", "kik02-2", "kik02-3", "kik02-4"]}, {"t": "2次関数", "l": ["kai01-1", "dai04-1", "dai04-2", "dai04-3", "kai01-2", "kai01-3", "dai03-3", "kai01-4"]}, {"t": "データの分析", "l": ["t03-1", "t03-2", "t03-3"]}]}, {"name": "数学A", "u": [{"t": "図形の性質", "l": ["kik01-1", "kik01-2", "kik01-3", "kik01-4", "kik01-5", "kik01-6", "kik01-7"]}, {"t": "場合の数と確率", "l": ["dai01-2", "dai01-3", "dai01-4", "t01-1", "t01-2"]}, {"t": "数学と人間の活動", "l": ["dai05-1", "dai05-2", "dai05-3", "dai05-4"]}]}, {"name": "数学II", "u": [{"t": "いろいろな式", "l": ["dai02-2", "dai03-2", "dai03-3", "dai03-4", "dai05-5", "dai05-6", "dai05-7", "dai06-3", "dai06-4"]}, {"t": "図形と方程式", "l": ["kik03-2", "kik03-3", "kik03-4", "kik05-1", "kik05-2", "kik05-3", "kik05-4", "kik05-5"]}, {"t": "指数関数・対数関数", "l": ["kai02-1", "kai02-2", "kai02-3", "kai02-4"]}, {"t": "三角関数", "l": ["kik02-5", "kai02-5", "kai02-6", "kik02-6", "kai02-7"]}, {"t": "微分・積分の考え", "l": ["kai04-1", "kai04-4", "kai04-5", "kai05-1", "kai05-3", "kai05-4", "kai05-5"]}]}, {"name": "数学B", "u": [{"t": "数列", "l": ["dai07-1", "dai07-2", "dai07-3", "dai07-4", "dai06-5", "t02-1", "t02-2", "t02-3"]}, {"t": "統計的な推測", "l": ["t04-1", "t04-2", "t04-3", "t05-1", "t05-2"]}]}, {"name": "数学III", "u": [{"t": "関数と極限", "l": ["kai01-5", "kai01-6", "kai01-7", "kai03-1", "kai03-2", "kai03-3", "kai03-4", "kai03-5", "kai03-6"]}, {"t": "微分法", "l": ["kai04-1", "kai04-2", "kai04-3", "kai04-4", "kai04-5", "kai04-6", "kai04-7"]}, {"t": "積分法", "l": ["kai05-1", "kai05-2", "kai05-3", "kai05-4", "kai05-5", "kai05-6", "kai05-7"]}]}, {"name": "数学C", "u": [{"t": "ベクトル", "l": ["kik03-1", "kik03-2", "kik03-3", "kik03-4", "kik04-1", "kik06-1", "kik06-2", "kik06-3", "kik06-4"]}, {"t": "平面上の曲線と複素数平面", "l": ["kik07-1", "kik07-2", "kik07-3", "kik07-4", "kik07-5", "kik07-6", "kik03-2", "kik03-3", "kik03-4", "kik04-2", "kik04-3", "kik04-4"]}]}];
-const LEC = {};
-DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => { LEC[l.id] = { ...l, book: b.name }; })));
-const side = document.querySelector('.side'), main = document.querySelector('main');
+const LEC = {}, ALL_LEC = [];
+DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => { const item = { ...l, book: b.name }; LEC[l.id] = item; ALL_LEC.push(item); })));
+const hero = document.querySelector('.hero');
+const mSearch = document.querySelector('.m-search');
+const mNav = document.querySelector('.m-nav');
+const mTabs = document.querySelector('.m-tabs'), mMode = document.querySelector('.m-mode'), mRow2 = document.querySelector('.m-row2');
+const sideBody = document.querySelector('.side-body'), main = document.querySelector('main');
+const searchInputs = [...document.querySelectorAll('.lec-search')];
+const searchClears = [...document.querySelectorAll('.search-clear')];
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const norm = s => s.trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).toLowerCase();
 const card = l => `<article class="card"><div class="th"><img loading="lazy" src="thumbs/${l.id}.png" alt="${l.t}の問題プリントの1枚目"></div><div class="meta"><span class="no">${l.book} ${l.no}</span><h3 class="t">${l.t}</h3><div class="btns"><a class="dl q" href="${view(l.id, 'problems')}">問題</a><a class="dl a" href="${view(l.id, 'answers')}">解答</a></div></div></article>`;
 const MODES = [
   { key: 'c', label: '数学I〜C', groups: COURSES },
   { key: 'b', label: '講義の順', groups: DATA.map(b => ({ name: b.name, u: b.c.map(c => ({ t: c.t, l: c.l.map(l => l.id) })) })) },
 ];
-let mode = -1, cur = -1;
+let mode = -1, cur = -1, searching = false;
+const stickyTop = () => hero.offsetHeight + mSearch.offsetHeight;
+function centerX(box, el) {
+  if (!box || !el) return;
+  const x = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+  box.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+}
+function resetSearchState() {
+  searching = false;
+  searchInputs.forEach(el => { el.value = ''; });
+  searchClears.forEach(el => el.classList.remove('show'));
+  sideBody.classList.remove('dimmed');
+  mNav.classList.remove('dimmed');
+}
 function buildSide(mi) {
   mode = mi; cur = -1;
   const M = MODES[mi];
-  side.innerHTML = `<div class="mode" role="group" aria-label="並び">${MODES.map((x, i) => `<button type="button" data-mi="${i}" aria-pressed="${i === mi}">${x.label}</button>`).join('')}</div>` +
+  sideBody.innerHTML = `<div class="mode" role="group" aria-label="並び">${MODES.map((x, i) => `<button type="button" data-mi="${i}" aria-pressed="${i === mi}">${x.label}</button>`).join('')}</div>` +
     M.groups.map((g, ci) => {
       const n = new Set(g.u.flatMap(u => u.l)).size;
       return `<details data-ci="${ci}"><summary>${g.name}<span class="n">${n}</span></summary><ul>${g.u.map((u, ui) => `<li><a href="#${M.key}${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
-    }).join('') + (M.key === 'c' ? '<p class="note">2つの科目にまたがる講義は両方の科目に入れているため、数の合計は115より多くなります。</p>' : '');
+    }).join('') + (M.key === 'c' ? `<p class="note">2つの科目にまたがる講義は両方の科目に入れているため、数の合計は${ALL_LEC.length}より多くなります。</p>` : '');
+  mTabs.innerHTML = M.groups.map((g, ci) => `<button type="button" role="tab" data-ci="${ci}" aria-selected="false">${g.name}</button>`).join('');
+  const other = MODES[1 - mi];
+  mMode.textContent = `${other.label}へ`;
+  mMode.dataset.mi = 1 - mi;
+  mMode.setAttribute('aria-label', `並びを${other.label}に切り替える`);
+}
+function buildMobileUnits(ci) {
+  const M = MODES[mode], g = M.groups[ci];
+  mRow2.innerHTML = g.u.map((u, ui) => `<button type="button" data-ci="${ci}" data-ui="${ui}">${M.key === 'b' ? `第${ui + 1}章 ` : `${ui + 1} `}${u.t}</button>`).join('');
+  mTabs.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci;
+    b.setAttribute('aria-selected', String(on));
+    if (on) centerX(mTabs, b);
+  });
 }
 function mark(ci, ui) {
-  side.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', +a.dataset.ci === ci && +a.dataset.ui === ui));
+  sideBody.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', String(+a.dataset.ci === ci && +a.dataset.ui === ui)));
+  mRow2.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci && +b.dataset.ui === ui;
+    const wasOn = b.getAttribute('aria-current') === 'true';
+    b.setAttribute('aria-current', String(on));
+    if (on && !wasOn) centerX(mRow2, b);
+  });
 }
 let lock = 0;
 addEventListener('scroll', () => {
-  if (Date.now() < lock) return;
+  if (searching || Date.now() < lock) return;
   const hs = [...main.querySelectorAll('.chap')];
   let ui = 0;
   hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) ui = i; });
   if (cur >= 0) mark(cur, ui);
 }, { passive: true });
+function renderSearch(raw, src) {
+  searchInputs.forEach(el => { if (el !== src && el.value !== raw) el.value = raw; });
+  searchClears.forEach(el => el.classList.toggle('show', raw.length > 0));
+  const q = norm(raw);
+  if (!q) {
+    if (searching) {
+      searching = false;
+      sideBody.classList.remove('dimmed');
+      mNav.classList.remove('dimmed');
+      const prev = cur >= 0 ? cur : 0;
+      cur = -1;
+      show(prev, null);
+    }
+    return;
+  }
+  searching = true;
+  sideBody.classList.add('dimmed');
+  mNav.classList.add('dimmed');
+  const hits = ALL_LEC.filter(l => norm(l.t).includes(q));
+  const label = esc(raw.trim());
+  if (!hits.length) {
+    main.innerHTML = `<div class="empty"><p>「${label}」を含む講義は見つかりませんでした。別の言葉で探すか、検索を閉じて科目から選んでください。</p><button type="button" class="clear-btn">検索を閉じる</button></div>`;
+    return;
+  }
+  main.innerHTML = `<div class="search-head"><h1>「${label}」を含む講義<span class="cnt">${hits.length}件</span></h1><button type="button" class="clear-btn">検索を閉じる</button></div><div class="grid">${hits.map(card).join('')}</div>`;
+}
+function clearSearch() {
+  renderSearch('');
+}
+searchInputs.forEach(input => input.addEventListener('input', () => renderSearch(input.value, input)));
+searchClears.forEach(btn => btn.addEventListener('click', () => {
+  const input = btn.parentElement.querySelector('.lec-search');
+  clearSearch();
+  if (input) input.focus();
+}));
+main.addEventListener('click', e => { if (e.target.closest('.clear-btn')) clearSearch(); });
 function show(ci, ui) {
+  if (searching) { resetSearchState(); cur = -1; }
   const M = MODES[mode];
   if (ci !== cur) {
     cur = ci;
     const g = M.groups[ci];
     main.innerHTML = `<h1 class="course">${g.name}</h1>` + g.u.map((u, i) =>
-      `<h2 class="chap" id="${M.key}${ci}-u${i}"><small>${M.key === 'b' ? `第${i + 1}章` : i + 1}</small>${u.t}</h2><div class="grid">${u.l.map(id => card(LEC[id])).join('')}</div>`).join('');
-    side.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
+      `<h2 class="chap" id="${M.key}${ci}-u${i}"><small>${M.key === 'b' ? `第${i + 1}章` : i + 1}</small>${u.t}</h2><div class="grid">${u.l.map(id => card(LEC[id])).join('')}</div>`).join('') +
+      (M.key === 'c' ? `<p class="m-note">2つの科目にまたがる講義は両方の科目に入れているため、科目ごとの合計は${ALL_LEC.length}より多くなります。</p>` : '');
+    sideBody.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
+    buildMobileUnits(ci);
   }
-  side.querySelector(`details[data-ci="${ci}"]`).open = true;
+  sideBody.querySelector(`details[data-ci="${ci}"]`).open = true;
   mark(ci, ui == null ? 0 : ui);
   const hash = ui == null ? `#${M.key}${ci}` : `#${M.key}${ci}-u${ui}`;
   history.replaceState(null, '', hash);
@@ -123,13 +279,41 @@ function show(ci, ui) {
   if (ui != null) lock = Date.now() + 900;
   if (ui != null) document.getElementById(`${M.key}${ci}-u${ui}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-side.addEventListener('click', e => {
+sideBody.addEventListener('click', e => {
   const b = e.target.closest('.mode button');
-  if (b) { if (+b.dataset.mi !== mode) { buildSide(+b.dataset.mi); show(0, null); } return; }
+  if (b) {
+    if (+b.dataset.mi !== mode) { buildSide(+b.dataset.mi); show(0, null); }
+    else if (searching) show(cur >= 0 ? cur : 0, null);
+    return;
+  }
   const a = e.target.closest('li a');
   if (a) { e.preventDefault(); show(+a.dataset.ci, +a.dataset.ui); return; }
   const s = e.target.closest('summary');
-  if (s) { const d = s.parentElement; if (!d.open) show(+d.dataset.ci, null); }
+  if (s) {
+    const d = s.parentElement;
+    if (searching && d.open) { e.preventDefault(); show(+d.dataset.ci, null); }
+    else if (!d.open || searching) show(+d.dataset.ci, null);
+  }
+});
+mTabs.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  show(+b.dataset.ci, null);
+  const top = stickyTop();
+  if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+});
+mMode.addEventListener('click', () => {
+  const mi = +mMode.dataset.mi;
+  if (mi !== mode) {
+    buildSide(mi);
+    show(0, null);
+    const top = stickyTop();
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  }
+});
+mRow2.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) show(+b.dataset.ci, +b.dataset.ui);
 });
 let saved = '';
 try { saved = sessionStorage.getItem('sugoku-print-hash') || ''; } catch (e) {}
