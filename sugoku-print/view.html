@@ -527,46 +527,6 @@ footer a { color: inherit; }
     line-height: 1.35;
     white-space: nowrap;
   }
-  .sky-count {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .sky-ctrls {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-    justify-content: flex-end;
-  }
-  .sky-ctrl-btn {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    color: #3B4048;
-    border-radius: 7px;
-    padding: 3px 7px;
-    font: inherit;
-    font-size: 10.5px;
-    font-weight: 600;
-    line-height: 1.35;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color .15s, border-color .15s, color .15s;
-  }
-  .sky-ctrl-btn:hover {
-    background: var(--soft);
-    border-color: #8E95A0;
-    color: var(--fg);
-  }
-  .sky-ctrl-btn[aria-pressed="true"] {
-    background: var(--accent-soft);
-    border-color: var(--accent-line);
-    color: var(--accent);
-  }
-  .sky-ctrl-btn[hidden] { display: none; }
 }
 
 @media (min-width: 1440px) {
@@ -596,8 +556,6 @@ footer a { color: inherit; }
   .sky-cta { margin-top: 10px; }
   .sky-cta-inner { padding: 8px 10px; font-size: 12px; }
   .sky-note { font-size: 10.5px; }
-  .sky-count { font-size: 11px; }
-  .sky-ctrl-btn { padding: 4px 8px; font-size: 11px; }
 }
 
 @media (min-width: 1600px) {
@@ -623,7 +581,7 @@ footer a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky-stage, .sky-card, .sky-cta-inner, .sky-ctrl-btn {
+  .sky-stage, .sky-card, .sky-cta-inner {
     transition: none;
   }
 }
@@ -798,7 +756,7 @@ if (!hit) {
           && ((typeof a.headline === 'string' && a.headline.trim())
             || (typeof a.copy === 'string' && a.copy.trim()))
           && isSafeImgUrl(a.icon)
-          && isSafeImgUrl(a.screen)
+          && (isSafeImgUrl(a.ad) || isSafeImgUrl(a.screen))
           && isSafeHttpUrl(a.url));
       } catch (_) {
         return;
@@ -811,7 +769,6 @@ if (!hit) {
       const INTERVAL_MS = 8000;
 
       let pairIdx = 0;
-      let userPaused = false;
       let hoverCount = 0;
       let focusCount = 0;
       let intervalId = null;
@@ -830,7 +787,7 @@ if (!hit) {
       };
 
       const cardHtml = a => `<a class="sky-card" href="${esc(a.url.trim())}" target="_blank" rel="noopener noreferrer" title="${esc(a.name)}を App Store で開く">`
-        + `<div class="sky-media"><img class="sky-screen" src="${esc(a.screen.trim())}" alt="${esc(a.name)}の画面" loading="lazy" decoding="async"></div>`
+        + `<div class="sky-media"><img class="sky-screen" src="${esc((isSafeImgUrl(a.ad) ? a.ad : a.screen).trim())}" alt="${esc(a.name)}の画面" loading="lazy" decoding="async"></div>`
         + `<div class="sky-body">`
           + `<div class="sky-brand">`
             + `<img class="sky-ico" src="${esc(a.icon.trim())}" alt="" loading="lazy" decoding="async">`
@@ -846,24 +803,16 @@ if (!hit) {
 
       leftRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
         + `<div class="sky-stage"></div>`
-        + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span>${canRotate ? '<span class="sky-count"></span>' : ''}</div>`;
+        + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
 
       if (hasRight) {
         rightRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
           + `<div class="sky-stage"></div>`
-          + (canRotate
-            ? `<div class="sky-foot"><div class="sky-ctrls">`
-              + `<button type="button" class="sky-ctrl-btn" data-act="prev" aria-label="前のアプリを表示">前へ</button>`
-              + `<button type="button" class="sky-ctrl-btn" data-act="toggle" aria-pressed="false" aria-label="自動切替を停止">停止</button>`
-              + `<button type="button" class="sky-ctrl-btn" data-act="next" aria-label="次のアプリを表示">次へ</button>`
-              + `</div></div>`
-            : `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`);
+          + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
       }
 
       const leftStage = leftRail.querySelector('.sky-stage');
       const rightStage = hasRight ? rightRail.querySelector('.sky-stage') : null;
-      const countEl = leftRail.querySelector('.sky-count');
-      const toggleBtn = hasRight ? rightRail.querySelector('[data-act="toggle"]') : null;
 
       const attachImgFallback = root => {
         if (!root) return;
@@ -888,9 +837,6 @@ if (!hit) {
         if (rightStage && right) {
           rightStage.innerHTML = cardHtml(right);
           attachImgFallback(rightStage);
-        }
-        if (countEl) {
-          countEl.textContent = `${pairIdx + 1} / ${totalPairs}`;
         }
       };
 
@@ -925,7 +871,7 @@ if (!hit) {
 
       const syncTimer = () => {
         stopTimer();
-        if (!canRotate || isReducedMotion() || userPaused || hoverCount > 0 || focusCount > 0 || document.hidden) {
+        if (!canRotate || isReducedMotion() || hoverCount > 0 || focusCount > 0 || document.hidden) {
           return;
         }
         intervalId = setInterval(() => {
@@ -934,35 +880,7 @@ if (!hit) {
         }, INTERVAL_MS);
       };
 
-      const syncToggleUi = () => {
-        if (!toggleBtn) return;
-        if (isReducedMotion()) {
-          toggleBtn.hidden = true;
-          return;
-        }
-        toggleBtn.hidden = false;
-        toggleBtn.textContent = userPaused ? '再開' : '停止';
-        toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-        toggleBtn.setAttribute('aria-label', userPaused ? '自動切替を再開' : '自動切替を停止');
-      };
-
-      if (canRotate && hasRight) {
-        rightRail.querySelector('[data-act="prev"]').addEventListener('click', () => {
-          showPair(pairIdx - 1, true);
-          syncTimer();
-        });
-        rightRail.querySelector('[data-act="next"]').addEventListener('click', () => {
-          showPair(pairIdx + 1, true);
-          syncTimer();
-        });
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', () => {
-            userPaused = !userPaused;
-            syncToggleUi();
-            syncTimer();
-          });
-        }
-
+      if (canRotate) {
         [leftRail, rightRail].forEach(rail => {
           rail.addEventListener('mouseenter', () => { hoverCount++; syncTimer(); });
           rail.addEventListener('mouseleave', () => { hoverCount = Math.max(0, hoverCount - 1); syncTimer(); });
@@ -972,10 +890,7 @@ if (!hit) {
 
         document.addEventListener('visibilitychange', syncTimer);
         if (reducedMotionMq && typeof reducedMotionMq.addEventListener === 'function') {
-          reducedMotionMq.addEventListener('change', () => {
-            syncToggleUi();
-            syncTimer();
-          });
+          reducedMotionMq.addEventListener('change', syncTimer);
         }
       }
 
@@ -983,7 +898,6 @@ if (!hit) {
       rightRail.hidden = !hasRight;
       document.body.classList.add('has-app-rails');
       renderImmediate();
-      syncToggleUi();
       syncTimer();
     };
 
