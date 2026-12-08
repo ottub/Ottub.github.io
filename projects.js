@@ -10,6 +10,7 @@ window.IWANT_PROJECTS = [
     "headline": "解く。競う。\n数学が、面白くなる。",
     "icon": "assets/sugoku-icon.png",
     "screen": "assets/sugoku-screen.png",
+    "adImage": "assets/sugoku-ad.jpg",
     "screenAlt": "数極の掲載用画像。三角形の図と分数の入力欄を使って正弦定理の問題を解く画面。",
     "screenNote": "アプリの掲載用画像 / 図形の演習",
     "video": "assets/sugoku-intro.mp4",
@@ -51,6 +52,7 @@ window.IWANT_PROJECTS = [
     "headline": "公式の向こうで、\n何が起きている？",
     "icon": "assets/physics-icon.png",
     "screen": "assets/physics-screen.png",
+    "adImage": "assets/physics-ad.jpg",
     "screenAlt": "物理マスターの光電効果の実験画面。光電子、エネルギーのグラフ、再生ボタンと光の振動数を変えるスライダー。",
     "screenNote": "アプリの画面 / 光電効果の実験",
     "features": [
@@ -87,6 +89,7 @@ window.IWANT_PROJECTS = [
     "headline": "化学基礎から、\n高分子まで。",
     "icon": "assets/chemistry-icon.png",
     "screen": "assets/chemistry-screen.png",
+    "adImage": "assets/chemistry-ad.jpg",
     "screenAlt": "化学マスターのApp Store掲載画像。「全1,110問・9章」の見出しと、続きの分野、解く・章から・模試・調べる・記録のメニューが並ぶホーム画面。",
     "screenNote": "アプリの掲載用画像 / ホーム画面",
     "video": "assets/chemistry-intro.mp4",
@@ -127,6 +130,7 @@ window.IWANT_PROJECTS = [
     "headline": "図で読み、\n実験で確かめる。",
     "icon": "assets/biology-icon.png",
     "screen": "assets/biology-screen.png",
+    "adImage": "assets/biology-ad.jpg",
     "screenAlt": "生物マスターの掲載用画像。生命表と生存曲線のグラフを読み取って答える、共通テスト対策の問題画面。",
     "screenNote": "アプリの掲載用画像 / グラフを読む問題",
     "features": [
@@ -163,6 +167,7 @@ window.IWANT_PROJECTS = [
     "headline": "古文を、\n縦書きで読む。",
     "icon": "assets/kobunzo-icon.png",
     "screen": "assets/kobunzo-screen.jpg",
+    "adImage": "assets/kobunzo-ad.jpg",
     "screenAlt": "古文蔵の掲載用画像。縦書きの本文を見ながら、傍線部を現代仮名遣いに直したものを選ぶ問題の画面。",
     "screenNote": "アプリの掲載用画像 / 本文を見ながら解く問題",
     "features": [
@@ -200,6 +205,7 @@ window.IWANT_PROJECTS = [
     "headline": "英語の基礎から、\n共通テストへ。",
     "icon": "assets/english-icon.png",
     "screen": "assets/english-screen.png",
+    "adImage": "assets/english-ad.jpg",
     "screenAlt": "英語マスターのApp Store掲載画像。リーディング模試の問題冊子と解答欄を並べた画面。",
     "screenNote": "App Store掲載画像 / リーディング模試",
     "features": [
@@ -237,6 +243,7 @@ window.IWANT_PROJECTS = [
     "headline": "中学数学を、\n自分のペースで。",
     "icon": "assets/junior-icon.png",
     "screen": "assets/junior-screen.png",
+    "adImage": "assets/junior-ad.jpg",
     "screenAlt": "数極 中学のApp Store掲載画像。学年を選び、単元と難易度を選択して練習を始める画面。",
     "screenNote": "App Store掲載画像 / 単元選択",
     "features": [
@@ -274,6 +281,7 @@ window.IWANT_PROJECTS = [
     "headline": "情報Ⅰを、\n講義から模試まで。",
     "icon": "assets/informatics-icon.png",
     "screen": "assets/informatics-screen.png",
+    "adImage": "assets/informatics-ad.jpg",
     "screenAlt": "情報マスターのApp Store掲載画像。データ分析トレーナーの設問と散布図を表示した画面。",
     "screenNote": "App Store掲載画像 / データ分析トレーナー",
     "video": "assets/informatics-intro.mp4",
@@ -314,6 +322,7 @@ window.IWANT_PROJECTS = [
     "headline": "指導の予定も、\n月謝の計算も。",
     "icon": "assets/kateki-icon.png",
     "screen": "assets/kateki-screen.png",
+    "adImage": "assets/kateki-ad.jpg",
     "screenAlt": "カテキの掲載用画像。月表示のカレンダーに指導日が示され、選んだ日の指導予定が並ぶ画面。",
     "screenNote": "アプリの掲載用画像 / 指導日カレンダー（v1.1.0時点の画面）",
     "features": [
@@ -350,6 +359,7 @@ window.IWANT_PROJECTS = [
     "headline": "共通テスト国語を、\n本番と同じ紙面で。",
     "icon": "assets/kokugo-icon.png",
     "screen": "assets/kokugo-screen.png",
+    "adImage": "assets/kokugo-ad.jpg",
     "screenAlt": "国語マスターの掲載用画像。設問別演習・入試頻出現代語・常用漢字表の入口が並ぶホーム画面。",
     "screenNote": "App Store掲載画像 / ホーム画面",
     "features": [
@@ -418,6 +428,7 @@ window.IWANT_PROJECTS = [
     "headline": "写真をまわして、\n落書きを重ねる。",
     "icon": "assets/kairan-icon.png",
     "screen": "assets/kairan-screen.png",
+    "adImage": "assets/kairan-ad.jpg",
     "screenAlt": "kairanの掲載用画像。写真に落書きを重ねて、友だちに順番にまわす画面。",
     "screenNote": "App Store掲載画像 / 写真の回覧",
     "features": [

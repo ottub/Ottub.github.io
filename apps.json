@@ -9,7 +9,8 @@
       "icon": "https://ottub.github.io/assets/sugoku-icon.png",
       "url": "https://apps.apple.com/jp/app/id6788627418",
       "headline": "解く。競う。\n数学が、面白くなる。",
-      "screen": "https://ottub.github.io/assets/sugoku-screen.png"
+      "screen": "https://ottub.github.io/assets/sugoku-screen.png",
+      "ad": "https://ottub.github.io/assets/sugoku-ad.jpg"
     },
     {
       "id": "6796362607",
@@ -19,7 +20,8 @@
       "icon": "https://ottub.github.io/assets/physics-icon.png",
       "url": "https://apps.apple.com/jp/app/id6796362607",
       "headline": "公式の向こうで、\n何が起きている？",
-      "screen": "https://ottub.github.io/assets/physics-screen.png"
+      "screen": "https://ottub.github.io/assets/physics-screen.png",
+      "ad": "https://ottub.github.io/assets/physics-ad.jpg"
     },
     {
       "id": "6788745347",
@@ -29,7 +31,8 @@
       "icon": "https://ottub.github.io/assets/chemistry-icon.png",
       "url": "https://apps.apple.com/jp/app/id6788745347",
       "headline": "化学基礎から、\n高分子まで。",
-      "screen": "https://ottub.github.io/assets/chemistry-screen.png"
+      "screen": "https://ottub.github.io/assets/chemistry-screen.png",
+      "ad": "https://ottub.github.io/assets/chemistry-ad.jpg"
     },
     {
       "id": "6796595184",
@@ -39,7 +42,8 @@
       "icon": "https://ottub.github.io/assets/biology-icon.png",
       "url": "https://apps.apple.com/jp/app/id6796595184",
       "headline": "図で読み、\n実験で確かめる。",
-      "screen": "https://ottub.github.io/assets/biology-screen.png"
+      "screen": "https://ottub.github.io/assets/biology-screen.png",
+      "ad": "https://ottub.github.io/assets/biology-ad.jpg"
     },
     {
       "id": "6811652501",
@@ -49,7 +53,8 @@
       "icon": "https://ottub.github.io/assets/kobunzo-icon.png",
       "url": "https://apps.apple.com/jp/app/id6811652501",
       "headline": "古文を、\n縦書きで読む。",
-      "screen": "https://ottub.github.io/assets/kobunzo-screen.jpg"
+      "screen": "https://ottub.github.io/assets/kobunzo-screen.jpg",
+      "ad": "https://ottub.github.io/assets/kobunzo-ad.jpg"
     },
     {
       "id": "6816360716",
@@ -59,7 +64,8 @@
       "icon": "https://ottub.github.io/assets/english-icon.png",
       "url": "https://apps.apple.com/jp/app/id6816360716",
       "headline": "英語の基礎から、\n共通テストへ。",
-      "screen": "https://ottub.github.io/assets/english-screen.png"
+      "screen": "https://ottub.github.io/assets/english-screen.png",
+      "ad": "https://ottub.github.io/assets/english-ad.jpg"
     },
     {
       "id": "6821298365",
@@ -69,7 +75,8 @@
       "icon": "https://ottub.github.io/assets/junior-icon.png",
       "url": "https://apps.apple.com/jp/app/id6821298365",
       "headline": "中学数学を、\n自分のペースで。",
-      "screen": "https://ottub.github.io/assets/junior-screen.png"
+      "screen": "https://ottub.github.io/assets/junior-screen.png",
+      "ad": "https://ottub.github.io/assets/junior-ad.jpg"
     },
     {
       "id": "6818530141",
@@ -79,7 +86,8 @@
       "icon": "https://ottub.github.io/assets/informatics-icon.png",
       "url": "https://apps.apple.com/jp/app/id6818530141",
       "headline": "情報Ⅰを、\n講義から模試まで。",
-      "screen": "https://ottub.github.io/assets/informatics-screen.png"
+      "screen": "https://ottub.github.io/assets/informatics-screen.png",
+      "ad": "https://ottub.github.io/assets/informatics-ad.jpg"
     },
     {
       "id": "6789912177",
@@ -89,7 +97,8 @@
       "icon": "https://ottub.github.io/assets/kateki-icon.png",
       "url": "https://apps.apple.com/jp/app/id6789912177",
       "headline": "指導の予定も、\n月謝の計算も。",
-      "screen": "https://ottub.github.io/assets/kateki-screen.png"
+      "screen": "https://ottub.github.io/assets/kateki-screen.png",
+      "ad": "https://ottub.github.io/assets/kateki-ad.jpg"
     },
     {
       "id": "6832473283",
@@ -99,7 +108,8 @@
       "icon": "https://ottub.github.io/assets/kokugo-icon.png",
       "url": "https://apps.apple.com/jp/app/id6832473283",
       "headline": "共通テスト国語を、\n本番と同じ紙面で。",
-      "screen": "https://ottub.github.io/assets/kokugo-screen.png"
+      "screen": "https://ottub.github.io/assets/kokugo-screen.png",
+      "ad": "https://ottub.github.io/assets/kokugo-ad.jpg"
     },
     {
       "id": "6832506499",
@@ -109,7 +119,8 @@
       "icon": "https://ottub.github.io/assets/kairan-icon.png",
       "url": "https://apps.apple.com/jp/app/id6832506499",
       "headline": "写真をまわして、\n落書きを重ねる。",
-      "screen": "https://ottub.github.io/assets/kairan-screen.png"
+      "screen": "https://ottub.github.io/assets/kairan-screen.png",
+      "ad": "https://ottub.github.io/assets/kairan-ad.jpg"
     }
   ]
 }

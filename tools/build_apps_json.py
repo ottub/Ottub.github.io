@@ -49,6 +49,7 @@ def build_payload(projects: list[dict]) -> dict:
                 "url": f"https://apps.apple.com/jp/app/id{app_id}",
                 "headline": project.get("headline", ""),
                 "screen": BASE_URL + project["screen"].lstrip("/") if project.get("screen") else "",
+                "ad": BASE_URL + project["adImage"].lstrip("/") if project.get("adImage") else "",
             }
         )
     return {"version": 1, "apps": apps}
