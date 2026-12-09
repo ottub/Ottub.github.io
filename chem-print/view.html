@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学マスター 学習プリント｜i want</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root {
+  --accent: #D23B1E;
+  --accent-soft: #FBEAE6;
+  --accent-line: #ECC1B6;
+  --bg: #ECEEF1;
+  --fg: #1A1A1D;
+  --muted: #5a5f66;
+  --line: #C9CDD3;
+  --line-soft: #E3E6EB;
+  --paper: #FFFFFF;
+  --soft: #F5F6F8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 固定ヘッダー */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 2px;
+}
+.back:hover { color: var(--fg); }
+.ttl {
+  flex: 1;
+  min-width: 160px;
+}
+.ttl .no {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.ttl h1 {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.ttl .app-link {
+  position: relative;
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.ttl .app-link:hover { color: var(--fg); text-decoration-color: currentColor; }
+.ttl .app-link::after { content: ""; position: absolute; inset: -14px -6px; }
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #DDE0E5;
+  border-radius: 10px;
+}
+.seg a {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 5px 15px;
+  border-radius: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.seg a[aria-current=page] {
+  background: var(--paper);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 9px;
+  padding: 8px 15px;
+  white-space: nowrap;
+  transition: background-color .15s;
+}
+.save:hover { background: #B83218; }
+.save svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+/* 1カラム中央レイアウト */
+.view-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 講義内プリントバー */
+.lec-bar {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cur-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.cur-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.kind-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 5px;
+  padding: 1px 7px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.kind-tag.is-sum {
+  color: #2C3038;
+  background: #E8EBF0;
+  border-color: #CFD5DE;
+}
+.cur-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cur-pos {
+  font-size: 12px;
+  color: var(--muted);
+}
+.alt-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3B4048;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+.alt-dl:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+.lec-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.lec-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #DCDFE6;
+  background: var(--soft);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: background-color .15s, border-color .15s;
+}
+.lec-tabs a:hover { background: #EAEDF2; border-color: #B4BAC4; }
+.lec-tabs a[aria-current=page] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.lec-tabs a.is-sum-tab {
+  margin-left: auto;
+}
+.m-save-row { display: none; }
+
+/* A4 紙面 */
+main { width: 100%; }
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 297;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .09);
+}
+
+/* 下部 前後のプリント */
+.bottom-nav {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bottom-nav h2 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.adj {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.adj a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #E1E4EA;
+  background: var(--soft);
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color .15s, background-color .15s;
+}
+.adj a:hover { background: var(--paper); border-color: #9DA3AC; }
+.adj a.next { text-align: right; }
+.adj .dir { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.adj .lec-no { font-size: 11.5px; color: var(--muted); }
+.adj .lec-t { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.adj .spacer { display: block; }
+
+/* 見つからない画面 */
+.missing-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.missing-box p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+.missing-box a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: #2C3038;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 8px;
+}
+
+/* スマホ */
+@media (max-width: 720px) {
+  .bar { padding: 8px 12px; gap: 6px 10px; }
+  .back { order: 1; font-size: 13px; }
+  .head-actions { order: 2; margin-left: auto; }
+  .head-actions .save { display: none; }
+  .seg a { padding: 5px 14px; font-size: 13.5px; }
+  .ttl { order: 3; flex: 1 0 100%; min-width: 0; }
+  .ttl h1 { font-size: 15.5px; }
+  .view-wrap { padding: 12px 12px 28px; gap: 12px; }
+  .lec-bar { padding: 11px 12px; gap: 9px; }
+  .cur-row .alt-dl { display: none; }
+  .cur-name { font-size: 15px; }
+  .lec-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+  .lec-tabs::-webkit-scrollbar { display: none; }
+  .lec-tabs a { flex: 0 0 auto; white-space: nowrap; min-height: 36px; }
+  .lec-tabs a.is-sum-tab { margin-left: 0; }
+  .m-save-row {
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .m-save-row .save { flex: 1.3; padding: 10px 8px; font-size: 13px; white-space: nowrap; }
+  .m-save-row .alt-dl { flex: 1; padding: 10px 6px; font-size: 12px; white-space: nowrap; }
+  .adj { grid-template-columns: 1fr; gap: 8px; }
+  .adj a.next { text-align: left; }
+  .adj .spacer { display: none; }
+}
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 24px 32px; }
+footer a { color: inherit; }
+
+/* 左右のアプリ紹介（縦長スカイスクレイパー・自動切替） */
+.app-rail { display: none; }
+.app-rail[hidden] { display: none !important; }
+
+@media (min-width: 1260px) {
+  body.has-app-rails .page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 900px minmax(0, 1fr);
+    align-items: start;
+  }
+  body.has-app-rails .page-body > .view-wrap {
+    grid-column: 2;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  body.has-app-rails .app-rail:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 74px;
+    z-index: 2;
+    min-width: 0;
+    width: min(160px, calc(100% - 16px));
+  }
+  body.has-app-rails .app-rail-left {
+    grid-column: 1;
+    justify-self: end;
+    margin: 16px 6px 36px 10px;
+  }
+  body.has-app-rails .app-rail-right {
+    grid-column: 3;
+    justify-self: start;
+    margin: 16px 10px 36px 6px;
+  }
+  .sky-head {
+    flex: 0 0 auto;
+    padding: 0 2px 6px;
+  }
+  .sky-head h2 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .02em;
+    line-height: 1.3;
+  }
+  .sky-stage {
+    transition: opacity .26s ease;
+  }
+  .sky-stage.is-fading {
+    opacity: 0;
+  }
+  .sky-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 510px;
+    max-height: calc(100vh - 154px);
+    max-height: calc(100dvh - 154px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--fg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .sky-card:hover {
+    border-color: #9DA3AC;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
+  }
+  .sky-media {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .sky-screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .sky-body {
+    flex: 0 0 auto;
+    padding: 10px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sky-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sky-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: var(--soft);
+    object-fit: cover;
+    display: block;
+    flex: 0 0 auto;
+  }
+  .sky-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .sky-name {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sky-field {
+    display: block;
+    margin-top: 1px;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sky-headline {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: #2C3038;
+    overflow-wrap: anywhere;
+  }
+  .sky-cta {
+    margin-top: 9px;
+  }
+  .sky-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #2C3038;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: background-color .15s;
+  }
+  .sky-card:hover .sky-cta-inner {
+    background: var(--accent);
+  }
+  .sky-ext {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+  .sky-foot {
+    flex: 0 0 auto;
+    margin-top: 8px;
+    padding: 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 26px;
+  }
+  .sky-note {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1440px) {
+  body.has-app-rails .app-rail:not([hidden]) {
+    width: min(176px, calc(100% - 28px));
+  }
+  body.has-app-rails .app-rail-left {
+    margin: 16px 14px 36px 14px;
+  }
+  body.has-app-rails .app-rail-right {
+    margin: 16px 14px 36px 14px;
+  }
+  .sky-card {
+    height: 545px;
+  }
+  .sky-body {
+    padding: 11px 12px 12px;
+  }
+  .sky-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .sky-name { font-size: 13.5px; }
+  .sky-field { font-size: 11px; }
+  .sky-headline { font-size: 13px; margin-top: 9px; }
+  .sky-cta { margin-top: 10px; }
+  .sky-cta-inner { padding: 8px 10px; font-size: 12px; }
+  .sky-note { font-size: 10.5px; }
+}
+
+@media (min-width: 1600px) {
+  body.has-app-rails .app-rail:not([hidden]) {
+    width: min(188px, calc(100% - 40px));
+  }
+  body.has-app-rails .app-rail-left {
+    margin: 16px 20px 36px 20px;
+  }
+  body.has-app-rails .app-rail-right {
+    margin: 16px 20px 36px 20px;
+  }
+  .sky-head h2 { font-size: 11.5px; }
+  .sky-card {
+    height: 575px;
+  }
+  .sky-body {
+    padding: 12px 13px 13px;
+  }
+  .sky-name { font-size: 14px; }
+  .sky-headline { font-size: 13.5px; }
+  .sky-cta-inner { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-stage, .sky-card, .sky-cta-inner {
+    transition: none;
+  }
+}
+
+@media print {
+  .app-rail { display: none !important; }
+  body.has-app-rails .page-body { display: block !important; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="back" href="index.html">← 一覧へ戻る</a>
+  <div class="ttl"><span class="no"><span class="no-t"></span><a class="app-link" href="index.html">アプリで講義を読む</a></span><h1></h1></div>
+  <div class="head-actions">
+    <nav class="seg" aria-label="問題と解答"></nav>
+    <a class="save head-save" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg><span>PDF を保存</span></a>
+  </div>
+</div></header>
+<div class="page-body">
+  <aside class="app-rail app-rail-left" aria-label="i want のアプリ" hidden></aside>
+  <div class="view-wrap">
+    <section class="lec-bar" aria-label="この講義のプリントと保存">
+      <div class="cur-row">
+        <div class="cur-left">
+          <span class="kind-tag"></span>
+          <strong class="cur-name"></strong>
+          <span class="cur-pos"></span>
+        </div>
+        <a class="alt-dl desk-alt" download></a>
+      </div>
+      <nav class="lec-tabs" aria-label="同じ講義のプリント"></nav>
+      <div class="m-save-row">
+        <a class="save m-save" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg><span>PDF を保存</span></a>
+        <a class="alt-dl m-alt" download></a>
+      </div>
+    </section>
+    <main></main>
+    <nav class="bottom-nav" aria-label="前後のプリント">
+      <h2>前後のプリント</h2>
+      <div class="adj"></div>
+    </nav>
+  </div>
+  <aside class="app-rail app-rail-right" aria-label="i want のほかのアプリ" hidden></aside>
+</div>
+<footer>© 2026 i want ・ <a href="index.html">学習プリントの一覧へ</a></footer>
+<script>
+const DATA = [{"name": "化学基礎", "c": [{"n": 1, "t": "物質の構成と化学結合", "l": [{"id": "ch01-1", "no": "1-1", "t": "物質の分類と分離", "p": [{"id": "ch01-1-p1", "t": "混合物と分離"}, {"id": "ch01-1-p2", "t": "元素・単体・化合物"}, {"id": "ch01-1-p3", "t": "元素の検出と三態"}]}, {"id": "ch01-2", "no": "1-2", "t": "原子の構造と周期表", "p": [{"id": "ch01-2-p1", "t": "原子の構造と同位体"}, {"id": "ch01-2-p2", "t": "電子配置とイオン"}, {"id": "ch01-2-p3", "t": "半径と周期表"}]}, {"id": "ch01-3", "no": "1-3", "t": "イオン結合とイオン結晶", "p": [{"id": "ch01-3-p1", "t": "組成式"}, {"id": "ch01-3-p2", "t": "結晶と電解質"}]}, {"id": "ch01-4", "no": "1-4", "t": "共有結合と分子", "p": [{"id": "ch01-4-p1", "t": "電子式と構造式"}, {"id": "ch01-4-p2", "t": "分子の形と極性"}, {"id": "ch01-4-p3", "t": "配位結合と錯イオン"}]}, {"id": "ch01-5", "no": "1-5", "t": "分子間力と分子結晶", "p": [{"id": "ch01-5-p1", "t": "分子間力と水素結合"}, {"id": "ch01-5-p2", "t": "分子結晶と高分子"}]}, {"id": "ch01-6", "no": "1-6", "t": "金属結合と金属結晶", "p": [{"id": "ch01-6-p1", "t": "金属結合と自由電子"}, {"id": "ch01-6-p2", "t": "代表的な金属と合金"}]}]}, {"n": 2, "t": "物質の変化", "l": [{"id": "ch02-1", "no": "2-1", "t": "物質量と濃度", "p": [{"id": "ch02-1-p1", "t": "原子量・分子量・式量"}, {"id": "ch02-1-p2", "t": "物質量"}, {"id": "ch02-1-p3", "t": "溶液の濃度"}]}, {"id": "ch02-2", "no": "2-2", "t": "化学反応式と量的関係", "p": [{"id": "ch02-2-p1", "t": "反応式"}, {"id": "ch02-2-p2", "t": "量的関係"}, {"id": "ch02-2-p3", "t": "過不足のある反応"}]}, {"id": "ch02-3", "no": "2-3", "t": "酸と塩基", "p": [{"id": "ch02-3-p1", "t": "酸・塩基の定義"}, {"id": "ch02-3-p2", "t": "価数と電離度"}]}, {"id": "ch02-4", "no": "2-4", "t": "水素イオン濃度とpH", "p": [{"id": "ch02-4-p1", "t": "水の電離"}, {"id": "ch02-4-p2", "t": "pH"}, {"id": "ch02-4-p3", "t": "pHの測定"}]}, {"id": "ch02-5", "no": "2-5", "t": "中和反応と塩", "p": [{"id": "ch02-5-p1", "t": "中和と塩の分類"}, {"id": "ch02-5-p2", "t": "塩の水溶液の性質"}]}, {"id": "ch02-6", "no": "2-6", "t": "中和滴定", "p": [{"id": "ch02-6-p1", "t": "中和の量的関係"}, {"id": "ch02-6-p2", "t": "滴定に使う器具"}, {"id": "ch02-6-p3", "t": "pHの変化と指示薬"}]}, {"id": "ch02-7", "no": "2-7", "t": "酸化還元反応と酸化数", "p": [{"id": "ch02-7-p1", "t": "酸化・還元の定義"}, {"id": "ch02-7-p2", "t": "酸化数の決め方"}, {"id": "ch02-7-p3", "t": "酸化数の変化"}]}, {"id": "ch02-8", "no": "2-8", "t": "酸化剤・還元剤", "p": [{"id": "ch02-8-p1", "t": "酸化剤と還元剤"}, {"id": "ch02-8-p2", "t": "酸化還元反応式"}, {"id": "ch02-8-p3", "t": "酸化還元滴定"}]}, {"id": "ch02-9", "no": "2-9", "t": "金属のイオン化傾向と電池", "p": [{"id": "ch02-9-p1", "t": "イオン化傾向"}, {"id": "ch02-9-p2", "t": "電池"}]}]}]}, {"name": "化学", "c": [{"n": 3, "t": "物質の状態", "l": [{"id": "ch03-1", "no": "3-1", "t": "固体の構造と結晶格子", "p": [{"id": "ch03-1-p1", "t": "結晶と金属"}, {"id": "ch03-1-p2", "t": "イオン結晶"}, {"id": "ch03-1-p3", "t": "結晶の密度"}]}, {"id": "ch03-2", "no": "3-2", "t": "物質の状態変化と蒸気圧", "p": [{"id": "ch03-2-p1", "t": "蒸気圧"}, {"id": "ch03-2-p2", "t": "沸騰と状態図"}]}, {"id": "ch03-3", "no": "3-3", "t": "気体の性質", "p": [{"id": "ch03-3-p1", "t": "ボイル・シャルルの法則"}, {"id": "ch03-3-p2", "t": "気体の状態方程式"}, {"id": "ch03-3-p3", "t": "分圧と実在気体"}]}, {"id": "ch03-4", "no": "3-4", "t": "溶解と溶解度", "p": [{"id": "ch03-4-p1", "t": "溶解のしくみ"}, {"id": "ch03-4-p2", "t": "固体の溶解度"}, {"id": "ch03-4-p3", "t": "気体の溶解度"}]}, {"id": "ch03-5", "no": "3-5", "t": "希薄溶液の性質とコロイド", "p": [{"id": "ch03-5-p1", "t": "沸点と凝固点"}, {"id": "ch03-5-p2", "t": "電解質と浸透圧"}, {"id": "ch03-5-p3", "t": "コロイド"}]}]}, {"n": 4, "t": "物質の変化と平衡", "l": [{"id": "ch04-1", "no": "4-1", "t": "化学反応とエネルギー", "p": [{"id": "ch04-1-p1", "t": "ΔHの表し方"}, {"id": "ch04-1-p2", "t": "熱量の計算"}, {"id": "ch04-1-p3", "t": "ΔHの計算"}]}, {"id": "ch04-2", "no": "4-2", "t": "電池と電気分解", "p": [{"id": "ch04-2-p1", "t": "電池のしくみ"}, {"id": "ch04-2-p2", "t": "電気分解の反応"}, {"id": "ch04-2-p3", "t": "電気量と生成量"}]}, {"id": "ch04-3", "no": "4-3", "t": "反応速度", "p": [{"id": "ch04-3-p1", "t": "速さの表し方と条件"}, {"id": "ch04-3-p2", "t": "濃度と速さの関係"}]}, {"id": "ch04-4", "no": "4-4", "t": "化学平衡", "p": [{"id": "ch04-4-p1", "t": "Kの求め方"}, {"id": "ch04-4-p2", "t": "条件の変化と平衡"}, {"id": "ch04-4-p3", "t": "弱酸と難溶性の塩"}]}]}, {"n": 5, "t": "非金属元素", "l": [{"id": "ch05-1", "no": "5-1", "t": "元素の分類と周期性", "p": [{"id": "ch05-1-p1", "t": "周期表と元素"}, {"id": "ch05-1-p2", "t": "酸化物の性質"}, {"id": "ch05-1-p3", "t": "オキソ酸と酸化数"}]}, {"id": "ch05-2", "no": "5-2", "t": "水素と貴ガス", "p": [{"id": "ch05-2-p1", "t": "水素の性質と製法"}, {"id": "ch05-2-p2", "t": "貴ガス"}, {"id": "ch05-2-p3", "t": "気体の捕集と乾燥"}]}, {"id": "ch05-3", "no": "5-3", "t": "ハロゲン", "p": [{"id": "ch05-3-p1", "t": "単体の性質"}, {"id": "ch05-3-p2", "t": "塩素の製法と塩素水"}, {"id": "ch05-3-p3", "t": "ハロゲンの化合物"}]}, {"id": "ch05-4", "no": "5-4", "t": "酸素・硫黄", "p": [{"id": "ch05-4-p1", "t": "酸素の同素体"}, {"id": "ch05-4-p2", "t": "硫黄の化合物"}, {"id": "ch05-4-p3", "t": "硫酸"}]}, {"id": "ch05-5", "no": "5-5", "t": "窒素・リン", "p": [{"id": "ch05-5-p1", "t": "窒素とアンモニア"}, {"id": "ch05-5-p2", "t": "窒素の酸化物と硝酸"}, {"id": "ch05-5-p3", "t": "リンの単体と化合物"}]}, {"id": "ch05-6", "no": "5-6", "t": "炭素・ケイ素", "p": [{"id": "ch05-6-p1", "t": "炭素の単体と酸化物"}, {"id": "ch05-6-p2", "t": "ケイ素とセラミックス"}]}]}, {"n": 6, "t": "典型金属", "l": [{"id": "ch06-1", "no": "6-1", "t": "アルカリ金属", "p": [{"id": "ch06-1-p1", "t": "単体の性質"}, {"id": "ch06-1-p2", "t": "炭酸塩とその製法"}]}, {"id": "ch06-2", "no": "6-2", "t": "アルカリ土類金属", "p": [{"id": "ch06-2-p1", "t": "単体の性質"}, {"id": "ch06-2-p2", "t": "石灰と塩"}]}, {"id": "ch06-3", "no": "6-3", "t": "両性金属Al・Sn・Pb", "p": [{"id": "ch06-3-p1", "t": "Alの単体"}, {"id": "ch06-3-p2", "t": "Alの化合物"}, {"id": "ch06-3-p3", "t": "鉛と合金"}]}]}, {"n": 7, "t": "遷移金属", "l": [{"id": "ch07-1", "no": "7-1", "t": "遷移元素と錯イオン", "p": [{"id": "ch07-1-p1", "t": "特徴・錯イオン"}, {"id": "ch07-1-p2", "t": "錯イオンの比較"}]}, {"id": "ch07-2", "no": "7-2", "t": "鉄", "p": [{"id": "ch07-2-p1", "t": "製鉄"}, {"id": "ch07-2-p2", "t": "鉄の単体とイオン"}, {"id": "ch07-2-p3", "t": "鉄イオンの検出と防食"}]}, {"id": "ch07-3", "no": "7-3", "t": "銅", "p": [{"id": "ch07-3-p1", "t": "銅の単体"}, {"id": "ch07-3-p2", "t": "銅の化合物と合金"}]}, {"id": "ch07-4", "no": "7-4", "t": "銀・金", "p": [{"id": "ch07-4-p1", "t": "単体とイオンの反応"}, {"id": "ch07-4-p2", "t": "ハロゲン化銀と王水"}]}, {"id": "ch07-5", "no": "7-5", "t": "クロム・マンガン", "p": [{"id": "ch07-5-p1", "t": "クロムの化合物"}, {"id": "ch07-5-p2", "t": "マンガンの化合物"}]}, {"id": "ch07-6", "no": "7-6", "t": "亜鉛・その他の遷移金属", "p": [{"id": "ch07-6-p1", "t": "亜鉛"}, {"id": "ch07-6-p2", "t": "金属と合金"}]}, {"id": "ch07-7", "no": "7-7", "t": "金属イオンの分離・系統分析", "p": [{"id": "ch07-7-p1", "t": "沈殿の条件"}, {"id": "ch07-7-p2", "t": "分離の順"}, {"id": "ch07-7-p3", "t": "色の判別"}]}]}, {"n": 8, "t": "有機化合物", "l": [{"id": "ch08-1", "no": "8-1", "t": "有機化合物の分類と分析", "p": [{"id": "ch08-1-p1", "t": "特徴と分類"}, {"id": "ch08-1-p2", "t": "同じ分子式"}, {"id": "ch08-1-p3", "t": "分子式の決定"}]}, {"id": "ch08-2", "no": "8-2", "t": "脂肪族炭化水素", "p": [{"id": "ch08-2-p1", "t": "アルカン"}, {"id": "ch08-2-p2", "t": "アルケン"}, {"id": "ch08-2-p3", "t": "アルキン"}]}, {"id": "ch08-3", "no": "8-3", "t": "酸素を含む脂肪族化合物", "p": [{"id": "ch08-3-p1", "t": "アルコール"}, {"id": "ch08-3-p2", "t": "アルデヒドと酸"}, {"id": "ch08-3-p3", "t": "油脂とセッケン"}]}, {"id": "ch08-4", "no": "8-4", "t": "芳香族化合物", "p": [{"id": "ch08-4-p1", "t": "ベンゼン"}, {"id": "ch08-4-p2", "t": "フェノールと医薬品"}, {"id": "ch08-4-p3", "t": "アニリンと分離"}]}]}, {"n": 9, "t": "高分子化合物", "l": [{"id": "ch09-1", "no": "9-1", "t": "高分子化合物の基礎", "p": [{"id": "ch09-1-p1", "t": "重合のしくみ"}, {"id": "ch09-1-p2", "t": "重合度・構造と性質"}]}, {"id": "ch09-2", "no": "9-2", "t": "天然高分子（糖・タンパク質）", "p": [{"id": "ch09-2-p1", "t": "糖類"}, {"id": "ch09-2-p2", "t": "アミノ酸"}, {"id": "ch09-2-p3", "t": "酵素と核酸"}]}, {"id": "ch09-3", "no": "9-3", "t": "合成高分子（繊維・樹脂・ゴム）", "p": [{"id": "ch09-3-p1", "t": "合成繊維"}, {"id": "ch09-3-p2", "t": "合成樹脂"}, {"id": "ch09-3-p3", "t": "合成ゴム"}]}]}]}];
+const KIND = { problems: '問題', answers: '解答' };
+const q = new URLSearchParams(location.search);
+const id = q.get('id'), k = KIND[q.get('k')] ? q.get('k') : 'problems';
+const otherK = k === 'problems' ? 'answers' : 'problems';
+const ALL = [];
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨';
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => {
+  (l.p || []).forEach((p, i) => ALL.push({ b, l, id: p.id, sub: `${CIRCLED[i]} ${p.t}`, isPart: true }));
+  ALL.push({ b, l, id: l.id, sub: l.p && l.p.length ? 'まとめ' : '', isPart: false });
+})));
+
+const label = x => x.sub ? `${x.l.t} ${x.sub}` : x.l.t;
+const idx = ALL.findIndex(x => x.id === id);
+const hit = idx >= 0 ? ALL[idx] : null;
+const main = document.querySelector('main');
+const lecBar = document.querySelector('.lec-bar');
+const bottomNav = document.querySelector('.bottom-nav');
+
+if (!hit) {
+  document.querySelector('header .bar').innerHTML = '<a class="back" href="index.html">← 一覧へ戻る</a>';
+  lecBar.remove();
+  bottomNav.remove();
+  main.innerHTML = '<div class="missing-box"><p>プリントが見つかりませんでした。一覧から選び直してください。</p><a href="index.html">学習プリントの一覧へ戻る</a></div>';
+} else {
+  const { b, l } = hit;
+  const hasParts = l.p && l.p.length > 0;
+  const name = `${b.name} ${l.no} ${label(hit)}`;
+  document.title = `${name}（${KIND[k]}）｜化学マスター 学習プリント`;
+
+  document.querySelector('.ttl .no-t').textContent = `${b.name} ${l.no}`;
+  document.querySelector('.ttl .app-link').href = `open/${l.id}`;
+  document.querySelector('.ttl h1').textContent = l.t;
+
+  document.querySelector('.seg').innerHTML = Object.keys(KIND).map(x =>
+    `<a href="?id=${hit.id}&k=${x}"${x === k ? ' aria-current="page"' : ''}>${KIND[x]}</a>`).join('');
+
+  const fileBase = `化学マスター_${b.name}${l.no}_${label(hit).replace(/ /g, '_')}`;
+  document.querySelectorAll('.save').forEach(el => {
+    el.href = `pdf/${hit.id}-${k}.pdf`;
+    el.setAttribute('download', `${fileBase}_${KIND[k]}.pdf`);
+    el.querySelector('span').textContent = `${KIND[k]}の PDF を保存`;
+  });
+  document.querySelectorAll('.alt-dl').forEach(el => {
+    el.href = `pdf/${hit.id}-${otherK}.pdf`;
+    el.setAttribute('download', `${fileBase}_${KIND[otherK]}.pdf`);
+    el.textContent = `${KIND[otherK]}の PDF も保存`;
+  });
+
+  const siblings = ALL.filter(x => x.l.id === l.id);
+  const posInLec = siblings.findIndex(x => x.id === hit.id) + 1;
+  const tagEl = document.querySelector('.kind-tag');
+  const nameEl = document.querySelector('.cur-name');
+  const posEl = document.querySelector('.cur-pos');
+  const tabsEl = document.querySelector('.lec-tabs');
+
+  if (hasParts) {
+    if (hit.isPart) {
+      tagEl.textContent = 'テーマごと';
+      nameEl.textContent = hit.sub;
+    } else {
+      tagEl.textContent = 'まとめ';
+      tagEl.classList.add('is-sum');
+      nameEl.textContent = 'まとめ（講義全体）';
+    }
+    posEl.textContent = `全${siblings.length}枚のうち ${posInLec}枚目`;
+    tabsEl.innerHTML = siblings.map(x => {
+      const curAttr = x.id === hit.id ? ' aria-current="page"' : '';
+      const cls = x.isPart ? '' : ' class="is-sum-tab"';
+      const txt = x.isPart ? esc(x.sub) : 'まとめ';
+      return `<a href="?id=${x.id}&k=${k}"${cls}${curAttr}>${txt}</a>`;
+    }).join('');
+  } else {
+    tagEl.textContent = 'まとめ';
+    tagEl.classList.add('is-sum');
+    nameEl.textContent = `${l.t}（講義全体）`;
+    posEl.remove();
+    tabsEl.remove();
+  }
+
+  const img = new Image();
+  img.className = 'sheet';
+  img.src = `pages/${hit.id}-${k}.webp`;
+  img.alt = `${name}の${KIND[k]}のプリント`;
+  main.appendChild(img);
+
+  const prev = idx > 0 ? ALL[idx - 1] : null;
+  const next = idx < ALL.length - 1 ? ALL[idx + 1] : null;
+  if (!prev && !next) {
+    bottomNav.remove();
+  } else {
+    const prevHtml = prev
+      ? `<a class="prev" href="?id=${prev.id}&k=${k}"><span class="dir">← 前のプリント</span><span class="lec-no">${esc(prev.b.name)} ${esc(prev.l.no)}</span><span class="lec-t">${esc(label(prev))}</span></a>`
+      : '<span class="spacer" aria-hidden="true"></span>';
+    const nextHtml = next
+      ? `<a class="next" href="?id=${next.id}&k=${k}"><span class="dir">次のプリント →</span><span class="lec-no">${esc(next.b.name)} ${esc(next.l.no)}</span><span class="lec-t">${esc(label(next))}</span></a>`
+      : '<span class="spacer" aria-hidden="true"></span>';
+    document.querySelector('.adj').innerHTML = prevHtml + nextHtml;
+  }
+
+  (function setupAppSkyscrapers() {
+    const leftRail = document.querySelector('.app-rail-left');
+    const rightRail = document.querySelector('.app-rail-right');
+    if (!leftRail || !rightRail) return;
+
+    const wideMq = window.matchMedia ? window.matchMedia('(min-width: 1260px)') : null;
+    let started = false;
+
+    const start = async () => {
+      if (started) return;
+      started = true;
+
+      const isSafeHttpUrl = u => typeof u === 'string' && /^https?:\/\//i.test(u.trim());
+      const isSafeImgUrl = u => typeof u === 'string' && /^(https?:\/\/|\.\.?\/|\/)/i.test(u.trim());
+
+      let apps = [];
+      try {
+        const res = await fetch('../apps.json');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || !Array.isArray(json.apps)) return;
+        apps = json.apps.filter(a => a
+          && typeof a.name === 'string' && a.name.trim()
+          && ((typeof a.headline === 'string' && a.headline.trim())
+            || (typeof a.copy === 'string' && a.copy.trim()))
+          && isSafeImgUrl(a.icon)
+          && (isSafeImgUrl(a.ad) || isSafeImgUrl(a.screen))
+          && isSafeHttpUrl(a.url));
+      } catch (_) {
+        return;
+      }
+      if (!apps.length) return;
+
+      const hasRight = apps.length >= 2;
+      const totalPairs = Math.ceil(apps.length / 2);
+      const canRotate = totalPairs > 1;
+      const INTERVAL_MS = 8000;
+
+      let pairIdx = 0;
+      let hoverCount = 0;
+      let focusCount = 0;
+      let intervalId = null;
+      let swapTimer = null;
+
+      const reducedMotionMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const isReducedMotion = () => !!(reducedMotionMq && reducedMotionMq.matches);
+
+      const extIcon = '<svg class="sky-ext" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h5v5M10.5 3.5l-6 6"/></svg>';
+
+      const formatHeadline = a => {
+        const raw = (typeof a.headline === 'string' && a.headline.trim())
+          ? a.headline.trim()
+          : a.copy.trim();
+        return raw.split(/\r?\n/).map(s => esc(s.trim())).filter(Boolean).join('<br>');
+      };
+
+      const cardHtml = a => `<a class="sky-card" href="${esc(a.url.trim())}" target="_blank" rel="noopener noreferrer" title="${esc(a.name)}を App Store で開く">`
+        + `<div class="sky-media"><img class="sky-screen" src="${esc((isSafeImgUrl(a.ad) ? a.ad : a.screen).trim())}" alt="${esc(a.name)}の画面" loading="lazy" decoding="async"></div>`
+        + `<div class="sky-body">`
+          + `<div class="sky-brand">`
+            + `<img class="sky-ico" src="${esc(a.icon.trim())}" alt="" loading="lazy" decoding="async">`
+            + `<div class="sky-meta">`
+              + `<h3 class="sky-name">${esc(a.name)}</h3>`
+              + (typeof a.field === 'string' && a.field.trim() ? `<span class="sky-field">${esc(a.field)}</span>` : '')
+            + `</div>`
+          + `</div>`
+          + `<p class="sky-headline">${formatHeadline(a)}</p>`
+          + `<div class="sky-cta"><span class="sky-cta-inner">App Store で見る${extIcon}</span></div>`
+        + `</div>`
+        + `</a>`;
+
+      leftRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
+        + `<div class="sky-stage"></div>`
+        + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
+
+      if (hasRight) {
+        rightRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
+          + `<div class="sky-stage"></div>`
+          + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
+      }
+
+      const leftStage = leftRail.querySelector('.sky-stage');
+      const rightStage = hasRight ? rightRail.querySelector('.sky-stage') : null;
+
+      const attachImgFallback = root => {
+        if (!root) return;
+        root.querySelectorAll('img').forEach(im => {
+          im.addEventListener('error', () => { im.style.visibility = 'hidden'; }, { once: true });
+        });
+      };
+
+      const getPair = pIdx => {
+        const leftIdx = (pIdx * 2) % apps.length;
+        const rightIdx = hasRight ? (leftIdx + 1) % apps.length : -1;
+        return {
+          left: apps[leftIdx],
+          right: rightIdx >= 0 ? apps[rightIdx] : null
+        };
+      };
+
+      const renderImmediate = () => {
+        const { left, right } = getPair(pairIdx);
+        leftStage.innerHTML = cardHtml(left);
+        attachImgFallback(leftStage);
+        if (rightStage && right) {
+          rightStage.innerHTML = cardHtml(right);
+          attachImgFallback(rightStage);
+        }
+      };
+
+      const showPair = (nextIdx, animate) => {
+        pairIdx = (nextIdx + totalPairs) % totalPairs;
+        if (swapTimer) {
+          clearTimeout(swapTimer);
+          swapTimer = null;
+        }
+        if (!animate || isReducedMotion()) {
+          leftStage.classList.remove('is-fading');
+          if (rightStage) rightStage.classList.remove('is-fading');
+          renderImmediate();
+          return;
+        }
+        leftStage.classList.add('is-fading');
+        if (rightStage) rightStage.classList.add('is-fading');
+        swapTimer = setTimeout(() => {
+          renderImmediate();
+          leftStage.classList.remove('is-fading');
+          if (rightStage) rightStage.classList.remove('is-fading');
+          swapTimer = null;
+        }, 180);
+      };
+
+      const stopTimer = () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      };
+
+      const syncTimer = () => {
+        stopTimer();
+        if (!canRotate || isReducedMotion() || hoverCount > 0 || focusCount > 0 || document.hidden) {
+          return;
+        }
+        intervalId = setInterval(() => {
+          if (wideMq && !wideMq.matches) return;
+          showPair(pairIdx + 1, true);
+        }, INTERVAL_MS);
+      };
+
+      if (canRotate) {
+        [leftRail, rightRail].forEach(rail => {
+          rail.addEventListener('mouseenter', () => { hoverCount++; syncTimer(); });
+          rail.addEventListener('mouseleave', () => { hoverCount = Math.max(0, hoverCount - 1); syncTimer(); });
+          rail.addEventListener('focusin', () => { focusCount++; syncTimer(); });
+          rail.addEventListener('focusout', () => { focusCount = Math.max(0, focusCount - 1); syncTimer(); });
+        });
+
+        document.addEventListener('visibilitychange', syncTimer);
+        if (reducedMotionMq && typeof reducedMotionMq.addEventListener === 'function') {
+          reducedMotionMq.addEventListener('change', syncTimer);
+        }
+      }
+
+      leftRail.hidden = false;
+      rightRail.hidden = !hasRight;
+      document.body.classList.add('has-app-rails');
+      renderImmediate();
+      syncTimer();
+    };
+
+    if (!wideMq || wideMq.matches) {
+      start();
+    } else if (typeof wideMq.addEventListener === 'function') {
+      const onWide = e => {
+        if (e.matches) {
+          wideMq.removeEventListener('change', onWide);
+          start();
+        }
+      };
+      wideMq.addEventListener('change', onWide);
+    }
+  })();
+}
+</script>
+</body>
+</html>
