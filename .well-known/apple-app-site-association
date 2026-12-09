@@ -6,6 +6,12 @@
         "components": [
           { "/": "/kairan/i/*", "comment": "kairan の招待リンク" }
         ]
+      },
+      {
+        "appIDs": ["2CNDZ4WJ26.com.otsukaryo.mathproject"],
+        "components": [
+          { "/": "/sugoku-print/open/*", "comment": "数極の講義を開く（学習プリントの QR コード）" }
+        ]
       }
     ]
   }
