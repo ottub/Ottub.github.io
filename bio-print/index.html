@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物マスター 学習プリント｜i want</title>
+<meta name="description" content="アプリ「生物マスター」の講義に沿った、高校の生物基礎・生物の教科書レベルの練習問題プリント（A4・問題と解答）。無料で、授業や家庭学習に自由に印刷できます。">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root {
+  --accent: #108555;
+  --accent-soft: #E4F3EC;
+  --accent-line: #B5DCC8;
+  --bg: #ECEEF1;
+  --fg: #1A1A1D;
+  --muted: #5a5f66;
+  --line: #C9CDD3;
+  --line-soft: #E3E6EB;
+  --paper: #FFFFFF;
+  --soft: #F5F6F8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ヘッダー */
+.hero {
+  text-align: center;
+  padding: 32px 24px 20px;
+}
+.subj-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.subj-tabs a { display: inline-block; min-width: 72px; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.subj-tabs a:hover { color: var(--fg); }
+.subj-tabs a[aria-current="page"] { background: var(--accent); color: #fff; }
+.m-mode[hidden] { display: none !important; }
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: .04em;
+  line-height: 1.3;
+}
+.hero .bar {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin: 10px auto 0;
+}
+.hero p {
+  margin: 10px auto 0;
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hero p .ib { display: inline-block; }
+.hero p a { color: var(--accent); }
+.facts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.facts span {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 2px 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* モバイル検索・ナビ */
+.m-search, .m-nav, .m-note { display: none; }
+
+/* 全体レイアウト */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* 左サイドバー */
+.side {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.side-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 8px;
+  margin: 0 0 8px;
+}
+.side-search:focus-within, .search-box:focus-within {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(16, 133, 85, .15);
+}
+.side-search svg { width: 15px; height: 15px; color: var(--muted); flex: 0 0 auto; }
+.side-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  padding: 6px 6px;
+  outline: none;
+}
+.lec-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-clear {
+  display: none;
+  border: 0;
+  background: #DDE0E5;
+  color: var(--muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.search-clear.show { display: inline-flex; }
+.search-clear:hover { color: var(--fg); }
+.side-body.dimmed { opacity: .55; transition: opacity .15s; }
+.side-body.dimmed:hover { opacity: 1; }
+.mode {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 0 6px;
+  background: #DDE0E5;
+  border-radius: 9px;
+}
+.mode button {
+  flex: 1;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 4px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode button[aria-pressed=true] {
+  background: var(--paper);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.side details { border-radius: 9px; }
+.side details + details { margin-top: 1px; }
+.side summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.side summary::-webkit-details-marker { display: none; }
+.side summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform .15s;
+  margin: 0 2px 0 1px;
+}
+.side details[open] > summary::before { transform: rotate(45deg); }
+.side summary .n {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.side summary:hover { background: var(--soft); }
+.side details.cur > summary { color: var(--accent); }
+.side ul { list-style: none; margin: 0 0 4px; padding: 0 0 0 20px; }
+.side li a {
+  display: block;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.side li a:hover { background: var(--soft); }
+.side li a[aria-current=true] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.side .note {
+  margin: 6px 8px 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* メイン領域 */
+main { min-width: 0; padding: 0 0 24px; }
+.search-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 2px 0 14px;
+}
+.search-head h1 { margin: 0; font-size: 20px; }
+.search-head .cnt { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.clear-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.clear-btn:hover { background: var(--soft); }
+.empty {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.empty p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.course { margin: 0; font-size: 23px; line-height: 1.3; }
+
+.chap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 22px 0 10px;
+  scroll-margin-top: 16px;
+}
+.chap-bar:first-of-type { margin-top: 12px; }
+.chap {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.35;
+}
+.chap small {
+  color: var(--accent);
+  font-size: 14px;
+  margin-right: 8px;
+}
+.expand-all {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.expand-all:hover { background: var(--soft); border-color: #9DA3AC; }
+
+/* 3列プレビュー重視・開閉カード */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-top {
+  display: flex;
+  flex-direction: column;
+}
+.th-link {
+  display: block;
+  position: relative;
+  border-bottom: 1px solid var(--line-soft);
+  background: #fff;
+  overflow: hidden;
+}
+.th-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 92%);
+  pointer-events: none;
+}
+.th-link img {
+  width: 100%;
+  aspect-ratio: 210 / 138;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  background: #fff;
+  transition: transform .2s ease;
+}
+.th-link:hover img { transform: scale(1.02); }
+.card-body {
+  padding: 12px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.no {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.part-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  line-height: 1.45;
+}
+.card .t {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* まとめ行 */
+.sum-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.sum-lbl {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sum-btns {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.dl {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 6px 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.dl.q {
+  background: #2C3038;
+  color: #fff;
+  border: 1px solid #2C3038;
+}
+.dl.q:hover { background: #141518; border-color: #141518; }
+.dl.a {
+  background: var(--paper);
+  color: #3B4048;
+  border: 1px solid var(--line);
+}
+.dl.a:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+/* 講義ごとのプリント開閉ドロワー */
+.drawer {
+  border-top: 1px solid var(--line-soft);
+  background: #FAFBFD;
+}
+.drawer-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: inherit;
+  color: var(--fg);
+  transition: background-color .15s;
+}
+.drawer-btn:hover { background: #F1F3F7; }
+.drawer-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.drawer-ttl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.drawer-ttl .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform .15s;
+  margin-right: 2px;
+  margin-top: -3px;
+  flex: 0 0 auto;
+}
+.drawer.open .chev {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+.drawer-preview {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.drawer.open .drawer-preview { display: none; }
+.drawer-panel {
+  display: none;
+  padding: 2px 12px 12px;
+  flex-direction: column;
+  gap: 7px;
+}
+.drawer.open .drawer-panel { display: flex; }
+.d-item {
+  background: var(--paper);
+  border: 1px solid #E1E4EA;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.d-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--fg);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.d-name:hover { text-decoration: underline; }
+.d-num {
+  color: var(--accent);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.d-btns {
+  display: flex;
+  gap: 6px;
+}
+.d-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 5px 8px;
+  line-height: 1.2;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.d-btn.q {
+  background: #E4E8EE;
+  color: var(--fg);
+  border: 1px solid #CDD3DC;
+}
+.d-btn.q:hover { background: #2C3038; border-color: #2C3038; color: #fff; }
+.d-btn.a {
+  background: var(--paper);
+  color: #3B4048;
+  border: 1px solid var(--line);
+}
+.d-btn.a:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+/* タブレット・スマホ */
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .hero { padding: 16px 16px 10px; }
+  .hero h1 { font-size: 21px; }
+  .hero .bar { width: 68px; height: 3px; margin-top: 8px; }
+  .hero p { font-size: 13px; line-height: 1.55; margin-top: 8px; }
+  .facts { gap: 6px; margin-top: 10px; }
+  .facts span { font-size: 11px; padding: 2px 9px; }
+  .m-search { display: block; padding: 0 14px 10px; }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 10px;
+  }
+  .search-box svg { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--fg);
+    padding: 8px 8px;
+    outline: none;
+  }
+  .search-box .search-clear { width: 24px; height: 24px; font-size: 14px; }
+  .m-nav {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  }
+  .m-nav.dimmed .m-row1, .m-nav.dimmed .m-row2 { opacity: .55; transition: opacity .15s; }
+  .m-row1 { display: flex; align-items: stretch; border-bottom: 1px solid #E5E7EB; }
+  .m-tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 4px;
+    gap: 0;
+  }
+  .m-tabs::-webkit-scrollbar, .m-row2::-webkit-scrollbar { display: none; }
+  .m-tabs button {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 10px 6.5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .m-tabs button[aria-selected=true] {
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .m-mode {
+    flex: 0 0 auto;
+    border: 0;
+    border-left: 1px solid #E5E7EB;
+    background: var(--soft);
+    color: var(--fg);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 10px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .m-row2 {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 7px 12px;
+    background: var(--paper);
+  }
+  .m-row2 button {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .m-row2 button[aria-current=true] {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .wrap { grid-template-columns: 1fr; gap: 0; padding: 12px 14px 0; }
+  .side { display: none; }
+  .search-head { margin: 2px 0 12px; }
+  .search-head h1 { font-size: 17px; }
+  .course { margin: 0; font-size: 20px; }
+  .chap-bar { margin: 16px 0 8px; scroll-margin-top: 96px; }
+  .chap { font-size: 16px; }
+  .expand-all { font-size: 12px; padding: 5px 10px; }
+  .m-note { display: block; margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .th-link {
+    flex: 0 0 88px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+  }
+  .th-link img { aspect-ratio: 210 / 150; }
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    gap: 6px;
+  }
+  .card .t { font-size: 15px; }
+  .dl { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .drawer-btn { padding: 11px 12px; min-height: 48px; }
+  .drawer-panel { padding: 2px 12px 12px; gap: 8px; }
+  .d-item { padding: 10px 10px; gap: 8px; }
+  .d-btn { min-height: 38px; font-size: 13px; }
+}
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 28px 24px 36px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <nav class="subj-tabs" aria-label="教科"><a href="../sugoku-print/">数学</a><a href="../chem-print/">化学</a><a href="../bio-print/" aria-current="page">生物</a></nav>
+  <h1>生物マスター 学習プリント</h1>
+  <div class="bar"></div>
+  <p><span class="ib">アプリ「<a href="https://apps.apple.com/jp/app/id6796595184" target="_blank" rel="noopener noreferrer">生物マスター</a>」の講義に沿った</span> <span class="ib">A4 の練習プリントです。</span><span class="ib">どのプリントも問題と解答の2枚組で、</span><span class="ib">節ごとのまとめに加えて、</span><span class="ib">講義ごとのプリントもあります。</span></p>
+  <div class="facts"><span>38節</span><span>無料</span><span>授業・家庭学習に自由に印刷できます</span></div>
+</div>
+<div class="m-search">
+  <div class="search-box">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="m-lec-search" class="lec-search" placeholder="題名で探す（例：酵素、免疫）" aria-label="プリントの題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+</div>
+<nav class="m-nav" aria-label="科目と単元の切り替え">
+  <div class="m-row1">
+    <div class="m-tabs" role="tablist" aria-label="科目"></div>
+    <button type="button" class="m-mode"></button>
+  </div>
+  <div class="m-row2" aria-label="単元"></div>
+</nav>
+<div class="wrap">
+<nav class="side" aria-label="科目と単元">
+  <div class="side-search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="lec-search" class="lec-search" placeholder="題名で探す（例：酵素）" aria-label="プリントの題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+  <div class="side-body"></div>
+</nav>
+<main></main>
+</div>
+<footer>© 2026 i want ・ <a href="../">i want のトップへ戻る</a></footer>
+<script>
+const DATA = [{"name": "生物基礎", "c": [{"h": "序章", "t": "予備学習", "l": [{"id": "k1-0", "no": "序章", "t": "予備学習（顕微鏡）", "p": [{"id": "k1-0-p1", "t": "顕微鏡の操作法"}, {"id": "k1-0-p2", "t": "プレパラートと像の見え方"}, {"id": "k1-0-p3", "t": "ミクロメーターによる測定"}, {"id": "k1-0-p4", "t": "いろいろな顕微鏡"}]}]}, {"h": "第1章", "t": "生物の特徴", "l": [{"id": "k1-1", "no": "第1章 第1節", "t": "生物の多様性と共通性", "p": [{"id": "k1-1-p1", "t": "生物の多様性と適応"}, {"id": "k1-1-p2", "t": "進化と系統・系統樹"}, {"id": "k1-1-p3", "t": "すべての生物に共通する特徴"}, {"id": "k1-1-p4", "t": "真核細胞のつくり"}, {"id": "k1-1-p5", "t": "細胞小器官のはたらき"}, {"id": "k1-1-p6", "t": "原核細胞と原核生物"}, {"id": "k1-1-p7", "t": "細胞の大きさと分解能"}, {"id": "k1-1-p8", "t": "ウイルス"}]}, {"id": "k1-2", "no": "第1章 第2節", "t": "エネルギーと代謝", "p": [{"id": "k1-2-p1", "t": "生命活動とエネルギー"}, {"id": "k1-2-p2", "t": "同化・異化と代謝"}, {"id": "k1-2-p3", "t": "ATPとエネルギーの受け渡し"}]}, {"id": "k1-3", "no": "第1章 第3節", "t": "呼吸と光合成", "p": [{"id": "k1-3-p1", "t": "呼吸とミトコンドリア"}, {"id": "k1-3-p2", "t": "光合成と葉緑体"}, {"id": "k1-3-p3", "t": "エネルギーの流れと発酵"}, {"id": "k1-3-p4", "t": "酵素と基質特異性"}, {"id": "k1-3-p5", "t": "酵素のはたらきと温度・pH"}]}]}, {"h": "第2章", "t": "遺伝子とそのはたらき", "l": [{"id": "k2-1", "no": "第2章 第1節", "t": "遺伝情報とDNA", "p": [{"id": "k2-1-p1", "t": "遺伝子とDNA"}, {"id": "k2-1-p2", "t": "DNAの構造と塩基の相補性"}, {"id": "k2-1-p3", "t": "塩基配列と遺伝情報"}, {"id": "k2-1-p4", "t": "DNA研究の歴史"}]}, {"id": "k2-2", "no": "第2章 第2節", "t": "遺伝情報の複製と分配", "p": [{"id": "k2-2-p1", "t": "細胞周期"}, {"id": "k2-2-p2", "t": "DNAの複製"}, {"id": "k2-2-p3", "t": "遺伝情報の分配と体細胞分裂"}]}, {"id": "k2-3", "no": "第2章 第3節", "t": "遺伝情報の発現", "p": [{"id": "k2-3-p1", "t": "タンパク質とアミノ酸"}, {"id": "k2-3-p2", "t": "転写"}, {"id": "k2-3-p3", "t": "翻訳と遺伝暗号"}, {"id": "k2-3-p4", "t": "細胞の分化と遺伝子発現"}, {"id": "k2-3-p5", "t": "ゲノム"}]}]}, {"h": "第3章", "t": "ヒトの体内環境の維持", "l": [{"id": "k3-1", "no": "第3章 第1節", "t": "体内での情報伝達と調節", "p": [{"id": "k3-1-p1", "t": "体内環境と体液"}, {"id": "k3-1-p2", "t": "神経系のつくり"}, {"id": "k3-1-p3", "t": "自律神経による調節"}, {"id": "k3-1-p4", "t": "内分泌とホルモン"}, {"id": "k3-1-p5", "t": "ホルモンの分泌調節"}]}, {"id": "k3-2", "no": "第3章 第2節", "t": "体内環境の維持のしくみ", "p": [{"id": "k3-2-p1", "t": "血糖濃度の調節"}, {"id": "k3-2-p2", "t": "糖尿病"}, {"id": "k3-2-p3", "t": "体温の調節"}, {"id": "k3-2-p4", "t": "血液とその成分"}, {"id": "k3-2-p5", "t": "血液の凝固"}, {"id": "k3-2-p6", "t": "肝臓と腎臓のはたらき"}]}, {"id": "k3-3", "no": "第3章 第3節", "t": "免疫のはたらき", "p": [{"id": "k3-3-p1", "t": "自然免疫"}, {"id": "k3-3-p2", "t": "適応免疫"}, {"id": "k3-3-p3", "t": "免疫記憶とワクチン"}, {"id": "k3-3-p4", "t": "免疫と病気"}]}]}, {"h": "第4章", "t": "生物の多様性と生態系", "l": [{"id": "k4-1", "no": "第4章 第1節", "t": "植生と遷移", "p": [{"id": "k4-1-p1", "t": "植生と相観"}, {"id": "k4-1-p2", "t": "光の強さと光合成"}, {"id": "k4-1-p3", "t": "森林の階層構造"}, {"id": "k4-1-p4", "t": "遷移のしくみ"}, {"id": "k4-1-p5", "t": "二次遷移とギャップ"}]}, {"id": "k4-2", "no": "第4章 第2節", "t": "植生の分布とバイオーム", "p": [{"id": "k4-2-p1", "t": "バイオームと気候"}, {"id": "k4-2-p2", "t": "世界のバイオーム"}, {"id": "k4-2-p3", "t": "日本のバイオーム"}]}, {"id": "k4-3", "no": "第4章 第3節", "t": "生態系と生物の多様性", "p": [{"id": "k4-3-p1", "t": "生態系の成り立ち"}, {"id": "k4-3-p2", "t": "食物連鎖と生態ピラミッド"}, {"id": "k4-3-p3", "t": "種多様性とキーストーン種"}]}, {"id": "k4-4", "no": "第4章 第4節", "t": "生態系のバランスと保全", "p": [{"id": "k4-4-p1", "t": "生態系のバランスと自然浄化"}, {"id": "k4-4-p2", "t": "外来生物"}, {"id": "k4-4-p3", "t": "森林の破壊と地球温暖化"}, {"id": "k4-4-p4", "t": "生態系サービスと保全"}]}]}]}, {"name": "生物", "c": [{"h": "第1編", "t": "生物の進化", "l": [{"id": "s1-1", "no": "第1編 第1章", "t": "生命の起源と生物の進化", "p": [{"id": "s1-1-p1", "t": "生命の起源と化学進化"}, {"id": "s1-1-p2", "t": "生物の出現と大気の変化"}]}, {"id": "s1-2", "no": "第1編 第2章", "t": "遺伝子の変化と進化のしくみ", "p": [{"id": "s1-2-p1", "t": "遺伝子の変化と突然変異"}, {"id": "s1-2-p2", "t": "減数分裂と染色体"}, {"id": "s1-2-p3", "t": "連鎖・組換えと組換え価"}, {"id": "s1-2-p4", "t": "遺伝子頻度と進化のしくみ"}, {"id": "s1-2-p5", "t": "ハーディ＝ワインベルグの法則"}, {"id": "s1-2-p6", "t": "種分化と隔離"}]}, {"id": "s1-3", "no": "第1編 第3章", "t": "生物の系統と人類の進化", "p": [{"id": "s1-3-p1", "t": "分類・学名と3ドメイン"}, {"id": "s1-3-p2", "t": "分子系統樹と分子時計"}, {"id": "s1-3-p3", "t": "人類の系統と進化"}]}]}, {"h": "第2編", "t": "生命現象と物質", "l": [{"id": "s2-1", "no": "第2編 第1章", "t": "細胞と分子", "p": [{"id": "s2-1-p1", "t": "細胞小器官と細胞骨格"}, {"id": "s2-1-p2", "t": "生体膜のつくり"}, {"id": "s2-1-p3", "t": "タンパク質の構造と性質"}, {"id": "s2-1-p4", "t": "酵素のはたらきと調節"}, {"id": "s2-1-p5", "t": "膜輸送と能動輸送"}, {"id": "s2-1-p6", "t": "受容体と情報伝達"}]}, {"id": "s2-2", "no": "第2編 第2章", "t": "代謝", "p": [{"id": "s2-2-p1", "t": "代謝とATP・電子伝達体"}, {"id": "s2-2-p2", "t": "呼吸と発酵"}, {"id": "s2-2-p3", "t": "光合成"}]}]}, {"h": "第3編", "t": "遺伝情報の発現と発生", "l": [{"id": "s3-1", "no": "第3編 第1章", "t": "DNAの構造と複製", "p": [{"id": "s3-1-p1", "t": "DNAの構造とヌクレオチド鎖"}, {"id": "s3-1-p2", "t": "半保存的複製"}, {"id": "s3-1-p3", "t": "複製のしくみと複製起点"}]}, {"id": "s3-2", "no": "第3編 第2章", "t": "遺伝情報の発現", "p": [{"id": "s3-2-p1", "t": "遺伝情報の流れとRNA"}, {"id": "s3-2-p2", "t": "転写とスプライシング"}, {"id": "s3-2-p3", "t": "翻訳とコドン"}, {"id": "s3-2-p4", "t": "真核細胞と原核細胞の違い"}]}, {"id": "s3-3", "no": "第3編 第3章", "t": "遺伝子の発現調節", "p": [{"id": "s3-3-p1", "t": "遺伝子の発現調節のしくみ"}, {"id": "s3-3-p2", "t": "原核生物の発現調節（オペロン）"}, {"id": "s3-3-p3", "t": "真核生物の発現調節"}, {"id": "s3-3-p4", "t": "RNA干渉とDNA・ヒストンの修飾"}]}, {"id": "s3-4", "no": "第3編 第4章", "t": "発生と遺伝子発現", "p": [{"id": "s3-4-p1", "t": "動物の配偶子形成と受精"}, {"id": "s3-4-p2", "t": "カエルの発生"}, {"id": "s3-4-p3", "t": "誘導と形成体"}, {"id": "s3-4-p4", "t": "ショウジョウバエの発生と調節遺伝子"}]}, {"id": "s3-5", "no": "第3編 第5章", "t": "遺伝子を扱う技術", "p": [{"id": "s3-5-p1", "t": "遺伝子組換えとベクター"}, {"id": "s3-5-p2", "t": "ゲノム編集"}, {"id": "s3-5-p3", "t": "PCR法と電気泳動"}, {"id": "s3-5-p4", "t": "塩基配列の解析とゲノム"}, {"id": "s3-5-p5", "t": "遺伝子を扱う技術と人間生活"}]}]}, {"h": "第4編", "t": "生物の環境応答", "l": [{"id": "s4-1", "no": "第4編 第1章", "t": "刺激の受容", "p": [{"id": "s4-1-p1", "t": "受容器と適刺激"}, {"id": "s4-1-p2", "t": "眼の構造と光の受容"}, {"id": "s4-1-p3", "t": "明暗順応・盲斑・視覚経路"}, {"id": "s4-1-p4", "t": "聴覚器・平衡受容器・味覚・嗅覚"}]}, {"id": "s4-2", "no": "第4編 第2章", "t": "ニューロンとその興奮", "p": [{"id": "s4-2-p1", "t": "ニューロンの構造と神経系"}, {"id": "s4-2-p2", "t": "静止電位と活動電位"}, {"id": "s4-2-p3", "t": "興奮の伝導と全か無かの法則"}, {"id": "s4-2-p4", "t": "興奮の伝達とシナプス"}]}, {"id": "s4-3", "no": "第4編 第3章", "t": "情報の統合", "p": [{"id": "s4-3-p1", "t": "神経系の区分"}, {"id": "s4-3-p2", "t": "脳の構造とはたらき"}, {"id": "s4-3-p3", "t": "脊髄と反射"}]}, {"id": "s4-4", "no": "第4編 第4章", "t": "刺激への反応", "p": [{"id": "s4-4-p1", "t": "筋肉の構造"}, {"id": "s4-4-p2", "t": "筋収縮のしくみとカルシウムイオン"}, {"id": "s4-4-p3", "t": "単収縮・強縮とエネルギー"}]}, {"id": "s4-5", "no": "第4編 第5章", "t": "動物の行動", "p": [{"id": "s4-5-p1", "t": "かぎ刺激と生得的行動"}, {"id": "s4-5-p2", "t": "定位"}, {"id": "s4-5-p3", "t": "フェロモンとコミュニケーション"}, {"id": "s4-5-p4", "t": "学習と記憶"}]}, {"id": "s4-6", "no": "第4編 第6章", "t": "植物の生活と成長の調節", "p": [{"id": "s4-6-p1", "t": "環境要因の受容と植物ホルモン"}, {"id": "s4-6-p2", "t": "発芽の調節と光発芽種子"}, {"id": "s4-6-p3", "t": "オーキシンと細胞の伸長"}, {"id": "s4-6-p4", "t": "光屈性と重力屈性"}]}, {"id": "s4-7", "no": "第4編 第7章", "t": "器官の分化と花芽形成", "p": [{"id": "s4-7-p1", "t": "植物の器官と組織"}, {"id": "s4-7-p2", "t": "光周性と限界暗期"}, {"id": "s4-7-p3", "t": "フロリゲンと花芽形成"}, {"id": "s4-7-p4", "t": "花の構造とABCモデル"}]}, {"id": "s4-8", "no": "第4編 第8章", "t": "環境の変化に対する応答", "p": [{"id": "s4-8-p1", "t": "気孔の開閉の調節"}, {"id": "s4-8-p2", "t": "病原体・食害・低温への防御"}]}, {"id": "s4-9", "no": "第4編 第9章", "t": "配偶子形成と受精", "p": [{"id": "s4-9-p1", "t": "花粉と胚のうの形成"}, {"id": "s4-9-p2", "t": "重複受精と花粉管の誘引"}, {"id": "s4-9-p3", "t": "胚・種子の形成と果実の成熟"}]}]}, {"h": "第5編", "t": "生態と環境", "l": [{"id": "s5-1", "no": "第5編 第1章", "t": "個体群の構造と性質", "p": [{"id": "s5-1-p1", "t": "個体群と個体の分布"}, {"id": "s5-1-p2", "t": "個体数の調査方法"}, {"id": "s5-1-p3", "t": "成長曲線と密度効果"}, {"id": "s5-1-p4", "t": "生命表と生存曲線"}]}, {"id": "s5-2", "no": "第5編 第2章", "t": "個体群内の個体間の関係", "p": [{"id": "s5-2-p1", "t": "群れと縄張り"}, {"id": "s5-2-p2", "t": "順位と共同繁殖"}, {"id": "s5-2-p3", "t": "社会性昆虫と血縁度"}]}, {"id": "s5-3", "no": "第5編 第3章", "t": "異なる種の個体群間の関係", "p": [{"id": "s5-3-p1", "t": "被食者－捕食者相互関係"}, {"id": "s5-3-p2", "t": "種間競争"}, {"id": "s5-3-p3", "t": "生態的地位と共存"}, {"id": "s5-3-p4", "t": "共生とかく乱"}]}, {"id": "s5-4", "no": "第5編 第4章", "t": "物質生産と物質循環", "p": [{"id": "s5-4-p1", "t": "生態系の構成とつながり"}, {"id": "s5-4-p2", "t": "物質生産と生産構造"}, {"id": "s5-4-p3", "t": "物質収支とエネルギー効率"}, {"id": "s5-4-p4", "t": "炭素と窒素の循環"}]}, {"id": "s5-5", "no": "第5編 第5章", "t": "生態系と人間生活", "p": [{"id": "s5-5-p1", "t": "生物多様性の3階層と恩恵"}, {"id": "s5-5-p2", "t": "人間活動が生態系に与える影響"}, {"id": "s5-5-p3", "t": "生物多様性の喪失と私たちの生活"}]}]}]}];
+const view = (id, k) => `view.html?id=${id}&k=${k}`;
+const COURSES = [{"name": "生物基礎", "u": [{"t": "予備学習", "h": "序章", "l": ["k1-0"]}, {"t": "生物の特徴", "h": "第1章", "l": ["k1-1", "k1-2", "k1-3"]}, {"t": "遺伝子とそのはたらき", "h": "第2章", "l": ["k2-1", "k2-2", "k2-3"]}, {"t": "ヒトの体内環境の維持", "h": "第3章", "l": ["k3-1", "k3-2", "k3-3"]}, {"t": "生物の多様性と生態系", "h": "第4章", "l": ["k4-1", "k4-2", "k4-3", "k4-4"]}]}, {"name": "生物", "u": [{"t": "生物の進化", "h": "第1編", "l": ["s1-1", "s1-2", "s1-3"]}, {"t": "生命現象と物質", "h": "第2編", "l": ["s2-1", "s2-2"]}, {"t": "遺伝情報の発現と発生", "h": "第3編", "l": ["s3-1", "s3-2", "s3-3", "s3-4", "s3-5"]}, {"t": "生物の環境応答", "h": "第4編", "l": ["s4-1", "s4-2", "s4-3", "s4-4", "s4-5", "s4-6", "s4-7", "s4-8", "s4-9"]}, {"t": "生態と環境", "h": "第5編", "l": ["s5-1", "s5-2", "s5-3", "s5-4", "s5-5"]}]}];
+const LEC = {}, ALL_LEC = [];
+DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => {
+  const item = { ...l, book: b.name };
+  LEC[l.id] = item;
+  ALL_LEC.push(item);
+})));
+const hero = document.querySelector('.hero');
+const mSearch = document.querySelector('.m-search');
+const mNav = document.querySelector('.m-nav');
+const mTabs = document.querySelector('.m-tabs'), mMode = document.querySelector('.m-mode'), mRow2 = document.querySelector('.m-row2');
+const sideBody = document.querySelector('.side-body'), main = document.querySelector('main');
+const searchInputs = [...document.querySelectorAll('.lec-search')];
+const searchClears = [...document.querySelectorAll('.search-clear')];
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const norm = s => s.trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).toLowerCase();
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨';
+
+const renderDrawer = (l, open) => {
+  if (!l.p || !l.p.length) return '';
+  const preview = l.p.map((p, i) => `${CIRCLED[i]} ${esc(p.t)}`).join('・');
+  const panelId = `dp-${l.id}`;
+  return `<div class="drawer${open ? ' open' : ''}">
+    <button type="button" class="drawer-btn" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}" data-lec="${l.id}">
+      <span class="drawer-head">
+        <span class="drawer-ttl"><span class="dot" aria-hidden="true"></span>講義ごとのプリント（${l.p.length}枚）</span>
+        <span class="chev" aria-hidden="true"></span>
+      </span>
+      <span class="drawer-preview">${preview}</span>
+    </button>
+    <div class="drawer-panel" id="${panelId}">${l.p.map((p, i) => `
+      <div class="d-item">
+        <a class="d-name" href="${view(p.id, 'problems')}"><span class="d-num">${CIRCLED[i]}</span><span>${esc(p.t)}</span></a>
+        <div class="d-btns">
+          <a class="d-btn q" href="${view(p.id, 'problems')}" aria-label="${esc(l.t)} ${CIRCLED[i]} ${esc(p.t)}の問題">問題</a>
+          <a class="d-btn a" href="${view(p.id, 'answers')}" aria-label="${esc(l.t)} ${CIRCLED[i]} ${esc(p.t)}の解答">解答</a>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+};
+
+const card = (l, openDrawer = false) => {
+  const hasParts = l.p && l.p.length > 0;
+  return `<article class="card" id="lec-${l.id}">
+    <div class="card-top">
+      <a class="th-link" href="${view(l.id, 'problems')}" aria-label="${esc(l.t)}のまとめ問題を開く">
+        <img loading="lazy" src="thumbs/${l.id}.png" alt="${esc(l.t)}のまとめ問題プリントの1枚目">
+      </a>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="no">${esc(l.book)} ${esc(l.no)}</span>
+          ${hasParts ? `<span class="part-pill">講義ごと ${l.p.length}枚</span>` : ''}
+        </div>
+        <h3 class="t">${esc(l.t)}</h3>
+        <div class="sum-bar">
+          <span class="sum-lbl">まとめ</span>
+          <div class="sum-btns">
+            <a class="dl q" href="${view(l.id, 'problems')}" aria-label="${esc(l.t)}のまとめ問題">問題</a>
+            <a class="dl a" href="${view(l.id, 'answers')}" aria-label="${esc(l.t)}のまとめ解答">解答</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${renderDrawer(l, openDrawer)}
+  </article>`;
+};
+
+function syncChapterToggle(gridEl) {
+  const bar = gridEl && gridEl.previousElementSibling;
+  if (!bar || !bar.classList.contains('chap-bar')) return;
+  const btn = bar.querySelector('.expand-all');
+  if (!btn) return;
+  const drawers = [...gridEl.querySelectorAll('.drawer')];
+  const allOpen = drawers.length > 0 && drawers.every(d => d.classList.contains('open'));
+  btn.textContent = allOpen ? '講義ごとをすべて閉じる' : '講義ごとをすべて開く';
+  btn.dataset.state = allOpen ? 'open' : 'closed';
+}
+
+const MODES = [
+  { key: 'c', label: '生物基礎・生物', groups: COURSES },
+];
+let mode = -1, cur = -1, searching = false;
+const stickyTop = () => hero.offsetHeight + mSearch.offsetHeight;
+function centerX(box, el) {
+  if (!box || !el) return;
+  const x = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+  box.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+}
+function resetSearchState() {
+  searching = false;
+  searchInputs.forEach(el => { el.value = ''; });
+  searchClears.forEach(el => el.classList.remove('show'));
+  sideBody.classList.remove('dimmed');
+  mNav.classList.remove('dimmed');
+}
+function buildSide(mi) {
+  mode = mi; cur = -1;
+  const M = MODES[mi];
+  sideBody.innerHTML = (MODES.length > 1 ? `<div class="mode" role="group" aria-label="並び">${MODES.map((x, i) => `<button type="button" data-mi="${i}" aria-pressed="${i === mi}">${x.label}</button>`).join('')}</div>` : '') +
+    M.groups.map((g, ci) => {
+      const n = new Set(g.u.flatMap(u => u.l)).size;
+      return `<details data-ci="${ci}"><summary>${g.name}<span class="n">${n}</span></summary><ul>${g.u.map((u, ui) => `<li><a href="#${M.key}${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
+    }).join('');
+  mTabs.innerHTML = M.groups.map((g, ci) => `<button type="button" role="tab" data-ci="${ci}" aria-selected="false">${g.name}</button>`).join('');
+  mMode.hidden = MODES.length < 2;
+  if (MODES.length < 2) return;
+  const other = MODES[1 - mi];
+  mMode.textContent = `${other.label}へ`;
+  mMode.dataset.mi = 1 - mi;
+  mMode.setAttribute('aria-label', `並びを${other.label}に切り替える`);
+}
+function buildMobileUnits(ci) {
+  const M = MODES[mode], g = M.groups[ci];
+  mRow2.innerHTML = g.u.map((u, ui) => `<button type="button" data-ci="${ci}" data-ui="${ui}">${u.h} ${u.t}</button>`).join('');
+  mTabs.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci;
+    b.setAttribute('aria-selected', String(on));
+    if (on) centerX(mTabs, b);
+  });
+}
+function mark(ci, ui) {
+  sideBody.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', String(+a.dataset.ci === ci && +a.dataset.ui === ui)));
+  mRow2.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci && +b.dataset.ui === ui;
+    const wasOn = b.getAttribute('aria-current') === 'true';
+    b.setAttribute('aria-current', String(on));
+    if (on && !wasOn) centerX(mRow2, b);
+  });
+}
+let lock = 0;
+addEventListener('scroll', () => {
+  if (searching || Date.now() < lock) return;
+  const hs = [...main.querySelectorAll('.chap-bar')];
+  let ui = 0;
+  hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) ui = i; });
+  if (cur >= 0) mark(cur, ui);
+}, { passive: true });
+function renderSearch(raw, src) {
+  searchInputs.forEach(el => { if (el !== src && el.value !== raw) el.value = raw; });
+  searchClears.forEach(el => el.classList.toggle('show', raw.length > 0));
+  const q = norm(raw);
+  if (!q) {
+    if (searching) {
+      searching = false;
+      sideBody.classList.remove('dimmed');
+      mNav.classList.remove('dimmed');
+      const prev = cur >= 0 ? cur : 0;
+      cur = -1;
+      show(prev, null);
+    }
+    return;
+  }
+  searching = true;
+  sideBody.classList.add('dimmed');
+  mNav.classList.add('dimmed');
+  const hits = ALL_LEC.filter(l => norm(l.t).includes(q) || (l.p || []).some(p => norm(p.t).includes(q)));
+  const label = esc(raw.trim());
+  if (!hits.length) {
+    main.innerHTML = `<div class="empty"><p>「${label}」に一致するプリントは見つかりませんでした。別の言葉で探すか、検索を閉じて科目から選んでください。</p><button type="button" class="clear-btn">検索を閉じる</button></div>`;
+    return;
+  }
+  main.innerHTML = `<div class="search-head"><h1>「${label}」の検索結果<span class="cnt">${hits.length}節</span></h1><button type="button" class="clear-btn">検索を閉じる</button></div><div class="grid">${hits.map(l => card(l, (l.p || []).some(p => norm(p.t).includes(q)))).join('')}</div>`;
+}
+function clearSearch() { renderSearch(''); }
+searchInputs.forEach(input => input.addEventListener('input', () => renderSearch(input.value, input)));
+searchClears.forEach(btn => btn.addEventListener('click', () => {
+  const input = btn.parentElement.querySelector('.lec-search');
+  clearSearch();
+  if (input) input.focus();
+}));
+main.addEventListener('click', e => {
+  if (e.target.closest('.clear-btn')) { clearSearch(); return; }
+  const db = e.target.closest('.drawer-btn');
+  if (db) {
+    const drawer = db.parentElement;
+    const nextOpen = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', nextOpen);
+    db.setAttribute('aria-expanded', String(nextOpen));
+    syncChapterToggle(drawer.closest('.grid'));
+    return;
+  }
+  const eb = e.target.closest('.expand-all');
+  if (eb) {
+    const grid = eb.closest('.chap-bar').nextElementSibling;
+    const open = eb.dataset.state !== 'open';
+    grid.querySelectorAll('.drawer').forEach(d => {
+      d.classList.toggle('open', open);
+      d.querySelector('.drawer-btn').setAttribute('aria-expanded', String(open));
+    });
+    syncChapterToggle(grid);
+  }
+});
+function show(ci, ui, instant = false) {
+  if (searching) { resetSearchState(); cur = -1; }
+  const M = MODES[mode];
+  if (ci !== cur) {
+    cur = ci;
+    const g = M.groups[ci];
+    main.innerHTML = `<h1 class="course">${g.name}</h1>` + g.u.map((u, i) => {
+      const hasAnyParts = u.l.some(id => LEC[id].p && LEC[id].p.length > 0);
+      return `<div class="chap-bar" id="${M.key}${ci}-u${i}"><h2 class="chap"><small>${u.h}</small>${u.t}</h2>${hasAnyParts ? '<button type="button" class="expand-all" data-state="closed">講義ごとをすべて開く</button>' : ''}</div><div class="grid">${u.l.map(id => card(LEC[id], false)).join('')}</div>`;
+    }).join('') +
+      '';
+    sideBody.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
+    buildMobileUnits(ci);
+  }
+  sideBody.querySelector(`details[data-ci="${ci}"]`).open = true;
+  mark(ci, ui == null ? 0 : ui);
+  const hash = ui == null ? `#${M.key}${ci}` : `#${M.key}${ci}-u${ui}`;
+  history.replaceState(null, '', hash);
+  try { sessionStorage.setItem('bio-print-hash', hash); } catch (e) {}
+  if (ui != null) lock = Date.now() + 900;
+  if (ui != null) document.getElementById(`${M.key}${ci}-u${ui}`).scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+}
+sideBody.addEventListener('click', e => {
+  const b = e.target.closest('.mode button');
+  if (b) {
+    if (+b.dataset.mi !== mode) { buildSide(+b.dataset.mi); show(0, null); }
+    else if (searching) show(cur >= 0 ? cur : 0, null);
+    return;
+  }
+  const a = e.target.closest('li a');
+  if (a) { e.preventDefault(); show(+a.dataset.ci, +a.dataset.ui); return; }
+  const s = e.target.closest('summary');
+  if (s) {
+    const d = s.parentElement;
+    if (searching && d.open) { e.preventDefault(); show(+d.dataset.ci, null); }
+    else if (!d.open || searching) show(+d.dataset.ci, null);
+  }
+});
+mTabs.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  show(+b.dataset.ci, null);
+  const top = stickyTop();
+  if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+});
+mMode.addEventListener('click', () => {
+  const mi = +mMode.dataset.mi;
+  if (mi !== mode) {
+    buildSide(mi);
+    show(0, null);
+    const top = stickyTop();
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  }
+});
+mRow2.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) show(+b.dataset.ci, +b.dataset.ui);
+});
+let saved = '';
+try { saved = sessionStorage.getItem('bio-print-hash') || ''; } catch (e) {}
+const m = (location.hash || saved).match(/^#([cb])(\d+)(?:-u(\d+))?$/);
+const mi0 = Math.max(0, m ? MODES.findIndex(x => x.key === m[1]) : 0);
+buildSide(mi0);
+const G = MODES[mi0].groups, ci0 = m && G[+m[2]] ? +m[2] : 0;
+show(ci0, m && m[3] != null && G[ci0].u[+m[3]] ? +m[3] : null, true);
+</script>
+</body>
+</html>
