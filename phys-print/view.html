@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理マスター 学習プリント｜i want</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root {
+  --accent: #D9251B;
+  --accent-soft: #FBE9E8;
+  --accent-line: #EFBDB9;
+  --bg: #ECEEF1;
+  --fg: #1A1A1D;
+  --muted: #5a5f66;
+  --line: #C9CDD3;
+  --line-soft: #E3E6EB;
+  --paper: #FFFFFF;
+  --soft: #F5F6F8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 固定ヘッダー */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 2px;
+}
+.back:hover { color: var(--fg); }
+.ttl {
+  flex: 1;
+  min-width: 160px;
+}
+.ttl .no {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.ttl h1 {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.ttl .app-link {
+  position: relative;
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.ttl .app-link:hover { color: var(--fg); text-decoration-color: currentColor; }
+.ttl .app-link::after { content: ""; position: absolute; inset: -14px -6px; }
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #DDE0E5;
+  border-radius: 10px;
+}
+.seg a {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 5px 15px;
+  border-radius: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.seg a[aria-current=page] {
+  background: var(--paper);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 9px;
+  padding: 8px 15px;
+  white-space: nowrap;
+  transition: background-color .15s;
+}
+.save:hover { background: #B83218; }
+.save svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+/* 1カラム中央レイアウト */
+.view-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 講義内プリントバー */
+.lec-bar {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cur-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.cur-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.kind-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 5px;
+  padding: 1px 7px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.kind-tag.is-sum {
+  color: #2C3038;
+  background: #E8EBF0;
+  border-color: #CFD5DE;
+}
+.cur-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cur-pos {
+  font-size: 12px;
+  color: var(--muted);
+}
+.alt-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3B4048;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+.alt-dl:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+.lec-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.lec-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #DCDFE6;
+  background: var(--soft);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: background-color .15s, border-color .15s;
+}
+.lec-tabs a:hover { background: #EAEDF2; border-color: #B4BAC4; }
+.lec-tabs a[aria-current=page] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.lec-tabs a.is-sum-tab {
+  margin-left: auto;
+}
+.m-save-row { display: none; }
+
+/* A4 紙面 */
+main { width: 100%; }
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 297;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .09);
+}
+
+/* 下部 前後のプリント */
+.bottom-nav {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bottom-nav h2 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.adj {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.adj a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #E1E4EA;
+  background: var(--soft);
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color .15s, background-color .15s;
+}
+.adj a:hover { background: var(--paper); border-color: #9DA3AC; }
+.adj a.next { text-align: right; }
+.adj .dir { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.adj .lec-no { font-size: 11.5px; color: var(--muted); }
+.adj .lec-t { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.adj .spacer { display: block; }
+
+/* 見つからない画面 */
+.missing-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.missing-box p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+.missing-box a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: #2C3038;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 8px;
+}
+
+/* スマホ */
+@media (max-width: 720px) {
+  .bar { padding: 8px 12px; gap: 6px 10px; }
+  .back { order: 1; font-size: 13px; }
+  .head-actions { order: 2; margin-left: auto; }
+  .head-actions .save { display: none; }
+  .seg a { padding: 5px 14px; font-size: 13.5px; }
+  .ttl { order: 3; flex: 1 0 100%; min-width: 0; }
+  .ttl h1 { font-size: 15.5px; }
+  .view-wrap { padding: 12px 12px 28px; gap: 12px; }
+  .lec-bar { padding: 11px 12px; gap: 9px; }
+  .cur-row .alt-dl { display: none; }
+  .cur-name { font-size: 15px; }
+  .lec-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+  .lec-tabs::-webkit-scrollbar { display: none; }
+  .lec-tabs a { flex: 0 0 auto; white-space: nowrap; min-height: 36px; }
+  .lec-tabs a.is-sum-tab { margin-left: 0; }
+  .m-save-row {
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .m-save-row .save { flex: 1.3; padding: 10px 8px; font-size: 13px; white-space: nowrap; }
+  .m-save-row .alt-dl { flex: 1; padding: 10px 6px; font-size: 12px; white-space: nowrap; }
+  .adj { grid-template-columns: 1fr; gap: 8px; }
+  .adj a.next { text-align: left; }
+  .adj .spacer { display: none; }
+}
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 24px 32px; }
+footer a { color: inherit; }
+
+/* 左右のアプリ紹介（縦長スカイスクレイパー・自動切替） */
+.app-rail { display: none; }
+.app-rail[hidden] { display: none !important; }
+
+@media (min-width: 1260px) {
+  body.has-app-rails .page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 900px minmax(0, 1fr);
+    align-items: start;
+  }
+  body.has-app-rails .page-body > .view-wrap {
+    grid-column: 2;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  body.has-app-rails .app-rail:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 74px;
+    z-index: 2;
+    min-width: 0;
+    width: min(160px, calc(100% - 16px));
+  }
+  body.has-app-rails .app-rail-left {
+    grid-column: 1;
+    justify-self: end;
+    margin: 16px 6px 36px 10px;
+  }
+  body.has-app-rails .app-rail-right {
+    grid-column: 3;
+    justify-self: start;
+    margin: 16px 10px 36px 6px;
+  }
+  .sky-head {
+    flex: 0 0 auto;
+    padding: 0 2px 6px;
+  }
+  .sky-head h2 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .02em;
+    line-height: 1.3;
+  }
+  .sky-stage {
+    transition: opacity .26s ease;
+  }
+  .sky-stage.is-fading {
+    opacity: 0;
+  }
+  .sky-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 510px;
+    max-height: calc(100vh - 154px);
+    max-height: calc(100dvh - 154px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--fg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .sky-card:hover {
+    border-color: #9DA3AC;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
+  }
+  .sky-media {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .sky-screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .sky-body {
+    flex: 0 0 auto;
+    padding: 10px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sky-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sky-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: var(--soft);
+    object-fit: cover;
+    display: block;
+    flex: 0 0 auto;
+  }
+  .sky-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .sky-name {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sky-field {
+    display: block;
+    margin-top: 1px;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sky-headline {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: #2C3038;
+    overflow-wrap: anywhere;
+  }
+  .sky-cta {
+    margin-top: 9px;
+  }
+  .sky-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #2C3038;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: background-color .15s;
+  }
+  .sky-card:hover .sky-cta-inner {
+    background: var(--accent);
+  }
+  .sky-ext {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+  .sky-foot {
+    flex: 0 0 auto;
+    margin-top: 8px;
+    padding: 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 26px;
+  }
+  .sky-note {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1440px) {
+  body.has-app-rails .app-rail:not([hidden]) {
+    width: min(176px, calc(100% - 28px));
+  }
+  body.has-app-rails .app-rail-left {
+    margin: 16px 14px 36px 14px;
+  }
+  body.has-app-rails .app-rail-right {
+    margin: 16px 14px 36px 14px;
+  }
+  .sky-card {
+    height: 545px;
+  }
+  .sky-body {
+    padding: 11px 12px 12px;
+  }
+  .sky-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .sky-name { font-size: 13.5px; }
+  .sky-field { font-size: 11px; }
+  .sky-headline { font-size: 13px; margin-top: 9px; }
+  .sky-cta { margin-top: 10px; }
+  .sky-cta-inner { padding: 8px 10px; font-size: 12px; }
+  .sky-note { font-size: 10.5px; }
+}
+
+@media (min-width: 1600px) {
+  body.has-app-rails .app-rail:not([hidden]) {
+    width: min(188px, calc(100% - 40px));
+  }
+  body.has-app-rails .app-rail-left {
+    margin: 16px 20px 36px 20px;
+  }
+  body.has-app-rails .app-rail-right {
+    margin: 16px 20px 36px 20px;
+  }
+  .sky-head h2 { font-size: 11.5px; }
+  .sky-card {
+    height: 575px;
+  }
+  .sky-body {
+    padding: 12px 13px 13px;
+  }
+  .sky-name { font-size: 14px; }
+  .sky-headline { font-size: 13.5px; }
+  .sky-cta-inner { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-stage, .sky-card, .sky-cta-inner {
+    transition: none;
+  }
+}
+
+@media print {
+  .app-rail { display: none !important; }
+  body.has-app-rails .page-body { display: block !important; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="back" href="index.html">← 一覧へ戻る</a>
+  <div class="ttl"><span class="no"><span class="no-t"></span><a class="app-link" href="index.html">アプリで講義を読む</a></span><h1></h1></div>
+  <div class="head-actions">
+    <nav class="seg" aria-label="問題と解答"></nav>
+    <a class="save head-save" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg><span>PDF を保存</span></a>
+  </div>
+</div></header>
+<div class="page-body">
+  <aside class="app-rail app-rail-left" aria-label="i want のアプリ" hidden></aside>
+  <div class="view-wrap">
+    <section class="lec-bar" aria-label="この章のプリントと保存">
+      <div class="cur-row">
+        <div class="cur-left">
+          <span class="kind-tag"></span>
+          <strong class="cur-name"></strong>
+          <span class="cur-pos"></span>
+        </div>
+        <a class="alt-dl desk-alt" download></a>
+      </div>
+      <nav class="lec-tabs" aria-label="同じ章のプリント"></nav>
+      <div class="m-save-row">
+        <a class="save m-save" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg><span>PDF を保存</span></a>
+        <a class="alt-dl m-alt" download></a>
+      </div>
+    </section>
+    <main></main>
+    <nav class="bottom-nav" aria-label="前後のプリント">
+      <h2>前後のプリント</h2>
+      <div class="adj"></div>
+    </nav>
+  </div>
+  <aside class="app-rail app-rail-right" aria-label="i want のほかのアプリ" hidden></aside>
+</div>
+<footer>© 2026 i want ・ <a href="index.html">学習プリントの一覧へ</a></footer>
+<script>
+const DATA = [{"name": "物理基礎", "c": [{"h": "第1編", "t": "運動とエネルギー", "l": [{"id": "k1-1", "no": "第1編 第1章", "t": "運動の表し方", "p": [{"id": "k1-1-p1", "t": "速さ・変位・速度"}, {"id": "k1-1-p2", "t": "等速直線運動とグラフ"}, {"id": "k1-1-p3", "t": "速度の合成・分解と相対速度"}, {"id": "k1-1-p4", "t": "加速度"}, {"id": "k1-1-p5", "t": "等加速度直線運動"}, {"id": "k1-1-p6", "t": "自由落下と鉛直投射"}, {"id": "k1-1-p7", "t": "水平投射・斜方投射"}]}, {"id": "k1-2", "no": "第1編 第2章", "t": "運動の法則", "p": [{"id": "k1-2-p1", "t": "力とそのはたらき"}, {"id": "k1-2-p2", "t": "力のつりあい"}, {"id": "k1-2-p3", "t": "作用と反作用"}, {"id": "k1-2-p4", "t": "運動の法則と運動方程式"}, {"id": "k1-2-p5", "t": "摩擦を受ける運動"}, {"id": "k1-2-p6", "t": "圧力と浮力"}]}, {"id": "k1-3", "no": "第1編 第3章", "t": "仕事と力学的エネルギー", "p": [{"id": "k1-3-p1", "t": "仕事と仕事率"}, {"id": "k1-3-p2", "t": "運動エネルギー"}, {"id": "k1-3-p3", "t": "位置エネルギー"}, {"id": "k1-3-p4", "t": "力学的エネルギー保存則"}]}]}, {"h": "第2編", "t": "熱", "l": [{"id": "k2-1", "no": "第2編 第1章", "t": "熱とエネルギー", "p": [{"id": "k2-1-p1", "t": "温度と熱運動"}, {"id": "k2-1-p2", "t": "熱量・熱容量・比熱"}, {"id": "k2-1-p3", "t": "熱量の保存と熱の伝わり方"}, {"id": "k2-1-p4", "t": "物質の三態と潜熱"}, {"id": "k2-1-p5", "t": "熱と仕事・内部エネルギー"}, {"id": "k2-1-p6", "t": "熱力学第一法則"}, {"id": "k2-1-p7", "t": "不可逆変化と熱機関"}]}]}, {"h": "第3編", "t": "波", "l": [{"id": "k3-1", "no": "第3編 第1章", "t": "波の性質", "p": [{"id": "k3-1-p1", "t": "波と媒質の運動"}, {"id": "k3-1-p2", "t": "波の要素と速さ"}, {"id": "k3-1-p3", "t": "波のグラフ"}, {"id": "k3-1-p4", "t": "横波と縦波"}, {"id": "k3-1-p5", "t": "重ねあわせの原理と定在波"}, {"id": "k3-1-p6", "t": "波の反射"}, {"id": "k3-1-p7", "t": "波面と干渉"}, {"id": "k3-1-p8", "t": "反射・屈折とホイヘンスの原理"}]}, {"id": "k3-2", "no": "第3編 第2章", "t": "音", "p": [{"id": "k3-2-p1", "t": "音波と音の三要素"}, {"id": "k3-2-p2", "t": "音の速さ"}, {"id": "k3-2-p3", "t": "音の反射・屈折・回折・干渉"}, {"id": "k3-2-p4", "t": "うなり"}, {"id": "k3-2-p5", "t": "弦の振動"}, {"id": "k3-2-p6", "t": "気柱の振動"}, {"id": "k3-2-p7", "t": "共振・共鳴"}]}]}, {"h": "第4編", "t": "電気", "l": [{"id": "k4-1", "no": "第4編 第1章", "t": "物質と電気", "p": [{"id": "k4-1-p1", "t": "静電気と電荷"}, {"id": "k4-1-p2", "t": "電流と電子"}, {"id": "k4-1-p3", "t": "オームの法則と抵抗"}, {"id": "k4-1-p4", "t": "抵抗の接続と直流回路"}, {"id": "k4-1-p5", "t": "抵抗率と温度変化"}, {"id": "k4-1-p6", "t": "ジュール熱と電力"}]}, {"id": "k4-2", "no": "第4編 第2章", "t": "磁場と交流", "p": [{"id": "k4-2-p1", "t": "磁場と磁力線"}, {"id": "k4-2-p2", "t": "電流がつくる磁場と受ける力"}, {"id": "k4-2-p3", "t": "電磁誘導と発電"}, {"id": "k4-2-p4", "t": "交流と実効値"}, {"id": "k4-2-p5", "t": "変圧器と送電・整流"}, {"id": "k4-2-p6", "t": "電磁波"}]}]}, {"h": "第5編", "t": "物理学と社会", "l": [{"id": "k5-1", "no": "第5編 第1章", "t": "エネルギーの利用", "p": [{"id": "k5-1-p1", "t": "エネルギーの変換と保存"}, {"id": "k5-1-p2", "t": "原子核と放射線"}, {"id": "k5-1-p3", "t": "再生可能エネルギー"}]}]}]}, {"name": "物理", "c": [{"h": "第1編", "t": "力と運動", "l": [{"id": "s1-1", "no": "第1編 第1章", "t": "平面内の運動", "p": [{"id": "s1-1-p1", "t": "平面運動の速度・加速度"}, {"id": "s1-1-p2", "t": "平面での相対速度"}, {"id": "s1-1-p3", "t": "水平投射"}, {"id": "s1-1-p4", "t": "斜方投射"}, {"id": "s1-1-p5", "t": "空気の抵抗と終端速度"}]}, {"id": "s1-2", "no": "第1編 第2章", "t": "剛体", "p": [{"id": "s1-2-p1", "t": "力のモーメント"}, {"id": "s1-2-p2", "t": "剛体のつりあい"}, {"id": "s1-2-p3", "t": "剛体の合力と偶力"}, {"id": "s1-2-p4", "t": "重心"}, {"id": "s1-2-p5", "t": "剛体の傾きと転倒"}]}, {"id": "s1-3", "no": "第1編 第3章", "t": "運動量の保存", "p": [{"id": "s1-3-p1", "t": "運動量と力積"}, {"id": "s1-3-p2", "t": "運動量保存則"}, {"id": "s1-3-p3", "t": "平面運動の運動量保存と分裂"}, {"id": "s1-3-p4", "t": "反発係数"}, {"id": "s1-3-p5", "t": "衝突と力学的エネルギー"}]}, {"id": "s1-4", "no": "第1編 第4章", "t": "円運動と万有引力", "p": [{"id": "s1-4-p1", "t": "等速円運動"}, {"id": "s1-4-p2", "t": "向心力"}, {"id": "s1-4-p3", "t": "慣性力と遠心力"}, {"id": "s1-4-p4", "t": "単振動"}, {"id": "s1-4-p5", "t": "ばね振り子"}, {"id": "s1-4-p6", "t": "単振り子"}, {"id": "s1-4-p7", "t": "ケプラーの法則"}, {"id": "s1-4-p8", "t": "万有引力の法則と重力"}, {"id": "s1-4-p9", "t": "万有引力の位置エネルギーと宇宙速度"}]}]}, {"h": "第2編", "t": "熱と気体", "l": [{"id": "s2-1", "no": "第2編 第1章", "t": "気体のエネルギーと状態変化", "p": [{"id": "s2-1-p1", "t": "気体の圧力とボイル・シャルルの法則"}, {"id": "s2-1-p2", "t": "理想気体の状態方程式"}, {"id": "s2-1-p3", "t": "気体分子の運動"}, {"id": "s2-1-p4", "t": "内部エネルギーと熱力学第一法則"}, {"id": "s2-1-p5", "t": "気体の状態変化"}, {"id": "s2-1-p6", "t": "気体のモル比熱"}, {"id": "s2-1-p7", "t": "熱機関と熱効率・熱力学第二法則"}]}]}, {"h": "第3編", "t": "波", "l": [{"id": "s3-1", "no": "第3編 第1章", "t": "波の伝わり方", "p": [{"id": "s3-1-p1", "t": "波の表し方と要素"}, {"id": "s3-1-p2", "t": "正弦波の式"}, {"id": "s3-1-p3", "t": "波の位相と一般式"}, {"id": "s3-1-p4", "t": "重ねあわせ・定在波・反射"}, {"id": "s3-1-p5", "t": "波面と波の干渉"}, {"id": "s3-1-p6", "t": "反射・屈折・回折とホイヘンスの原理"}]}, {"id": "s3-2", "no": "第3編 第2章", "t": "音の伝わり方", "p": [{"id": "s3-2-p1", "t": "音の性質と音の速さ"}, {"id": "s3-2-p2", "t": "音の反射・屈折・回折・干渉とうなり"}, {"id": "s3-2-p3", "t": "ドップラー効果（音源が動く）"}, {"id": "s3-2-p4", "t": "ドップラー効果（観測者が動く・両方動く）"}, {"id": "s3-2-p5", "t": "反射板・風・斜め方向のドップラー効果"}]}, {"id": "s3-3", "no": "第3編 第3章", "t": "光", "p": [{"id": "s3-3-p1", "t": "光の種類と光の速さ"}, {"id": "s3-3-p2", "t": "光の反射・屈折と屈折率"}, {"id": "s3-3-p3", "t": "全反射と光ファイバー"}, {"id": "s3-3-p4", "t": "光の分散・スペクトル・散乱・偏光"}, {"id": "s3-3-p5", "t": "凸レンズによる像"}, {"id": "s3-3-p6", "t": "凹レンズ・球面鏡と像の公式"}, {"id": "s3-3-p7", "t": "ヤングの実験"}, {"id": "s3-3-p8", "t": "回折格子"}, {"id": "s3-3-p9", "t": "薄膜・くさび形空気層・ニュートンリング"}]}]}, {"h": "第4編", "t": "電気と磁気", "l": [{"id": "s4-1", "no": "第4編 第1章", "t": "電場", "p": [{"id": "s4-1-p1", "t": "静電気力とクーロンの法則"}, {"id": "s4-1-p2", "t": "静電誘導と誘電分極"}, {"id": "s4-1-p3", "t": "電場と点電荷のまわりの電場"}, {"id": "s4-1-p4", "t": "電気力線とガウスの法則"}, {"id": "s4-1-p5", "t": "電位・電位差と仕事"}, {"id": "s4-1-p6", "t": "一様な電場と電位差"}, {"id": "s4-1-p7", "t": "点電荷のまわりの電位と等電位面"}, {"id": "s4-1-p8", "t": "静電気力を受ける電荷の運動"}, {"id": "s4-1-p9", "t": "導体・不導体と電場（接地・静電遮蔽）"}, {"id": "s4-1-p10", "t": "コンデンサーの電気容量と誘電体"}, {"id": "s4-1-p11", "t": "コンデンサーの接続と静電エネルギー"}]}, {"id": "s4-2", "no": "第4編 第2章", "t": "電流", "p": [{"id": "s4-2-p1", "t": "電流と自由電子の運動"}, {"id": "s4-2-p2", "t": "オームの法則と電圧降下・その意味"}, {"id": "s4-2-p3", "t": "抵抗率と抵抗の温度変化"}, {"id": "s4-2-p4", "t": "ジュール熱・電力・電力量"}, {"id": "s4-2-p5", "t": "抵抗の直列接続・並列接続"}, {"id": "s4-2-p6", "t": "電流計・電圧計と分流器・倍率器"}, {"id": "s4-2-p7", "t": "キルヒホッフの法則"}, {"id": "s4-2-p8", "t": "電池の起電力と内部抵抗"}, {"id": "s4-2-p9", "t": "抵抗と起電力の測定"}, {"id": "s4-2-p10", "t": "非直線抵抗"}, {"id": "s4-2-p11", "t": "コンデンサーを含む直流回路"}, {"id": "s4-2-p12", "t": "半導体・ダイオード・トランジスター"}]}, {"id": "s4-3", "no": "第4編 第3章", "t": "電流と磁場", "p": [{"id": "s4-3-p1", "t": "磁気力・磁場・磁力線"}, {"id": "s4-3-p2", "t": "電流がつくる磁場"}, {"id": "s4-3-p3", "t": "電流が磁場から受ける力"}, {"id": "s4-3-p4", "t": "磁束密度・透磁率・磁束"}, {"id": "s4-3-p5", "t": "平行電流が及ぼしあう力"}, {"id": "s4-3-p6", "t": "ローレンツ力と荷電粒子の運動"}, {"id": "s4-3-p7", "t": "ホール効果とサイクロトロン"}]}, {"id": "s4-4", "no": "第4編 第4章", "t": "電磁誘導と電磁波", "p": [{"id": "s4-4-p1", "t": "電磁誘導とレンツの法則"}, {"id": "s4-4-p2", "t": "磁場を横切る導線の誘導起電力"}, {"id": "s4-4-p3", "t": "誘導起電力とエネルギー"}, {"id": "s4-4-p4", "t": "渦電流と誘導電場"}, {"id": "s4-4-p5", "t": "自己誘導と自己インダクタンス"}, {"id": "s4-4-p6", "t": "相互誘導とコイルを含む回路"}, {"id": "s4-4-p7", "t": "交流の発生と実効値"}, {"id": "s4-4-p8", "t": "変圧器と送電"}, {"id": "s4-4-p9", "t": "交流と抵抗・コイル・コンデンサー"}, {"id": "s4-4-p10", "t": "交流回路のインピーダンス"}, {"id": "s4-4-p11", "t": "共振と電気振動"}, {"id": "s4-4-p12", "t": "電磁波の発生・性質・種類"}]}]}, {"h": "第5編", "t": "原子", "l": [{"id": "s5-1", "no": "第5編 第1章", "t": "電子と光", "p": [{"id": "s5-1-p1", "t": "放電と陰極線"}, {"id": "s5-1-p2", "t": "電子の比電荷"}, {"id": "s5-1-p3", "t": "電気素量とミリカンの実験"}, {"id": "s5-1-p4", "t": "光量子仮説と光子"}, {"id": "s5-1-p5", "t": "光電効果"}, {"id": "s5-1-p6", "t": "X線の発生とスペクトル"}, {"id": "s5-1-p7", "t": "X線の回折とブラッグの条件"}, {"id": "s5-1-p8", "t": "コンプトン効果"}, {"id": "s5-1-p9", "t": "物質波（ド・ブロイ波）"}, {"id": "s5-1-p10", "t": "電子線の回折と粒子・波動の二重性"}]}, {"id": "s5-2", "no": "第5編 第2章", "t": "原子と原子核", "p": [{"id": "s5-2-p1", "t": "ラザフォードの原子模型"}, {"id": "s5-2-p2", "t": "水素原子のスペクトル"}, {"id": "s5-2-p3", "t": "ボーアの理論とエネルギー準位"}, {"id": "s5-2-p4", "t": "原子核の構成"}, {"id": "s5-2-p5", "t": "同位体と統一原子質量単位・原子量"}, {"id": "s5-2-p6", "t": "放射線の種類と性質"}, {"id": "s5-2-p7", "t": "α崩壊・β崩壊"}, {"id": "s5-2-p8", "t": "半減期と放射性崩壊"}, {"id": "s5-2-p9", "t": "放射線の測定単位と利用"}, {"id": "s5-2-p10", "t": "核反応"}, {"id": "s5-2-p11", "t": "質量とエネルギーの等価性"}, {"id": "s5-2-p12", "t": "核分裂と核融合"}, {"id": "s5-2-p13", "t": "素粒子とクォーク"}]}]}]}];
+const KIND = { problems: '問題', answers: '解答' };
+const q = new URLSearchParams(location.search);
+const id = q.get('id'), k = KIND[q.get('k')] ? q.get('k') : 'problems';
+const otherK = k === 'problems' ? 'answers' : 'problems';
+const ALL = [];
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => {
+  (l.p || []).forEach((p, i) => ALL.push({ b, l, id: p.id, sub: `${CIRCLED[i]} ${p.t}`, isPart: true }));
+  ALL.push({ b, l, id: l.id, sub: l.p && l.p.length ? 'まとめ' : '', isPart: false });
+})));
+
+const label = x => x.sub ? `${x.l.t} ${x.sub}` : x.l.t;
+const idx = ALL.findIndex(x => x.id === id);
+const hit = idx >= 0 ? ALL[idx] : null;
+const main = document.querySelector('main');
+const lecBar = document.querySelector('.lec-bar');
+const bottomNav = document.querySelector('.bottom-nav');
+
+if (!hit) {
+  document.querySelector('header .bar').innerHTML = '<a class="back" href="index.html">← 一覧へ戻る</a>';
+  lecBar.remove();
+  bottomNav.remove();
+  main.innerHTML = '<div class="missing-box"><p>プリントが見つかりませんでした。一覧から選び直してください。</p><a href="index.html">学習プリントの一覧へ戻る</a></div>';
+} else {
+  const { b, l } = hit;
+  const hasParts = l.p && l.p.length > 0;
+  const name = `${b.name} ${l.no} ${label(hit)}`;
+  document.title = `${name}（${KIND[k]}）｜物理マスター 学習プリント`;
+
+  document.querySelector('.ttl .no-t').textContent = `${b.name} ${l.no}`;
+  document.querySelector('.ttl .app-link').href = `open/${l.id}`;
+  document.querySelector('.ttl h1').textContent = l.t;
+
+  document.querySelector('.seg').innerHTML = Object.keys(KIND).map(x =>
+    `<a href="?id=${hit.id}&k=${x}"${x === k ? ' aria-current="page"' : ''}>${KIND[x]}</a>`).join('');
+
+  const fileBase = `物理マスター_${b.name}${l.no}_${label(hit).replace(/ /g, '_')}`;
+  document.querySelectorAll('.save').forEach(el => {
+    el.href = `pdf/${hit.id}-${k}.pdf`;
+    el.setAttribute('download', `${fileBase}_${KIND[k]}.pdf`);
+    el.querySelector('span').textContent = `${KIND[k]}の PDF を保存`;
+  });
+  document.querySelectorAll('.alt-dl').forEach(el => {
+    el.href = `pdf/${hit.id}-${otherK}.pdf`;
+    el.setAttribute('download', `${fileBase}_${KIND[otherK]}.pdf`);
+    el.textContent = `${KIND[otherK]}の PDF も保存`;
+  });
+
+  const siblings = ALL.filter(x => x.l.id === l.id);
+  const posInLec = siblings.findIndex(x => x.id === hit.id) + 1;
+  const tagEl = document.querySelector('.kind-tag');
+  const nameEl = document.querySelector('.cur-name');
+  const posEl = document.querySelector('.cur-pos');
+  const tabsEl = document.querySelector('.lec-tabs');
+
+  if (hasParts) {
+    if (hit.isPart) {
+      tagEl.textContent = '講義ごと';
+      nameEl.textContent = hit.sub;
+    } else {
+      tagEl.textContent = 'まとめ';
+      tagEl.classList.add('is-sum');
+      nameEl.textContent = 'まとめ（章全体）';
+    }
+    posEl.textContent = `全${siblings.length}枚のうち ${posInLec}枚目`;
+    tabsEl.innerHTML = siblings.map(x => {
+      const curAttr = x.id === hit.id ? ' aria-current="page"' : '';
+      const cls = x.isPart ? '' : ' class="is-sum-tab"';
+      const txt = x.isPart ? esc(x.sub) : 'まとめ';
+      return `<a href="?id=${x.id}&k=${k}"${cls}${curAttr}>${txt}</a>`;
+    }).join('');
+  } else {
+    tagEl.textContent = 'まとめ';
+    tagEl.classList.add('is-sum');
+    nameEl.textContent = `${l.t}（章全体）`;
+    posEl.remove();
+    tabsEl.remove();
+  }
+
+  const img = new Image();
+  img.className = 'sheet';
+  img.src = `pages/${hit.id}-${k}.webp`;
+  img.alt = `${name}の${KIND[k]}のプリント`;
+  main.appendChild(img);
+
+  const prev = idx > 0 ? ALL[idx - 1] : null;
+  const next = idx < ALL.length - 1 ? ALL[idx + 1] : null;
+  if (!prev && !next) {
+    bottomNav.remove();
+  } else {
+    const prevHtml = prev
+      ? `<a class="prev" href="?id=${prev.id}&k=${k}"><span class="dir">← 前のプリント</span><span class="lec-no">${esc(prev.b.name)} ${esc(prev.l.no)}</span><span class="lec-t">${esc(label(prev))}</span></a>`
+      : '<span class="spacer" aria-hidden="true"></span>';
+    const nextHtml = next
+      ? `<a class="next" href="?id=${next.id}&k=${k}"><span class="dir">次のプリント →</span><span class="lec-no">${esc(next.b.name)} ${esc(next.l.no)}</span><span class="lec-t">${esc(label(next))}</span></a>`
+      : '<span class="spacer" aria-hidden="true"></span>';
+    document.querySelector('.adj').innerHTML = prevHtml + nextHtml;
+  }
+
+  (function setupAppSkyscrapers() {
+    const leftRail = document.querySelector('.app-rail-left');
+    const rightRail = document.querySelector('.app-rail-right');
+    if (!leftRail || !rightRail) return;
+
+    const wideMq = window.matchMedia ? window.matchMedia('(min-width: 1260px)') : null;
+    let started = false;
+
+    const start = async () => {
+      if (started) return;
+      started = true;
+
+      const isSafeHttpUrl = u => typeof u === 'string' && /^https?:\/\//i.test(u.trim());
+      const isSafeImgUrl = u => typeof u === 'string' && /^(https?:\/\/|\.\.?\/|\/)/i.test(u.trim());
+
+      let apps = [];
+      try {
+        const res = await fetch('../apps.json');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || !Array.isArray(json.apps)) return;
+        apps = json.apps.filter(a => a
+          && typeof a.name === 'string' && a.name.trim()
+          && ((typeof a.headline === 'string' && a.headline.trim())
+            || (typeof a.copy === 'string' && a.copy.trim()))
+          && isSafeImgUrl(a.icon)
+          && (isSafeImgUrl(a.ad) || isSafeImgUrl(a.screen))
+          && isSafeHttpUrl(a.url));
+      } catch (_) {
+        return;
+      }
+      if (!apps.length) return;
+
+      const hasRight = apps.length >= 2;
+      const totalPairs = Math.ceil(apps.length / 2);
+      const canRotate = totalPairs > 1;
+      const INTERVAL_MS = 8000;
+
+      let pairIdx = 0;
+      let hoverCount = 0;
+      let focusCount = 0;
+      let intervalId = null;
+      let swapTimer = null;
+
+      const reducedMotionMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const isReducedMotion = () => !!(reducedMotionMq && reducedMotionMq.matches);
+
+      const extIcon = '<svg class="sky-ext" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h5v5M10.5 3.5l-6 6"/></svg>';
+
+      const formatHeadline = a => {
+        const raw = (typeof a.headline === 'string' && a.headline.trim())
+          ? a.headline.trim()
+          : a.copy.trim();
+        return raw.split(/\r?\n/).map(s => esc(s.trim())).filter(Boolean).join('<br>');
+      };
+
+      const cardHtml = a => `<a class="sky-card" href="${esc(a.url.trim())}" target="_blank" rel="noopener noreferrer" title="${esc(a.name)}を App Store で開く">`
+        + `<div class="sky-media"><img class="sky-screen" src="${esc((isSafeImgUrl(a.ad) ? a.ad : a.screen).trim())}" alt="${esc(a.name)}の画面" loading="lazy" decoding="async"></div>`
+        + `<div class="sky-body">`
+          + `<div class="sky-brand">`
+            + `<img class="sky-ico" src="${esc(a.icon.trim())}" alt="" loading="lazy" decoding="async">`
+            + `<div class="sky-meta">`
+              + `<h3 class="sky-name">${esc(a.name)}</h3>`
+              + (typeof a.field === 'string' && a.field.trim() ? `<span class="sky-field">${esc(a.field)}</span>` : '')
+            + `</div>`
+          + `</div>`
+          + `<p class="sky-headline">${formatHeadline(a)}</p>`
+          + `<div class="sky-cta"><span class="sky-cta-inner">App Store で見る${extIcon}</span></div>`
+        + `</div>`
+        + `</a>`;
+
+      leftRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
+        + `<div class="sky-stage"></div>`
+        + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
+
+      if (hasRight) {
+        rightRail.innerHTML = `<div class="sky-head"><h2>i want のアプリ</h2></div>`
+          + `<div class="sky-stage"></div>`
+          + `<div class="sky-foot"><span class="sky-note">App Store で公開中</span></div>`;
+      }
+
+      const leftStage = leftRail.querySelector('.sky-stage');
+      const rightStage = hasRight ? rightRail.querySelector('.sky-stage') : null;
+
+      const attachImgFallback = root => {
+        if (!root) return;
+        root.querySelectorAll('img').forEach(im => {
+          im.addEventListener('error', () => { im.style.visibility = 'hidden'; }, { once: true });
+        });
+      };
+
+      const getPair = pIdx => {
+        const leftIdx = (pIdx * 2) % apps.length;
+        const rightIdx = hasRight ? (leftIdx + 1) % apps.length : -1;
+        return {
+          left: apps[leftIdx],
+          right: rightIdx >= 0 ? apps[rightIdx] : null
+        };
+      };
+
+      const renderImmediate = () => {
+        const { left, right } = getPair(pairIdx);
+        leftStage.innerHTML = cardHtml(left);
+        attachImgFallback(leftStage);
+        if (rightStage && right) {
+          rightStage.innerHTML = cardHtml(right);
+          attachImgFallback(rightStage);
+        }
+      };
+
+      const showPair = (nextIdx, animate) => {
+        pairIdx = (nextIdx + totalPairs) % totalPairs;
+        if (swapTimer) {
+          clearTimeout(swapTimer);
+          swapTimer = null;
+        }
+        if (!animate || isReducedMotion()) {
+          leftStage.classList.remove('is-fading');
+          if (rightStage) rightStage.classList.remove('is-fading');
+          renderImmediate();
+          return;
+        }
+        leftStage.classList.add('is-fading');
+        if (rightStage) rightStage.classList.add('is-fading');
+        swapTimer = setTimeout(() => {
+          renderImmediate();
+          leftStage.classList.remove('is-fading');
+          if (rightStage) rightStage.classList.remove('is-fading');
+          swapTimer = null;
+        }, 180);
+      };
+
+      const stopTimer = () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      };
+
+      const syncTimer = () => {
+        stopTimer();
+        if (!canRotate || isReducedMotion() || hoverCount > 0 || focusCount > 0 || document.hidden) {
+          return;
+        }
+        intervalId = setInterval(() => {
+          if (wideMq && !wideMq.matches) return;
+          showPair(pairIdx + 1, true);
+        }, INTERVAL_MS);
+      };
+
+      if (canRotate) {
+        [leftRail, rightRail].forEach(rail => {
+          rail.addEventListener('mouseenter', () => { hoverCount++; syncTimer(); });
+          rail.addEventListener('mouseleave', () => { hoverCount = Math.max(0, hoverCount - 1); syncTimer(); });
+          rail.addEventListener('focusin', () => { focusCount++; syncTimer(); });
+          rail.addEventListener('focusout', () => { focusCount = Math.max(0, focusCount - 1); syncTimer(); });
+        });
+
+        document.addEventListener('visibilitychange', syncTimer);
+        if (reducedMotionMq && typeof reducedMotionMq.addEventListener === 'function') {
+          reducedMotionMq.addEventListener('change', syncTimer);
+        }
+      }
+
+      leftRail.hidden = false;
+      rightRail.hidden = !hasRight;
+      document.body.classList.add('has-app-rails');
+      renderImmediate();
+      syncTimer();
+    };
+
+    if (!wideMq || wideMq.matches) {
+      start();
+    } else if (typeof wideMq.addEventListener === 'function') {
+      const onWide = e => {
+        if (e.matches) {
+          wideMq.removeEventListener('change', onWide);
+          start();
+        }
+      };
+      wideMq.addEventListener('change', onWide);
+    }
+  })();
+}
+</script>
+</body>
+</html>
