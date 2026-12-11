@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語マスター 英文法プリント｜i want</title>
+<meta name="description" content="アプリ「英語マスター」の文法講義に沿った、高校の英文法の練習問題プリント（A4・問題と解答）。無料で、授業や家庭学習に自由に印刷できます。">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root {
+  --accent: #CE362F;
+  --accent-soft: #FBEAE8;
+  --accent-line: #ECC1BC;
+  --bg: #ECEEF1;
+  --fg: #1A1A1D;
+  --muted: #5a5f66;
+  --line: #C9CDD3;
+  --line-soft: #E3E6EB;
+  --paper: #FFFFFF;
+  --soft: #F5F6F8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ヘッダー */
+.hero {
+  text-align: center;
+  padding: 32px 24px 20px;
+}
+.subj-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.subj-tabs a { display: inline-block; min-width: 72px; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.subj-tabs a:hover { color: var(--fg); }
+.subj-tabs a[aria-current="page"] { background: var(--accent); color: #fff; }
+.m-mode[hidden] { display: none !important; }
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: .04em;
+  line-height: 1.3;
+}
+.hero .bar {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin: 10px auto 0;
+}
+.hero p {
+  margin: 10px auto 0;
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hero p .ib { display: inline-block; }
+.hero p a { color: var(--accent); }
+.facts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.facts span {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 2px 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* モバイル検索・ナビ */
+.m-search, .m-nav, .m-note { display: none; }
+
+/* 全体レイアウト */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* 左サイドバー */
+.side {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.side-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 8px;
+  margin: 0 0 8px;
+}
+.side-search:focus-within, .search-box:focus-within {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(16, 133, 85, .15);
+}
+.side-search svg { width: 15px; height: 15px; color: var(--muted); flex: 0 0 auto; }
+.side-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  padding: 6px 6px;
+  outline: none;
+}
+.lec-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-clear {
+  display: none;
+  border: 0;
+  background: #DDE0E5;
+  color: var(--muted);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.search-clear.show { display: inline-flex; }
+.search-clear:hover { color: var(--fg); }
+.side-body.dimmed { opacity: .55; transition: opacity .15s; }
+.side-body.dimmed:hover { opacity: 1; }
+.mode {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 0 6px;
+  background: #DDE0E5;
+  border-radius: 9px;
+}
+.mode button {
+  flex: 1;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 4px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode button[aria-pressed=true] {
+  background: var(--paper);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.side details { border-radius: 9px; }
+.side details + details { margin-top: 1px; }
+.side summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.side summary::-webkit-details-marker { display: none; }
+.side summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform .15s;
+  margin: 0 2px 0 1px;
+}
+.side details[open] > summary::before { transform: rotate(45deg); }
+.side summary .n {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+.side summary:hover { background: var(--soft); }
+.side details.cur > summary { color: var(--accent); }
+.side ul { list-style: none; margin: 0 0 4px; padding: 0 0 0 20px; }
+.side li a {
+  display: block;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.side li a:hover { background: var(--soft); }
+.side li a[aria-current=true] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.side .note {
+  margin: 6px 8px 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* メイン領域 */
+main { min-width: 0; padding: 0 0 24px; }
+.search-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 2px 0 14px;
+}
+.search-head h1 { margin: 0; font-size: 20px; }
+.search-head .cnt { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.clear-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.clear-btn:hover { background: var(--soft); }
+.empty {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.empty p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.course { margin: 0; font-size: 23px; line-height: 1.3; }
+
+.chap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 22px 0 10px;
+  scroll-margin-top: 16px;
+}
+.chap-bar:first-of-type { margin-top: 12px; }
+.chap {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.35;
+}
+.chap small {
+  color: var(--accent);
+  font-size: 14px;
+  margin-right: 8px;
+}
+.expand-all {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.expand-all:hover { background: var(--soft); border-color: #9DA3AC; }
+
+/* 3列プレビュー重視・開閉カード */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-top {
+  display: flex;
+  flex-direction: column;
+}
+.th-link {
+  display: block;
+  position: relative;
+  border-bottom: 1px solid var(--line-soft);
+  background: #fff;
+  overflow: hidden;
+}
+.th-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 92%);
+  pointer-events: none;
+}
+.th-link img {
+  width: 100%;
+  aspect-ratio: 210 / 138;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  background: #fff;
+  transition: transform .2s ease;
+}
+.th-link:hover img { transform: scale(1.02); }
+.card-body {
+  padding: 12px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.no {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.part-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  line-height: 1.45;
+}
+.card .t {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* まとめ行 */
+.sum-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.sum-lbl {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sum-btns {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.dl {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 6px 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.dl.q {
+  background: #2C3038;
+  color: #fff;
+  border: 1px solid #2C3038;
+}
+.dl.q:hover { background: #141518; border-color: #141518; }
+.dl.a {
+  background: var(--paper);
+  color: #3B4048;
+  border: 1px solid var(--line);
+}
+.dl.a:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+/* 講義ごとのプリント開閉ドロワー */
+.drawer {
+  border-top: 1px solid var(--line-soft);
+  background: #FAFBFD;
+}
+.drawer-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: inherit;
+  color: var(--fg);
+  transition: background-color .15s;
+}
+.drawer-btn:hover { background: #F1F3F7; }
+.drawer-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.drawer-ttl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.drawer-ttl .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform .15s;
+  margin-right: 2px;
+  margin-top: -3px;
+  flex: 0 0 auto;
+}
+.drawer.open .chev {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+.drawer-preview {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.drawer.open .drawer-preview { display: none; }
+.drawer-panel {
+  display: none;
+  padding: 2px 12px 12px;
+  flex-direction: column;
+  gap: 7px;
+}
+.drawer.open .drawer-panel { display: flex; }
+.d-item {
+  background: var(--paper);
+  border: 1px solid #E1E4EA;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.d-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--fg);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.d-name:hover { text-decoration: underline; }
+.d-num {
+  color: var(--accent);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.d-btns {
+  display: flex;
+  gap: 6px;
+}
+.d-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 5px 8px;
+  line-height: 1.2;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.d-btn.q {
+  background: #E4E8EE;
+  color: var(--fg);
+  border: 1px solid #CDD3DC;
+}
+.d-btn.q:hover { background: #2C3038; border-color: #2C3038; color: #fff; }
+.d-btn.a {
+  background: var(--paper);
+  color: #3B4048;
+  border: 1px solid var(--line);
+}
+.d-btn.a:hover { background: var(--soft); border-color: #8E95A0; color: var(--fg); }
+
+/* タブレット・スマホ */
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .hero { padding: 16px 16px 10px; }
+  .hero h1 { font-size: 21px; }
+  .hero .bar { width: 68px; height: 3px; margin-top: 8px; }
+  .hero p { font-size: 13px; line-height: 1.55; margin-top: 8px; }
+  .facts { gap: 6px; margin-top: 10px; }
+  .facts span { font-size: 11px; padding: 2px 9px; }
+  .m-search { display: block; padding: 0 14px 10px; }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 10px;
+  }
+  .search-box svg { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--fg);
+    padding: 8px 8px;
+    outline: none;
+  }
+  .search-box .search-clear { width: 24px; height: 24px; font-size: 14px; }
+  .m-nav {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  }
+  .m-nav.dimmed .m-row1, .m-nav.dimmed .m-row2 { opacity: .55; transition: opacity .15s; }
+  .m-row1 { display: flex; align-items: stretch; border-bottom: 1px solid #E5E7EB; }
+  .m-tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 4px;
+    gap: 0;
+  }
+  .m-tabs::-webkit-scrollbar, .m-row2::-webkit-scrollbar { display: none; }
+  .m-tabs button {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 10px 6.5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .m-tabs button[aria-selected=true] {
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .m-mode {
+    flex: 0 0 auto;
+    border: 0;
+    border-left: 1px solid #E5E7EB;
+    background: var(--soft);
+    color: var(--fg);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 10px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .m-row2 {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 7px 12px;
+    background: var(--paper);
+  }
+  .m-row2 button {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .m-row2 button[aria-current=true] {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .wrap { grid-template-columns: 1fr; gap: 0; padding: 12px 14px 0; }
+  .side { display: none; }
+  .search-head { margin: 2px 0 12px; }
+  .search-head h1 { font-size: 17px; }
+  .course { margin: 0; font-size: 20px; }
+  .chap-bar { margin: 16px 0 8px; scroll-margin-top: 96px; }
+  .chap { font-size: 16px; }
+  .expand-all { font-size: 12px; padding: 5px 10px; }
+  .m-note { display: block; margin: 16px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .th-link {
+    flex: 0 0 88px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+  }
+  .th-link img { aspect-ratio: 210 / 150; }
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    gap: 6px;
+  }
+  .card .t { font-size: 15px; }
+  .dl { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .drawer-btn { padding: 11px 12px; min-height: 48px; }
+  .drawer-panel { padding: 2px 12px 12px; gap: 8px; }
+  .d-item { padding: 10px 10px; gap: 8px; }
+  .d-btn { min-height: 38px; font-size: 13px; }
+}
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 28px 24px 36px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <nav class="subj-tabs" aria-label="教科"><a href="../sugoku-print/">数学</a><a href="../phys-print/">物理</a><a href="../chem-print/">化学</a><a href="../bio-print/">生物</a><a href="../joho-print/">情報</a><a href="../eng-print/" aria-current="page">英語</a></nav>
+  <h1>英語マスター 英文法プリント</h1>
+  <div class="bar"></div>
+  <p><span class="ib">アプリ「<a href="https://apps.apple.com/jp/app/id6816360716" target="_blank" rel="noopener noreferrer">英語マスター</a>」の文法講義に沿った</span> <span class="ib">A4 の練習プリントです。</span><span class="ib">どのプリントも問題と解答の2枚組で、</span><span class="ib">講義ごとのまとめに加えて、</span><span class="ib">要点ごとのプリントもあります。</span></p>
+  <div class="facts"><span>26講義</span><span>無料</span><span>授業・家庭学習に自由に印刷できます</span></div>
+</div>
+<div class="m-search">
+  <div class="search-box">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="m-lec-search" class="lec-search" placeholder="題名で探す（例：関係代名詞、仮定法）" aria-label="プリントの題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+</div>
+<nav class="m-nav" aria-label="科目と単元の切り替え">
+  <div class="m-row1">
+    <div class="m-tabs" role="tablist" aria-label="科目"></div>
+    <button type="button" class="m-mode"></button>
+  </div>
+  <div class="m-row2" aria-label="単元"></div>
+</nav>
+<div class="wrap">
+<nav class="side" aria-label="科目と単元">
+  <div class="side-search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+    <input type="search" id="lec-search" class="lec-search" placeholder="題名で探す（例：仮定法）" aria-label="プリントの題名で探す">
+    <button type="button" class="search-clear" aria-label="検索を消す">×</button>
+  </div>
+  <div class="side-body"></div>
+</nav>
+<main></main>
+</div>
+<footer>© 2026 i want ・ <a href="../">i want のトップへ戻る</a></footer>
+<script>
+const DATA = [{"name": "英文法", "c": [{"h": "1〜2", "t": "文の骨格", "l": [{"id": "g01", "no": "講義 1", "t": "文の骨格と修飾語", "p": [{"id": "g01-p1", "t": "動詞の後ろの形で、文の型を見る"}, {"id": "g01-p2", "t": "前置詞のまとまりと副詞は、骨格の外に置く"}, {"id": "g01-p3", "t": "長い主語は、中心の名詞句を見つける"}]}, {"id": "g02", "no": "講義 2", "t": "SVOCと目的語の説明", "p": [{"id": "g02-p1", "t": "CがOの状態や呼び名を説明する"}, {"id": "g02-p2", "t": "OとCを、意味のまとまりで分ける"}, {"id": "g02-p3", "t": "関係詞節の中でもOとCを結び付ける"}]}]}, {"h": "3〜6", "t": "時制・態・助動詞", "l": [{"id": "g03", "no": "講義 3", "t": "時制と完了", "p": [{"id": "g03-p1", "t": "過去の出来事と、今へのつながりを分ける"}, {"id": "g03-p2", "t": "have / has と過去分詞をひとまとまりで読む"}, {"id": "g03-p3", "t": "時の表現と、文が伝える内容を合わせる"}]}, {"id": "g04", "no": "講義 4", "t": "過去完了と出来事の順番", "p": [{"id": "g04-p1", "t": "had＋過去分詞を1つのVとして読む"}, {"id": "g04-p2", "t": "書かれた順ではなく、起きた順に並べ直す"}, {"id": "g04-p3", "t": "said などの後ろの節は、言った時点から時を読む"}]}, {"id": "g05", "no": "講義 5", "t": "受動態", "p": [{"id": "g05-p1", "t": "be + 過去分詞を、1つのVとして読む"}, {"id": "g05-p2", "t": "by のまとまりで、動作をした人を確かめる"}, {"id": "g05-p3", "t": "受動態の主語は、話題になっているもの"}]}, {"id": "g06", "no": "講義 6", "t": "助動詞と話し手の確かさ", "p": [{"id": "g06-p1", "t": "助動詞＋動詞の原形をひとまとまりの V として読む"}, {"id": "g06-p2", "t": "must・may・can't の確かさ"}, {"id": "g06-p3", "t": "助動詞 + have + 過去分詞は、過去のことについての判断"}]}]}, {"h": "7〜10", "t": "関係詞", "l": [{"id": "g07", "no": "講義 7", "t": "関係代名詞", "p": [{"id": "g07-p1", "t": "説明を外して、主語と動詞を見つける"}, {"id": "g07-p2", "t": "名詞の説明を括弧でくくる"}, {"id": "g07-p3", "t": "元の形で役割を確かめる"}]}, {"id": "g08", "no": "講義 8", "t": "関係詞の省略と非制限用法", "p": [{"id": "g08-p1", "t": "名詞の後ろの「主語＋動詞」をくくる"}, {"id": "g08-p2", "t": "コンマ付きの who・which の働き"}, {"id": "g08-p3", "t": "which が前の内容を受けることがある"}]}, {"id": "g09", "no": "講義 9", "t": "前置詞＋関係代名詞", "p": [{"id": "g09-p1", "t": "前置詞も含めて、名詞の説明をくくる"}, {"id": "g09-p2", "t": "元の形で、前置詞の相手を確かめる"}, {"id": "g09-p3", "t": "節の中の並列と修飾句を分ける"}]}, {"id": "g10", "no": "講義 10", "t": "関係副詞と what", "p": [{"id": "g10-p1", "t": "where・when・why の節が、場所・時・理由の名詞を説明する"}, {"id": "g10-p2", "t": "前置詞のまとまりに戻して、関係副詞を確かめる"}, {"id": "g10-p3", "t": "what のまとまりを「〜こと・もの」という名詞として読む"}]}]}, {"h": "11〜13", "t": "名詞節・副詞節と that", "l": [{"id": "g11", "no": "講義 11", "t": "名詞のはたらきをする節", "p": [{"id": "g11-p1", "t": "that の節は O・C になる"}, {"id": "g11-p2", "t": "whether・if の節は「〜かどうか」"}, {"id": "g11-p3", "t": "疑問詞の節は「主語＋動詞」の順"}]}, {"id": "g12", "no": "講義 12", "t": "接続詞と副詞のはたらきをする節", "p": [{"id": "g12-p1", "t": "副詞節をくくり、主節を探す"}, {"id": "g12-p2", "t": "接続詞が示す関係"}, {"id": "g12-p3", "t": "since・while は文脈で意味を決める"}]}, {"id": "g13", "no": "講義 13", "t": "that の見分け", "p": [{"id": "g13-p1", "t": "that の後ろの欠けを見る（関係代名詞と接続詞）"}, {"id": "g13-p2", "t": "名詞の内容を言う that（同格）"}, {"id": "g13-p3", "t": "so〜that の that と、「あの〜」の that"}]}]}, {"h": "14〜18", "t": "不定詞・動名詞・分詞", "l": [{"id": "g14", "no": "講義 14", "t": "不定詞のはたらき", "p": [{"id": "g14-p1", "t": "to＋動詞の原形のまとまりは、後ろの語句まで続く"}, {"id": "g14-p2", "t": "名詞・形容詞・副詞のどのはたらきかを、位置と役割で決める"}, {"id": "g14-p3", "t": "副詞のはたらきの意味は、前後のつながりで決める"}]}, {"id": "g15", "no": "講義 15", "t": "動名詞のまとまり", "p": [{"id": "g15-p1", "t": "-ing のまとまりが、主語・目的語・前置詞の後ろに来る"}, {"id": "g15-p2", "t": "動名詞と、進行形・分詞構文などの -ing を見分ける"}, {"id": "g15-p3", "t": "動名詞の前の所有格は、動作をする人（意味上の主語）"}]}, {"id": "g16", "no": "講義 16", "t": "名詞を後ろから説明する分詞", "p": [{"id": "g16-p1", "t": "名詞＋-ing のまとまりは「〜している名詞」"}, {"id": "g16-p2", "t": "名詞＋過去分詞のまとまりは「〜された名詞」"}, {"id": "g16-p3", "t": "説明の終わりを見つけて、文全体の動詞へ戻る"}]}, {"id": "g17", "no": "講義 17", "t": "分詞構文と並列の読み分け", "p": [{"id": "g17-p1", "t": "文の述語と、付け加えた分詞を分ける"}, {"id": "g17-p2", "t": "分詞構文の意味は、文脈から確かめる"}, {"id": "g17-p3", "t": "並列の枝と、共有する名詞を追う"}]}, {"id": "g18", "no": "講義 18", "t": "C に動詞の形が来る SVOC", "p": [{"id": "g18-p1", "t": "make・let・have＋O＋動詞の原形"}, {"id": "g18-p2", "t": "see・hear・keep＋O＋-ing／過去分詞"}, {"id": "g18-p3", "t": "want・ask・allow＋O＋to 不定詞と、O と C の関係"}]}]}, {"h": "19〜26", "t": "いろいろな構文と文のつながり", "l": [{"id": "g19", "no": "講義 19", "t": "形式主語の it と強調構文", "p": [{"id": "g19-p1", "t": "後ろの内容を先に受ける It（形式主語）"}, {"id": "g19-p2", "t": "find it 〜 to・make it 〜 to（形式目的語）"}, {"id": "g19-p3", "t": "It is 〜 that の強調構文と、枠を外した元の文"}]}, {"id": "g20", "no": "講義 20", "t": "比較と、比べている相手", "p": [{"id": "g20-p1", "t": "比べている2つをそろえる（than・as 〜 as）"}, {"id": "g20-p2", "t": "最上級と順位（2番目に〜など）"}, {"id": "g20-p3", "t": "倍数と、the＋比較級, the＋比較級"}]}, {"id": "g21", "no": "講義 21", "t": "仮定法", "p": [{"id": "g21-p1", "t": "if の節の過去形で、今の事実と違う仮定を表す"}, {"id": "g21-p2", "t": "had + 過去分詞で、過去の事実と違う仮定を表す"}, {"id": "g21-p3", "t": "wish・as if・without も仮定を表す"}]}, {"id": "g22", "no": "講義 22", "t": "否定の範囲", "p": [{"id": "g22-p1", "t": "否定の語の範囲を読む"}, {"id": "g22-p2", "t": "few・little・hardly の使い方"}, {"id": "g22-p3", "t": "not 〜 until と no longer は、時の流れで読む"}]}, {"id": "g23", "no": "講義 23", "t": "倒置・省略・挿入", "p": [{"id": "g23-p1", "t": "否定の語句・only の語句が前に出た語順を戻す"}, {"id": "g23-p2", "t": "繰り返しを避けた省略を補う"}, {"id": "g23-p3", "t": "コンマやダッシュではさまれた挿入を外す"}]}, {"id": "g24", "no": "講義 24", "t": "並列と相関語句", "p": [{"id": "g24-p1", "t": "離れた並列の枝と、後ろにある共通の語"}, {"id": "g24-p2", "t": "not only・both・either・neither"}, {"id": "g24-p3", "t": "A as well as B・not A but B"}]}, {"id": "g25", "no": "講義 25", "t": "名詞のまとまりを文に戻す", "p": [{"id": "g25-p1", "t": "名詞＋of を「だれが・どうする」に戻す"}, {"id": "g25-p2", "t": "物が主語の文を自然な日本語で読む"}, {"id": "g25-p3", "t": "名詞のまとまりの中の同格と前置詞"}]}, {"id": "g26", "no": "講義 26", "t": "指示語と文のつながり", "p": [{"id": "g26-p1", "t": "指示語が指す内容を前から探す"}, {"id": "g26-p2", "t": "one・that of・those が代わりをする名詞"}, {"id": "g26-p3", "t": "however・therefore・for example"}]}]}]}];
+const view = (id, k) => `view.html?id=${id}&k=${k}`;
+const COURSES = [{"name": "英文法", "u": [{"t": "文の骨格", "h": "1〜2", "l": ["g01", "g02"]}, {"t": "時制・態・助動詞", "h": "3〜6", "l": ["g03", "g04", "g05", "g06"]}, {"t": "関係詞", "h": "7〜10", "l": ["g07", "g08", "g09", "g10"]}, {"t": "名詞節・副詞節と that", "h": "11〜13", "l": ["g11", "g12", "g13"]}, {"t": "不定詞・動名詞・分詞", "h": "14〜18", "l": ["g14", "g15", "g16", "g17", "g18"]}, {"t": "いろいろな構文と文のつながり", "h": "19〜26", "l": ["g19", "g20", "g21", "g22", "g23", "g24", "g25", "g26"]}]}];
+const LEC = {}, ALL_LEC = [];
+DATA.forEach(b => b.c.forEach(c => c.l.forEach(l => {
+  const item = { ...l, book: b.name };
+  LEC[l.id] = item;
+  ALL_LEC.push(item);
+})));
+const hero = document.querySelector('.hero');
+const mSearch = document.querySelector('.m-search');
+const mNav = document.querySelector('.m-nav');
+const mTabs = document.querySelector('.m-tabs'), mMode = document.querySelector('.m-mode'), mRow2 = document.querySelector('.m-row2');
+const sideBody = document.querySelector('.side-body'), main = document.querySelector('main');
+const searchInputs = [...document.querySelectorAll('.lec-search')];
+const searchClears = [...document.querySelectorAll('.search-clear')];
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const norm = s => s.trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).toLowerCase();
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨';
+
+const renderDrawer = (l, open) => {
+  if (!l.p || !l.p.length) return '';
+  const preview = l.p.map((p, i) => `${CIRCLED[i]} ${esc(p.t)}`).join('・');
+  const panelId = `dp-${l.id}`;
+  return `<div class="drawer${open ? ' open' : ''}">
+    <button type="button" class="drawer-btn" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}" data-lec="${l.id}">
+      <span class="drawer-head">
+        <span class="drawer-ttl"><span class="dot" aria-hidden="true"></span>要点ごとのプリント（${l.p.length}枚）</span>
+        <span class="chev" aria-hidden="true"></span>
+      </span>
+      <span class="drawer-preview">${preview}</span>
+    </button>
+    <div class="drawer-panel" id="${panelId}">${l.p.map((p, i) => `
+      <div class="d-item">
+        <a class="d-name" href="${view(p.id, 'problems')}"><span class="d-num">${CIRCLED[i]}</span><span>${esc(p.t)}</span></a>
+        <div class="d-btns">
+          <a class="d-btn q" href="${view(p.id, 'problems')}" aria-label="${esc(l.t)} ${CIRCLED[i]} ${esc(p.t)}の問題">問題</a>
+          <a class="d-btn a" href="${view(p.id, 'answers')}" aria-label="${esc(l.t)} ${CIRCLED[i]} ${esc(p.t)}の解答">解答</a>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+};
+
+const card = (l, openDrawer = false) => {
+  const hasParts = l.p && l.p.length > 0;
+  return `<article class="card" id="lec-${l.id}">
+    <div class="card-top">
+      <a class="th-link" href="${view(l.id, 'problems')}" aria-label="${esc(l.t)}のまとめ問題を開く">
+        <img loading="lazy" src="thumbs/${l.id}.png" alt="${esc(l.t)}のまとめ問題プリントの1枚目">
+      </a>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="no">${esc(l.book)} ${esc(l.no)}</span>
+          ${hasParts ? `<span class="part-pill">要点ごと ${l.p.length}枚</span>` : ''}
+        </div>
+        <h3 class="t">${esc(l.t)}</h3>
+        <div class="sum-bar">
+          <span class="sum-lbl">まとめ</span>
+          <div class="sum-btns">
+            <a class="dl q" href="${view(l.id, 'problems')}" aria-label="${esc(l.t)}のまとめ問題">問題</a>
+            <a class="dl a" href="${view(l.id, 'answers')}" aria-label="${esc(l.t)}のまとめ解答">解答</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${renderDrawer(l, openDrawer)}
+  </article>`;
+};
+
+function syncChapterToggle(gridEl) {
+  const bar = gridEl && gridEl.previousElementSibling;
+  if (!bar || !bar.classList.contains('chap-bar')) return;
+  const btn = bar.querySelector('.expand-all');
+  if (!btn) return;
+  const drawers = [...gridEl.querySelectorAll('.drawer')];
+  const allOpen = drawers.length > 0 && drawers.every(d => d.classList.contains('open'));
+  btn.textContent = allOpen ? '要点ごとをすべて閉じる' : '要点ごとをすべて開く';
+  btn.dataset.state = allOpen ? 'open' : 'closed';
+}
+
+const MODES = [
+  { key: 'c', label: '英文法', groups: COURSES },
+];
+let mode = -1, cur = -1, searching = false;
+const stickyTop = () => hero.offsetHeight + mSearch.offsetHeight;
+function centerX(box, el) {
+  if (!box || !el) return;
+  const x = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+  box.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+}
+function resetSearchState() {
+  searching = false;
+  searchInputs.forEach(el => { el.value = ''; });
+  searchClears.forEach(el => el.classList.remove('show'));
+  sideBody.classList.remove('dimmed');
+  mNav.classList.remove('dimmed');
+}
+function buildSide(mi) {
+  mode = mi; cur = -1;
+  const M = MODES[mi];
+  sideBody.innerHTML = (MODES.length > 1 ? `<div class="mode" role="group" aria-label="並び">${MODES.map((x, i) => `<button type="button" data-mi="${i}" aria-pressed="${i === mi}">${x.label}</button>`).join('')}</div>` : '') +
+    M.groups.map((g, ci) => {
+      const n = new Set(g.u.flatMap(u => u.l)).size;
+      return `<details data-ci="${ci}"><summary>${g.name}<span class="n">${n}</span></summary><ul>${g.u.map((u, ui) => `<li><a href="#${M.key}${ci}-u${ui}" data-ci="${ci}" data-ui="${ui}">${u.t}</a></li>`).join('')}</ul></details>`;
+    }).join('');
+  mTabs.innerHTML = M.groups.map((g, ci) => `<button type="button" role="tab" data-ci="${ci}" aria-selected="false">${g.name}</button>`).join('');
+  mMode.hidden = MODES.length < 2;
+  if (MODES.length < 2) return;
+  const other = MODES[1 - mi];
+  mMode.textContent = `${other.label}へ`;
+  mMode.dataset.mi = 1 - mi;
+  mMode.setAttribute('aria-label', `並びを${other.label}に切り替える`);
+}
+function buildMobileUnits(ci) {
+  const M = MODES[mode], g = M.groups[ci];
+  mRow2.innerHTML = g.u.map((u, ui) => `<button type="button" data-ci="${ci}" data-ui="${ui}">${u.h} ${u.t}</button>`).join('');
+  mTabs.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci;
+    b.setAttribute('aria-selected', String(on));
+    if (on) centerX(mTabs, b);
+  });
+}
+function mark(ci, ui) {
+  sideBody.querySelectorAll('li a').forEach(a => a.setAttribute('aria-current', String(+a.dataset.ci === ci && +a.dataset.ui === ui)));
+  mRow2.querySelectorAll('button').forEach(b => {
+    const on = +b.dataset.ci === ci && +b.dataset.ui === ui;
+    const wasOn = b.getAttribute('aria-current') === 'true';
+    b.setAttribute('aria-current', String(on));
+    if (on && !wasOn) centerX(mRow2, b);
+  });
+}
+let lock = 0;
+addEventListener('scroll', () => {
+  if (searching || Date.now() < lock) return;
+  const hs = [...main.querySelectorAll('.chap-bar')];
+  let ui = 0;
+  hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.35) ui = i; });
+  if (cur >= 0) mark(cur, ui);
+}, { passive: true });
+function renderSearch(raw, src) {
+  searchInputs.forEach(el => { if (el !== src && el.value !== raw) el.value = raw; });
+  searchClears.forEach(el => el.classList.toggle('show', raw.length > 0));
+  const q = norm(raw);
+  if (!q) {
+    if (searching) {
+      searching = false;
+      sideBody.classList.remove('dimmed');
+      mNav.classList.remove('dimmed');
+      const prev = cur >= 0 ? cur : 0;
+      cur = -1;
+      show(prev, null);
+    }
+    return;
+  }
+  searching = true;
+  sideBody.classList.add('dimmed');
+  mNav.classList.add('dimmed');
+  const hits = ALL_LEC.filter(l => norm(l.t).includes(q) || (l.p || []).some(p => norm(p.t).includes(q)));
+  const label = esc(raw.trim());
+  if (!hits.length) {
+    main.innerHTML = `<div class="empty"><p>「${label}」に一致するプリントは見つかりませんでした。別の言葉で探すか、検索を閉じて科目から選んでください。</p><button type="button" class="clear-btn">検索を閉じる</button></div>`;
+    return;
+  }
+  main.innerHTML = `<div class="search-head"><h1>「${label}」の検索結果<span class="cnt">${hits.length}講義</span></h1><button type="button" class="clear-btn">検索を閉じる</button></div><div class="grid">${hits.map(l => card(l, (l.p || []).some(p => norm(p.t).includes(q)))).join('')}</div>`;
+}
+function clearSearch() { renderSearch(''); }
+searchInputs.forEach(input => input.addEventListener('input', () => renderSearch(input.value, input)));
+searchClears.forEach(btn => btn.addEventListener('click', () => {
+  const input = btn.parentElement.querySelector('.lec-search');
+  clearSearch();
+  if (input) input.focus();
+}));
+main.addEventListener('click', e => {
+  if (e.target.closest('.clear-btn')) { clearSearch(); return; }
+  const db = e.target.closest('.drawer-btn');
+  if (db) {
+    const drawer = db.parentElement;
+    const nextOpen = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', nextOpen);
+    db.setAttribute('aria-expanded', String(nextOpen));
+    syncChapterToggle(drawer.closest('.grid'));
+    return;
+  }
+  const eb = e.target.closest('.expand-all');
+  if (eb) {
+    const grid = eb.closest('.chap-bar').nextElementSibling;
+    const open = eb.dataset.state !== 'open';
+    grid.querySelectorAll('.drawer').forEach(d => {
+      d.classList.toggle('open', open);
+      d.querySelector('.drawer-btn').setAttribute('aria-expanded', String(open));
+    });
+    syncChapterToggle(grid);
+  }
+});
+function show(ci, ui, instant = false) {
+  if (searching) { resetSearchState(); cur = -1; }
+  const M = MODES[mode];
+  if (ci !== cur) {
+    cur = ci;
+    const g = M.groups[ci];
+    main.innerHTML = `<h1 class="course">${g.name}</h1>` + g.u.map((u, i) => {
+      const hasAnyParts = u.l.some(id => LEC[id].p && LEC[id].p.length > 0);
+      return `<div class="chap-bar" id="${M.key}${ci}-u${i}"><h2 class="chap"><small>${u.h}</small>${u.t}</h2>${hasAnyParts ? '<button type="button" class="expand-all" data-state="closed">要点ごとをすべて開く</button>' : ''}</div><div class="grid">${u.l.map(id => card(LEC[id], false)).join('')}</div>`;
+    }).join('') +
+      '';
+    sideBody.querySelectorAll('details').forEach(d => d.classList.toggle('cur', +d.dataset.ci === ci));
+    buildMobileUnits(ci);
+  }
+  sideBody.querySelector(`details[data-ci="${ci}"]`).open = true;
+  mark(ci, ui == null ? 0 : ui);
+  const hash = ui == null ? `#${M.key}${ci}` : `#${M.key}${ci}-u${ui}`;
+  history.replaceState(null, '', hash);
+  try { sessionStorage.setItem('eng-print-hash', hash); } catch (e) {}
+  if (ui != null) lock = Date.now() + 900;
+  if (ui != null) document.getElementById(`${M.key}${ci}-u${ui}`).scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+}
+sideBody.addEventListener('click', e => {
+  const b = e.target.closest('.mode button');
+  if (b) {
+    if (+b.dataset.mi !== mode) { buildSide(+b.dataset.mi); show(0, null); }
+    else if (searching) show(cur >= 0 ? cur : 0, null);
+    return;
+  }
+  const a = e.target.closest('li a');
+  if (a) { e.preventDefault(); show(+a.dataset.ci, +a.dataset.ui); return; }
+  const s = e.target.closest('summary');
+  if (s) {
+    const d = s.parentElement;
+    if (searching && d.open) { e.preventDefault(); show(+d.dataset.ci, null); }
+    else if (!d.open || searching) show(+d.dataset.ci, null);
+  }
+});
+mTabs.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  show(+b.dataset.ci, null);
+  const top = stickyTop();
+  if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+});
+mMode.addEventListener('click', () => {
+  const mi = +mMode.dataset.mi;
+  if (mi !== mode) {
+    buildSide(mi);
+    show(0, null);
+    const top = stickyTop();
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  }
+});
+mRow2.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) show(+b.dataset.ci, +b.dataset.ui);
+});
+let saved = '';
+try { saved = sessionStorage.getItem('eng-print-hash') || ''; } catch (e) {}
+const m = (location.hash || saved).match(/^#([cb])(\d+)(?:-u(\d+))?$/);
+const mi0 = Math.max(0, m ? MODES.findIndex(x => x.key === m[1]) : 0);
+buildSide(mi0);
+const G = MODES[mi0].groups, ci0 = m && G[+m[2]] ? +m[2] : 0;
+show(ci0, m && m[3] != null && G[ci0].u[+m[3]] ? +m[3] : null, true);
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab26826ad478410193bff302739f35b9"}'></script>
+</body>
+</html>
