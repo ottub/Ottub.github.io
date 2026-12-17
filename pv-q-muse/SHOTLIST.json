@@ -1,0 +1,537 @@
+{
+  "project": {
+    "title": "Q — 数極 (SUGOKU) イメージソング PV (Muse Video 2 パワーアップ版)",
+    "concept": "夜を解く — SOLVE THE NIGHT",
+    "source_video": "assets/q-lyric-video.mp4",
+    "target_video": "assets/q-lyric-video.mp4",
+    "target_poster": "assets/q-lyric-poster.jpg",
+    "master_audio_policy": "Extract original AAC audio stream losslessly from source_video and mux with -c:a copy at final assembly. Mute all Muse Video 2 generated audio in the final cut.",
+    "video_spec": {
+      "model": "muse-video-2.0",
+      "aspect_ratio": "16:9",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "total_target_duration_sec": 218.41,
+      "total_generated_duration_sec": 227,
+      "estimated_api_cost_usd": 18.16
+    }
+  },
+  "references": [
+    {
+      "id": "ref_01",
+      "path": "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+      "role": "Primary character model sheet (Aoi: turnaround + 4 expressions). ALWAYS pass as @Image1.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_prompt": "16:9 Japanese theatrical anime character design reference sheet on clean light studio background for 17-year-old Japanese high school girl Aoi: dark navy-black chin-length layered bob hair, glowing electric-cyan (#34E5B8) hollow triangular wedge hairpin on left bangs, open dark navy zip-up hoodie (#101A36) over white collared school shirt with cobalt-blue (#1622E8) ribbon tie, dark pleated skirt, black socks and sneakers. Left: front, 3/4 holding silver mechanical pencil, side views. Right: 2x2 expression grid (late-night focus, frustrated grit, wide-eyed realization, warm morning smile). No text, no labels."
+    },
+    {
+      "id": "ref_02",
+      "path": "pv-q-muse/references/ref_02_midnight_desk.jpg",
+      "role": "Act I keyframe — Midnight study bedroom desk with glowing tablet, graph notebook, eraser shavings, rainy neon window.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 theatrical Japanese anime keyframe featuring @Image1 seated on the right third at a midnight wooden study desk in a dim Japanese bedroom, leaning intently with a silver mechanical pencil, illuminated by cool cobalt-blue (#1622E8) and emerald-cyan (#34E5B8) glow from an angled dark tablet on the left (abstract geometric glow, no legible words). Open white graph-paper notebook, white eraser and scattered eraser shavings on desk. Left background: rain-streaked window overlooking blurred midnight Tokyo neon bokeh. Clean dark negative space upper-left. Makoto Shinkai / CloverWorks lighting. No text, no subtitles, no watermarks."
+    },
+    {
+      "id": "ref_03",
+      "path": "pv-q-muse/references/ref_03_coordinate_sky.jpg",
+      "role": "Act II keyframe — Infinite glowing cobalt-blue coordinate grid floor and electric-cyan geometric sky.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 theatrical Japanese anime OP sakuga keyframe featuring @Image1 leaping and sprinting forward in a dynamic wide low-angle shot across an infinite reflective midnight-navy coordinate grid floor beneath a vast cobalt-blue (#1622E8) sky. Orbiting glowing emerald-cyan (#34E5B8) geometric wireframes, concentric light rings, shattering dark cubes bursting into crystal shards, sweeping parabolic light trails. Hoodie and bob hair whipping in the wind, holding silver mechanical pencil trailing cyan light. Clean sky upper-right. No text, no formulas, no subtitles."
+    },
+    {
+      "id": "ref_04",
+      "path": "pv-q-muse/references/ref_04_auxiliary_meteor.jpg",
+      "role": "Act III keyframe — Hand-drawn auxiliary line on notebook igniting into a cyan shooting star across midnight sky.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 theatrical Japanese anime impact keyframe featuring @Image1. Dynamic diagonal close-up: in the lower-left foreground, @Image1's right hand grips a silver mechanical pencil against an open graph-paper notebook drawing one razor-sharp diagonal auxiliary line that immediately ignites into a blinding electric-cyan (#34E5B8) and pure-white shooting star beam tearing diagonally upward across the frame, transforming the dark room into a vast midnight indigo cosmos filled with cobalt sparks. @Image1's profile on the left edge shows wide-eyed realization lit by cyan glow. No text, no subtitles."
+    },
+    {
+      "id": "ref_05",
+      "path": "pv-q-muse/references/ref_05_ascending_curve.jpg",
+      "role": "Act IV keyframe — Sprinting upward along a soaring glowing function curve above midnight clouds with tangent beams.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 theatrical Japanese anime OP action keyframe featuring @Image1 sprinting rapidly upward along a massive glowing translucent curved light-bridge arching diagonally from bottom-left to top-right high above a sea of midnight clouds and distant city lights. Straight electric-cyan (#34E5B8) and pale gold tangent beams flare outward beneath her footsteps; a faint translucent cobalt afterimage of her past self trails behind and dissolves into blue sparks. Radiant blue-white summit light beacon upper-right. Clean dark sky upper-left. No text, no subtitles."
+    },
+    {
+      "id": "ref_06",
+      "path": "pv-q-muse/references/ref_06_case_split_lake.jpg",
+      "role": "Act V keyframe — Obsidian mirror-lake under starry Milky Way with 3 diverging glowing pathways toward future silhouette.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 Makoto Shinkai-style quiet emotional theatrical Japanese anime keyframe featuring @Image1 seen from a rear three-quarter angle standing ankle-deep on a vast obsidian mirror-lake reflecting a colossal starry deep-cobalt night sky and Milky Way. Ahead on the water surface, a point of cyan light splits cleanly into three diverging luminous geometric pathways (left cobalt, center cyan-white, right pale violet-blue) stretching toward a distant radiant silhouetted future figure on the horizon. Vast open starry sky in upper half. No text, no subtitles."
+    },
+    {
+      "id": "ref_07",
+      "path": "pv-q-muse/references/ref_07_guitar_solo_shatter.jpg",
+      "role": "Act VI keyframe — Shattering colossal cobalt glass limit barrier mid-air as pre-dawn violet and gold light tears open the sky.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 ultra-kinetic Japanese anime OP climax sakuga keyframe featuring @Image1 in an extreme Dutch-angle mid-air leap directly toward camera-right, smashing straight through a massive translucent cobalt geometric glass barrier wall shattering into hundreds of sparkling triangular and hexagonal crystal shards flying across the foreground. Ribbons of electric-cyan (#34E5B8), cobalt blue, and fiery pre-dawn magenta-gold trail behind her; background sky tears open from deep indigo on the left into glowing violet and golden sunrise on the right. Fierce joyful expression, silver pencil gleaming. No text, no subtitles."
+    },
+    {
+      "id": "ref_08",
+      "path": "pv-q-muse/references/ref_08_dawn_rooftop_sakura.jpg",
+      "role": "Act VII & VIII keyframe — High school rooftop at golden-pink sunrise overlooking Tokyo with thousands of swirling sakura petals.",
+      "fallback_image_model": "muse-image-2.0",
+      "fallback_reference_images": ["pv-q-muse/references/ref_01_aoi_character_sheet.jpg"],
+      "fallback_prompt": "16:9 glorious Makoto Shinkai / Kyoto Animation theatrical anime climax keyframe featuring @Image1 standing on the right third of a Japanese high school rooftop by a chain-link fence overlooking a vast waking Tokyo cityscape bathed in golden-amber and soft sakura-pink sunrise light, with crisp deep cobalt blue remaining at the upper sky zenith. Thousands of luminous pale-pink cherry blossom (sakura) petals and faint golden-cyan curved light trails swirl on the morning wind. @Image1 hugs her open math notebook against her chest while holding her silver mechanical pencil, hair wind-tossed, wearing a radiant triumphant smile. Generous open golden sunrise sky on the left half. No text, no subtitles."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "act": "Act I",
+      "section": "Intro Pt.1 (Sparkle -> Band -> 3,2,1,SOLVE!)",
+      "target_start_sec": 0.0,
+      "target_end_sec": 11.6,
+      "target_duration_sec": 11.6,
+      "generate_duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [0.0, 12.0],
+      "transition_out": "flash_cut_cyan_white",
+      "safe_zone": "center",
+      "prompt": "High-budget Japanese theatrical anime opening style, 2D cel animation with cinematic lighting, matching the exact character @Image1 and room atmosphere @Image2. [0-2s] Extreme dim midnight bedroom desk, a single electric-cyan light wakes on a sleek dark tablet screen, illuminating an open graph-paper notebook and silver mechanical pencil. [2-9s] Smooth energetic camera pullback and arc around the teenage girl @Image1 sitting at the desk in her dark navy open zip hoodie, white collared shirt with cobalt ribbon, dark navy bob hair, and glowing cyan wedge hairpin on her left bangs; rain streaks on the window overlooking blurred midnight Tokyo neon bokeh; she clicks her silver mechanical pencil with intense focus. [9-12s] Rapid rhythmic anime impact cuts syncing to a sharp countdown: extreme close-up of the pencil tip touching graph paper, flash cut to her dark indigo eyes snapping wide open with bright cyan reflections, ending in a kinetic cobalt-blue and emerald-cyan light burst transitioning to white. Crisp anime linework, rich shadows. No text, no letters, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 9.0, "end": 9.8, "text": "3,", "style": "countdown_impact" },
+        { "start": 9.8, "end": 10.5, "text": "2,", "style": "countdown_impact" },
+        { "start": 10.5, "end": 11.1, "text": "1...", "style": "countdown_impact" },
+        { "start": 11.1, "end": 11.6, "text": "SOLVE!", "style": "countdown_burst" }
+      ]
+    },
+    {
+      "id": "S02",
+      "act": "Act I",
+      "section": "Intro Pt.2 (Main Riff Title Montage)",
+      "target_start_sec": 11.6,
+      "target_end_sec": 21.2,
+      "target_duration_sec": 9.6,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_03_coordinate_sky.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [11.6, 21.6],
+      "transition_out": "hard_cut",
+      "safe_zone": "center_sky",
+      "prompt": "High-budget Japanese theatrical anime opening title sequence, sweeping kinetic 2D animation matching the style of @Image3 and @Image2. The camera bursts outward from a rain-streaked midnight apartment window and soars rapidly over a glowing cobalt-blue and emerald-cyan midnight Tokyo cityscape. City light trails morph seamlessly into glowing translucent geometric grids, concentric light rings, and sweeping parabolic light ribbons arcing across a deep navy sky. In the final 4 seconds, the camera sweeps upward to frame the teenage girl @Image1 standing heroically on the right third of a luminous blue horizon ridge, her dark navy bob hair and open hoodie whipping dramatically in the night wind, cyan hairpin gleaming, leaving clean open deep-cobalt sky across the center of the frame. Pure Makoto Shinkai and CloverWorks anime OP visual energy. No text, no symbols, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 12.2, "end": 19.5, "text": "[ No.01 / Q ]", "subtext": "SUGOKU IMAGE SONG", "style": "title_emblem" }
+      ]
+    },
+    {
+      "id": "S03",
+      "act": "Act I",
+      "section": "1A Pt.1 (Midnight Display & Sequences)",
+      "target_start_sec": 21.2,
+      "target_end_sec": 30.7,
+      "target_duration_sec": 9.5,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [21.2, 31.2],
+      "transition_out": "hard_cut",
+      "safe_zone": "upper_left",
+      "prompt": "High-budget Japanese theatrical anime scene starting directly from the composition and lighting of @Image2, featuring the exact teenage girl @Image1. Seated at her midnight wooden study desk on the right third of the frame, she leans toward the glowing dark-navy and emerald-cyan tablet screen, gently tapping her silver mechanical pencil against an open graph-paper notebook in thought. Raindrops slide slowly down the left windowpane, refracting soft cobalt-blue and neon bokeh from the midnight city outside. The camera performs a slow, intimate cinematic dolly-in toward her face; blue monitor light plays across her cheek and glowing cyan hairpin. Her serious expression subtly shifts into an intrigued, defiant spark of excitement in her eyes as she leans closer to tackle a tough problem. Clean dark negative space on the upper left. No text, no legible words on screen or paper, no subtitles.",
+      "overlay_cues": [
+        { "start": 21.2, "end": 22.8, "text": "真夜中のディスプレイ", "style": "verse_clean_left" },
+        { "start": 22.8, "end": 24.5, "text": "ネオンに滲む数列", "style": "verse_clean_left" },
+        { "start": 24.5, "end": 30.5, "text": "解けない問いほど 心が騒ぐんだ", "style": "verse_clean_left" }
+      ]
+    },
+    {
+      "id": "S04",
+      "act": "Act I",
+      "section": "1A Pt.2 (Eraser Shavings -> Sakura)",
+      "target_start_sec": 30.7,
+      "target_end_sec": 40.7,
+      "target_duration_sec": 10.0,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [30.7, 40.7],
+      "transition_out": "hard_cut",
+      "safe_zone": "lower_left",
+      "prompt": "Poetic Japanese theatrical anime sequence matching @Image1 and @Image2. [0-5s] Close-up on the wooden desk as @Image1's hand firmly rubs a white plastic eraser across a graph-paper notebook, scattering crisp white eraser shavings across the page and dark desk surface; cut briefly to her frustrated, determined side profile biting her lip slightly in cool cobalt light. [5-10s] Magical lyrical transition: gentle slow-motion as the scattered white eraser shavings softly lift off the desk into the midnight air, glowing faintly and seamlessly transforming into delicate luminous pale-pink cherry blossom (sakura) petals swirling gracefully around the dim blue bedroom. The camera glides smoothly up to @Image1's face as she watches a glowing sakura petal drift past her eyes, her expression steadying into quiet resilience. Rich Shinkai-style atmospheric particles. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 30.7, "end": 35.4, "text": "消しゴムの欠片に 散らばる昨日の悔しさ", "style": "verse_clean_left" },
+        { "start": 35.4, "end": 40.6, "text": "何度でも咲き直す 桜みたいに", "style": "verse_accent_sakura" }
+      ]
+    },
+    {
+      "id": "S05",
+      "act": "Act I",
+      "section": "1B (Unknown x & Shattering Limit Wall)",
+      "target_start_sec": 40.7,
+      "target_end_sec": 50.9,
+      "target_duration_sec": 10.2,
+      "generate_duration_sec": 11,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg",
+        "pv-q-muse/references/ref_03_coordinate_sky.jpg"
+      ],
+      "audio_slice_range_sec": [40.7, 51.2],
+      "transition_out": "flash_cut_cyan_white",
+      "safe_zone": "upper_center",
+      "prompt": "High-tension Japanese anime pre-chorus buildup transitioning from @Image2 into @Image3, featuring @Image1. [0-5s] Extreme close-up of @Image1's dark indigo eyes; a sharp, provocative spark of electric emerald-cyan light ignites and reflects vividly inside her pupils. [5-11s] Camera whips back rapidly as @Image1 stands up suddenly from her desk chair with fierce determination, gripping her silver mechanical pencil; the dim bedroom walls and ceiling crack into glowing cobalt-blue geometric wireframes and shatter outward into flying shards of light, dissolving reality into an expansive glowing midnight coordinate space like @Image3. Wind surges through her dark bob hair and open navy hoodie as energy accelerates toward an explosive climax. Dynamic anime sakuga camera motion. No text, no letters, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 40.7, "end": 45.9, "text": "未知数のxが 挑むように光る", "style": "prechorus_kinetic" },
+        { "start": 45.9, "end": 50.8, "text": "リミットの壁なら 極限まで飛ばして", "style": "prechorus_kinetic" }
+      ]
+    },
+    {
+      "id": "S06",
+      "act": "Act II",
+      "section": "1サビ Pt.1 (Solve it now! / Factoring)",
+      "target_start_sec": 50.9,
+      "target_end_sec": 61.0,
+      "target_duration_sec": 10.1,
+      "generate_duration_sec": 11,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_03_coordinate_sky.jpg"
+      ],
+      "audio_slice_range_sec": [50.9, 61.5],
+      "transition_out": "hard_cut",
+      "safe_zone": "upper_right",
+      "prompt": "Explosive Japanese theatrical anime opening chorus sakuga, directly matching @Image3 and character @Image1. Wide low-angle dynamic tracking shot as @Image1 leaps boldly onto an infinite glowing midnight-navy coordinate grid floor beneath a vast cobalt-blue sky, sprinting forward at exhilarating speed with her dark navy hoodie flying open and cyan hairpin glowing. Massive dark obsidian monolith cubes rise ahead to block her path; she swings her silver mechanical pencil through the air, unleashing razor-sharp emerald-cyan light slices that cleanly split and factor the dark cubes apart into glowing symmetrical cobalt and crystal-white geometric shards swirling gracefully past the camera. High-velocity anime motion, crisp cel shading, dramatic bloom. Upper sky kept clean and unobstructed. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 50.9, "end": 55.4, "text": "Solve it now! 答えはこの手の中", "style": "chorus_bold" },
+        { "start": 55.4, "end": 60.9, "text": "迷いも恐れも 因数分解して", "style": "chorus_bold" }
+      ]
+    },
+    {
+      "id": "S07",
+      "act": "Act II",
+      "section": "1サビ Pt.2 (Break through the night / Q.E.D.)",
+      "target_start_sec": 61.0,
+      "target_end_sec": 70.5,
+      "target_duration_sec": 9.5,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_03_coordinate_sky.jpg"
+      ],
+      "audio_slice_range_sec": [61.0, 71.0],
+      "transition_out": "hard_cut",
+      "safe_zone": "center_left",
+      "prompt": "High-octane Japanese anime opening climax shot matching @Image3 and @Image1. Sweeping 360-degree orbiting camera follows @Image1 gliding and leaping across luminous cobalt-blue parabolic light arcs high in the midnight coordinate sky. She sweeps her silver mechanical pencil in a wide heroic arc, leaving a blazing emerald-cyan ribbon of light slashing across the dark sky. In the final 3 seconds, she lands gracefully on a glowing geometric plane and looks directly toward the camera with fierce, confident eyes as luminous concentric blue light rings expand cleanly behind her silhouette. Crisp CloverWorks-style sakuga animation, vivid cobalt and cyan rim lighting. No text, no letters, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 61.0, "end": 66.2, "text": "Break through the night, 極みの向こう側へ", "style": "chorus_bold" },
+        { "start": 66.2, "end": 70.4, "text": "証明してみせる 私のQ.E.D.", "style": "chorus_qed" }
+      ]
+    },
+    {
+      "id": "S08",
+      "act": "Act II",
+      "section": "Interlude 1 (Guitar Turnaround Transition)",
+      "target_start_sec": 70.5,
+      "target_end_sec": 75.4,
+      "target_duration_sec": 4.9,
+      "generate_duration_sec": 5,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [70.5, 75.5],
+      "transition_out": "whip_cut",
+      "safe_zone": "none",
+      "prompt": "Fast, stylish Japanese anime transitional sequence lasting 5 seconds, featuring @Image1. The bright cobalt coordinate sky suddenly streaks vertically into cascading sheets of glowing blue digital rain and rising luminous graph waveforms. The camera plunges downward in a rapid whip-pan as the floor beneath @Image1 turns into a deep dark indigo sea of undulating light-waves, pulling her silhouette downward into moody twilight tension. Sleek high-contrast anime motion graphics feel blended with 2D character animation. No text, no numbers, no subtitles, no watermarks.",
+      "overlay_cues": []
+    },
+    {
+      "id": "S09",
+      "act": "Act III",
+      "section": "2A Pt.1 (Rating Waves & Growing Stronger)",
+      "target_start_sec": 75.4,
+      "target_end_sec": 85.1,
+      "target_duration_sec": 9.7,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [75.4, 85.4],
+      "transition_out": "hard_cut",
+      "safe_zone": "upper_left",
+      "prompt": "Atmospheric emotional Japanese theatrical anime scene featuring @Image1 in a surreal deep-indigo void (#060B1A). [0-5s] Tall, surging waves made of glowing cobalt-blue waveform lines and translucent geometric ripples swell and crash around @Image1, threatening to submerge her; she shields her face slightly, momentarily overwhelmed by the pressure of the dark blue tide. [5-10s] She plants her feet firmly, lifts her chin with fierce grit (matching the determined expression in @Image1), and steps boldly forward against the surging light-waves; glowing blue droplets scatter upward like sparks around her navy hoodie as her eyes lock onto a faint beam of cyan light ahead. Moody anime cinematography, dramatic rim lighting. No text, no numbers, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 75.4, "end": 79.5, "text": "レーティングの波に 沈みそうな夜だって", "style": "verse_clean_left" },
+        { "start": 79.5, "end": 85.0, "text": "間違えた数だけ 強くなれるはずさ", "style": "verse_clean_left" }
+      ]
+    },
+    {
+      "id": "S10",
+      "act": "Act III",
+      "section": "2A Pt.2 (Auxiliary Line Shooting Star)",
+      "target_start_sec": 85.1,
+      "target_end_sec": 94.6,
+      "target_duration_sec": 9.5,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_04_auxiliary_meteor.jpg"
+      ],
+      "audio_slice_range_sec": [85.1, 95.1],
+      "transition_out": "hard_cut",
+      "safe_zone": "upper_left_and_lower_right",
+      "prompt": "Iconic Japanese theatrical anime impact sequence matching @Image4 and @Image1. [0-4.5s] Extreme dynamic close-up in dark midnight lighting: @Image1's right hand firmly holds her silver mechanical pencil against an open graph-paper notebook and draws one single razor-sharp straight diagonal auxiliary line cleanly across the page. [4.5-10s] The instant the pencil completes the stroke, the drawn line ignites into a blinding electric-cyan (#34E5B8) and pure-white beam of light that erupts off the paper and tears diagonally upward across the entire widescreen frame—seamlessly transforming the dark room into a vast midnight indigo cosmos as the blazing beam slices through the darkness like a brilliant shooting star, scattering cobalt sparks and geometric stardust. On the left edge, @Image1's profile lights up vividly in cyan glow as her eyes widen in exhilarating realization. High-budget Makoto Shinkai / Ufotable light bloom. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 85.1, "end": 89.4, "text": "ノートの余白に 引いた一本の補助線が", "style": "verse_clean_left" },
+        { "start": 89.4, "end": 94.5, "text": "闇を切り裂く流星になる", "style": "verse_accent_cyan" }
+      ]
+    },
+    {
+      "id": "S11",
+      "act": "Act III",
+      "section": "2B (Try Again / Gripping the Pencil)",
+      "target_start_sec": 94.6,
+      "target_end_sec": 104.5,
+      "target_duration_sec": 9.9,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_04_auxiliary_meteor.jpg",
+        "pv-q-muse/references/ref_05_ascending_curve.jpg"
+      ],
+      "audio_slice_range_sec": [94.6, 104.6],
+      "transition_out": "flash_cut_cyan_white",
+      "safe_zone": "lower_center",
+      "prompt": "High-energy Japanese anime pre-chorus buildup bridging @Image4 to @Image5, featuring @Image1. [0-4.5s] Rapid wind whips the pages of an open graph-paper notebook as cyan light dust swirls upward; @Image1 gazes upward with blazing resolve toward the meteor-lit midnight sky. [4.5-8s] Punchy rhythmic anime close-up of @Image1's hand gripping her silver mechanical pencil tightly as cobalt and emerald-cyan energy gathers along the shaft, cutting swiftly to her determined eyes narrowing with focus. [8-10s] She crouches and launches forward into a sprint onto the glowing start of a soaring luminous curved light-path arching upward into the night sky like @Image5. Crisp high-speed anime sakuga timing. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 94.6, "end": 99.0, "text": "偶然じゃ届かない 必然を掴むまで", "style": "prechorus_kinetic" },
+        { "start": 99.0, "end": 102.0, "text": "Try again, one more time", "style": "prechorus_en_punch" },
+        { "start": 102.0, "end": 104.4, "text": "鉛筆を握って", "style": "prechorus_kinetic" }
+      ]
+    },
+    {
+      "id": "S12",
+      "act": "Act IV",
+      "section": "2サビ Pt.1 (Differentiating Yesterday's Self)",
+      "target_start_sec": 104.5,
+      "target_end_sec": 114.3,
+      "target_duration_sec": 9.8,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_05_ascending_curve.jpg"
+      ],
+      "audio_slice_range_sec": [104.5, 114.5],
+      "transition_out": "hard_cut",
+      "safe_zone": "upper_left",
+      "prompt": "Exhilarating Japanese theatrical anime opening chorus shot matching @Image5 and @Image1. Sweeping diagonal tracking camera races alongside @Image1 as she sprints rapidly upward along a massive glowing translucent curved light-bridge arching high above midnight clouds and distant sparkling city lights. With every energetic footstep, razor-sharp straight tangent beams of electric emerald-cyan (#34E5B8) and pale gold light flare outward from beneath her sneakers into the night sky. Behind her on the lower curve, a faint translucent cobalt-blue afterimage silhouette of her past self trails behind and dissolves into sparkling blue particles as she surges ahead with a fierce, joyful expression, her dark navy hoodie and hair streaming in the high-altitude wind. Clean starry midnight sky on the upper left. No text, no formulas, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 104.5, "end": 109.3, "text": "Solve it now! 運命は変数だ", "style": "chorus_bold" },
+        { "start": 109.3, "end": 114.2, "text": "昨日の私を 微分して超えてく", "style": "chorus_bold" }
+      ]
+    },
+    {
+      "id": "S13",
+      "act": "Act IV",
+      "section": "2サビ Pt.2 (Reach for the Light / Theorem in My Chest)",
+      "target_start_sec": 114.3,
+      "target_end_sec": 124.2,
+      "target_duration_sec": 9.9,
+      "generate_duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_05_ascending_curve.jpg"
+      ],
+      "audio_slice_range_sec": [114.3, 124.3],
+      "transition_out": "soft_dip_dark",
+      "safe_zone": "upper_right",
+      "prompt": "Emotional soaring Japanese anime chorus finale matching @Image5 and @Image1. [0-5.5s] Sweeping crane-up shot as @Image1 bursts above a vast silver-lit sea of midnight clouds, reaching her hand skyward toward a brilliant pale blue-white beacon of light shining at the summit above. [5.5-10s] Motion eases smoothly into expressive slow-motion; close-up on @Image1 placing her hand gently and firmly over her chest near her cobalt ribbon, wind softening around her dark bob hair, eyes shimmering with unshakable conviction as the intense surround lights gradually dim into serene midnight stillness. Theatrical Makoto Shinkai atmosphere. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 114.3, "end": 119.4, "text": "Reach for the light, 頂の景色まで", "style": "chorus_bold" },
+        { "start": 119.4, "end": 123.9, "text": "この胸の定理は 誰にも消せない", "style": "chorus_bold" }
+      ]
+    },
+    {
+      "id": "S14",
+      "act": "Act V",
+      "section": "Cメロ Pt.1 (No Solution Silence & Case Split)",
+      "target_start_sec": 124.2,
+      "target_end_sec": 135.5,
+      "target_duration_sec": 11.3,
+      "generate_duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_06_case_split_lake.jpg"
+      ],
+      "audio_slice_range_sec": [124.2, 136.2],
+      "transition_out": "smooth_cut",
+      "safe_zone": "upper_half_sky",
+      "prompt": "Breathtaking, quiet, deeply emotional Japanese theatrical anime bridge scene matching @Image6 and @Image1. [0-6s] Wide cinematic shot from a gentle rear three-quarter angle: @Image1 stands silently ankle-deep on a vast, perfectly still obsidian mirror-lake reflecting a colossal deep-cobalt starry night sky and Milky Way. Ahead in the mist looms a dark shadowy dead-end barrier; gentle concentric ripples drift from her feet. [6-12s] @Image1 takes one quiet, resolute step forward; the dark shadow dissolves as a bright point of cyan light beneath her foot splits cleanly into three diverging luminous geometric pathways across the mirror water—cobalt blue on the left, brilliant cyan-white in the center, and pale violet-blue on the right—stretching far out toward the starry horizon. Vast unobstructed starry sky in the upper half. Makoto Shinkai film quality. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 124.5, "end": 127.8, "text": "たとえ「解なし」の夜でも", "style": "bridge_delicate" },
+        { "start": 127.8, "end": 130.3, "text": "No solution tonight", "style": "bridge_en_whisper" },
+        { "start": 130.3, "end": 135.4, "text": "場合分けして 進めばいい", "style": "bridge_delicate" }
+      ]
+    },
+    {
+      "id": "S15",
+      "act": "Act V",
+      "section": "Cメロ Pt.2 (Beyond Infinity / Future Self)",
+      "target_start_sec": 135.5,
+      "target_end_sec": 145.8,
+      "target_duration_sec": 10.3,
+      "generate_duration_sec": 11,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_06_case_split_lake.jpg"
+      ],
+      "audio_slice_range_sec": [135.5, 146.5],
+      "transition_out": "flash_cut_cyan_white",
+      "safe_zone": "upper_center",
+      "prompt": "Emotional crescendo Japanese theatrical anime shot continuing directly from @Image6 and featuring @Image1. [0-5.5s] The camera glides rapidly forward along the central glowing cyan-white pathway across the starry mirror-lake; far ahead on the luminous horizon stands a radiant, backlit silhouette of @Image1's future self bathed in pre-dawn starlight, turning slightly as if waiting. [5.5-11s] Cut to @Image1's face lifting with overwhelmed awe and burning determination; she breaks into an all-out sprint along the glowing water path, kicking up luminous starry water-spray droplets that sparkle in slow-to-fast ramping motion as the camera accelerates rapidly toward the bright horizon, surging with massive momentum into an explosive climax. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 135.5, "end": 140.3, "text": "無限大のその先で", "hud": "x → ∞", "style": "bridge_crescendo" },
+        { "start": 140.3, "end": 145.6, "text": "まだ見ぬ私が待ってる", "style": "bridge_crescendo" }
+      ]
+    },
+    {
+      "id": "S16",
+      "act": "Act VI",
+      "section": "Guitar Solo Pt.1 (High-Speed Sakuga Surge)",
+      "target_start_sec": 145.8,
+      "target_end_sec": 160.5,
+      "target_duration_sec": 14.7,
+      "generate_duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_07_guitar_solo_shatter.jpg",
+        "pv-q-muse/references/ref_03_coordinate_sky.jpg"
+      ],
+      "audio_slice_range_sec": [145.8, 160.8],
+      "transition_out": "seamless_action_cut",
+      "safe_zone": "corner_hud_only",
+      "prompt": "Pure high-budget Japanese anime sakuga action climax (15-second continuous-energy guitar solo montage), matching @Image7, @Image3, and character @Image1. Ultra-dynamic low-angle tracking camera whips and orbits around @Image1 as she sprints and parkour-leaps across rapidly shifting luminous cobalt-blue geometric light bridges suspended high in the sky. Her dark navy open hoodie and bob hair stream furiously in the wind; her cyan hairpin gleams brightly. With exhilarating athletic agility, she vaults over spinning translucent polyhedra and slashes wide ribbons of electric-cyan and cobalt light through the air with her silver mechanical pencil. Over the final 5 seconds, the deep midnight indigo sky ahead begins glowing dramatically with pre-dawn violet and warm crimson-gold light as a colossal translucent glass-like cobalt geometric barrier wall rises straight ahead in her path. Unrelenting CloverWorks / Wit Studio / Ufotable anime OP sakuga momentum. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 150.0, "end": 154.0, "text": "", "hud": "x → ∞", "style": "minimal_corner_hud" }
+      ]
+    },
+    {
+      "id": "S17",
+      "act": "Act VI",
+      "section": "Guitar Solo Pt.2 (Shattering the Limit -> Dawn)",
+      "target_start_sec": 160.5,
+      "target_end_sec": 175.0,
+      "target_duration_sec": 14.5,
+      "generate_duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "optional_previous_video": "S16",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_07_guitar_solo_shatter.jpg",
+        "pv-q-muse/references/ref_08_dawn_rooftop_sakura.jpg"
+      ],
+      "audio_slice_range_sec": [160.5, 175.5],
+      "transition_out": "bloom_cut_gold",
+      "safe_zone": "corner_hud_only",
+      "prompt": "Explosive theatrical Japanese anime sakuga climax matching @Image7 and transitioning toward the golden dawn palette of @Image8, featuring @Image1. [0-5s] Extreme Dutch-angle high-speed zoom as @Image1 leaps high through the air directly toward a massive glowing translucent cobalt geometric glass wall blocking the horizon. [5-10s] Impact frame into glorious anime slow-motion: @Image1 bursts straight through the center of the barrier, shattering it into hundreds of sparkling triangular and hexagonal glass crystal shards flying dynamically across the foreground; each shard catches a blinding first burst of golden-amber and sakura-pink sunrise light tearing open the dark indigo sky behind her. [10-15s] As speed ramps back up into pure euphoria, the flying crystal shards transform mid-air into swirling pale-pink cherry blossom petals bathed in warm golden morning light as the night completely gives way to a breathtaking sunrise sky. Pure cinematic catharsis. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 172.0, "end": 174.5, "text": "", "hud": "∴", "style": "minimal_corner_hud" }
+      ]
+    },
+    {
+      "id": "S18",
+      "act": "Act VII",
+      "section": "ラスサビ Pt.1 (Integrated Trajectory of Dawn)",
+      "target_start_sec": 175.0,
+      "target_end_sec": 185.2,
+      "target_duration_sec": 10.2,
+      "generate_duration_sec": 11,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_08_dawn_rooftop_sakura.jpg"
+      ],
+      "audio_slice_range_sec": [175.0, 186.0],
+      "transition_out": "hard_cut",
+      "safe_zone": "left_half_sky",
+      "prompt": "Glorious, emotionally cathartic Japanese theatrical anime final chorus shot directly matching @Image8 and character @Image1. Sweeping wide-to-medium cinematic camera glides across a Japanese high school rooftop overlooking a vast waking Tokyo cityscape flooded with warm golden-amber and soft sakura-pink sunrise light, while the upper zenith retains a crisp touch of deep cobalt blue. Delicate sweeping ribbons of golden-cyan light curve gracefully across the morning sky as warm sunlight fills the radiant space beneath them. Thousands of luminous pale-pink cherry blossom (sakura) petals swirl abundantly on the brisk morning breeze around @Image1; standing on the right third near the chain-link fence, her dark bob hair and navy hoodie flutter in the wind, cyan hairpin catching the sun, hugging her open math notebook gently against her chest with a radiant, proud, triumphant smile. Generous open golden sunrise sky on the left half. Makoto Shinkai / Kyoto Animation pinnacle lighting. No text, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 175.0, "end": 180.4, "text": "Solve it now! 答えはこの手の中", "style": "final_chorus_dawn" },
+        { "start": 180.4, "end": 185.1, "text": "涙も夜明けも 積分した軌跡", "style": "final_chorus_dawn" }
+      ]
+    },
+    {
+      "id": "S19",
+      "act": "Act VII & VIII",
+      "section": "ラスサビ Pt.2 + Tag (Carve My Q.E.D. / 3,2,1,Q.E.D.)",
+      "target_start_sec": 185.2,
+      "target_end_sec": 199.8,
+      "target_duration_sec": 14.6,
+      "generate_duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_08_dawn_rooftop_sakura.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [185.2, 200.2],
+      "transition_out": "bloom_cut_white",
+      "safe_zone": "upper_left_then_center",
+      "prompt": "Triumphant Japanese theatrical anime climax and rapid rhythmic coda matching @Image8, @Image1, and @Image2. [0-9s] Heroic sweeping low-angle orbit around @Image1 on the sunlit dawn rooftop amidst swirling sakura petals and golden sunrise clouds; she raises her silver mechanical pencil proudly toward the bright morning sky as warm golden lens flare blooms brilliantly behind her silhouette. [9-15s] Crisp, punchy 4-beat rhythmic montage echoing the opening in bright morning light: (beat 1) macro close-up of the silver mechanical pencil tip poised over a sunlit graph-paper notebook; (beat 2) tight close-up of @Image1's bright, joyous morning-lit eyes; (beat 3) decisive final confident stroke drawn at the bottom of the notebook page; (beat 4) radiant burst of clean golden-white and faint cyan morning light washing cleanly across the frame. No text, no letters, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 185.2, "end": 190.4, "text": "Break through the night, 極みの向こう側へ", "style": "final_chorus_dawn" },
+        { "start": 190.4, "end": 194.7, "text": "世界に刻むんだ 私のQ.E.D.", "style": "final_chorus_qed" },
+        { "start": 195.8, "end": 196.6, "text": "3,", "style": "countdown_dawn" },
+        { "start": 196.6, "end": 197.4, "text": "2,", "style": "countdown_dawn" },
+        { "start": 197.4, "end": 198.2, "text": "1", "style": "countdown_dawn" },
+        { "start": 198.2, "end": 199.8, "text": "Q.E.D. ∎", "style": "qed_hero_stamp" }
+      ]
+    },
+    {
+      "id": "S20",
+      "act": "Act VIII",
+      "section": "Outro & Epilogue (Morning Room -> Clear Sky End Card)",
+      "target_start_sec": 199.8,
+      "target_end_sec": 218.41,
+      "target_duration_sec": 18.61,
+      "generate_duration_sec": 19,
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "pv-q-muse/references/ref_01_aoi_character_sheet.jpg",
+        "pv-q-muse/references/ref_08_dawn_rooftop_sakura.jpg",
+        "pv-q-muse/references/ref_02_midnight_desk.jpg"
+      ],
+      "audio_slice_range_sec": [199.8, 218.41],
+      "transition_out": "fade_to_navy_black",
+      "safe_zone": "center_sky_final_5s",
+      "prompt": "Serene, heartwarming Japanese theatrical anime ending epilogue contrasting @Image2 in warm golden morning daylight, featuring @Image1 and the morning light palette of @Image8. [0-8s] The same Japanese student bedroom desk from @Image2, now transformed by bright, airy morning sunlight streaming through the open window; sheer white curtains billow gently in the fresh breeze as a single pale-pink sakura petal drifts indoors and lands softly on the completed open graph-paper notebook resting beside the sleek dark tablet and silver mechanical pencil. [8-14s] @Image1 gently closes her notebook with quiet satisfaction, stands by the sunlit window, and looks out over the bright waking city with a warm, proud, relaxed smile (matching the morning smile portrait in @Image1), sunlight sparkling on her cyan hairpin. [14-19s] The camera tilts smoothly upward out the window into an expansive, crystal-clear morning sky transitioning from deep cobalt blue at the top to soft warm golden-white near the horizon, with a few sakura petals drifting gently across the clean open sky—holding serenely for the final ending beat. Theatrical Makoto Shinkai finale. No text, no logos, no subtitles, no watermarks.",
+      "overlay_cues": [
+        { "start": 211.0, "end": 217.8, "text": "Q", "subtext": "Q.E.D. ∎  |  数極 — i want", "style": "end_card_clean" }
+      ]
+    }
+  ]
+}
