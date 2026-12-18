@@ -112,7 +112,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E5%8C%96%E5%AD%A6%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6788745347",
     "support": "https://ottub.github.io/chemistry/support.html",
-    "version": "v2.5.0",
+    "version": "v2.5.1",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金あり（化学マスター Pro 買い切り500円）",
     "kind": "学ぶ",
