@@ -502,7 +502,7 @@ window.IWANT_PROJECTS = [
       ]
     ],
     "url": "",
-    "support": "",
+    "support": "https://ottub.github.io/junior-science/support.html",
     "version": "IN DEVELOPMENT",
     "state": "開発中",
     "price": "開発中のため、内容は変更される場合があります。",
