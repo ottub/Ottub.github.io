@@ -33,7 +33,7 @@ window.IWANT_PROJECTS = [
     ],
     "url": "https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418",
     "support": "https://ottub.github.io/sugoku/support.html",
-    "version": "v2.5.0",
+    "version": "v2.6.0",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金・広告あり",
     "kind": "学ぶ",
