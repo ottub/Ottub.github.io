@@ -60,6 +60,12 @@
 .ba-tag.l{left:4%;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .ba-tag.r{right:4%;background:var(--ink);color:#fff}
 .ba-hint{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+/* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .p1{animation:bob 7s ease-in-out infinite}
+ .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
+}
+@keyframes bob{50%{translate:0 -12px}}
 </style>
 </head>
 <body>
