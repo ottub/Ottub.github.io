@@ -66,6 +66,14 @@
  .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
 }
 @keyframes bob{50%{translate:0 -12px}}
+/* ③ 背景の色のにじみ：上部の電話の裏の朱と墨の光が、20秒ほどかけてゆっくり漂う */
+.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,#1b1e24,transparent);opacity:.18}
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
+ .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
+}
+@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
+@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
 </style>
 </head>
 <body>
@@ -98,7 +106,7 @@
    <p class="mono" aria-hidden="true"><span>[ VOCAB 5,047 ]</span><span>[ IDIOM 390 ]</span></p>
   </div>
   <div class="hero-stage rv" style="--d:.15s">
-   <span class="glow" aria-hidden="true"></span>
+   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
    <div class="phone p1"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。上に「VOCAB 5,047」「IDIOM 390」、「覚える」「演習」の入口と、復習・成績・設定のボタン" width="480" height="976"></div></div>
    <div class="phone p2"><div class="scr"><img src="img/mock.jpg" alt="リーディングの通し模試の画面。残り時間、問題冊子の紙面、下にマーク欄" width="470" height="931"></div></div>
    <div class="chip c1" aria-hidden="true">リーディング・通し模試<b><em>80</em>分・100点</b></div>
