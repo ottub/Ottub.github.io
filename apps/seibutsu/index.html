@@ -17,30 +17,21 @@
 <link rel="stylesheet" href="../app-page.css">
 <style>
 @font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-/* 生物マスターの見た目（出どころは apps/README.md）。iOS の明るい灰色の地と白いカード、葉のアイコンの緑、単元の札の青緑 */
+/* 生物マスターの見た目（出どころは apps/README.md）。iOS の明るい灰色の地と白いカード、アプリの BrandColor の緑。Pro の札もアプリと同じ緑 */
 :root{
   --bg:#f2f2f7;--surface:#ffffff;--ink:#1c1c1e;--muted:#636366;--line:#e5e5ea;
-  --accent:#2b9b5b;--accent-ink:#067b4c;--accent-fill:#067b4c;--on-accent:#ffffff;--accent-soft:#e3f4e9;
+  --accent:#26a65d;--accent-ink:#0e6b45;--accent-fill:#108555;--on-accent:#ffffff;--accent-soft:#e8f5ee;
   --accent-2:#00c0cd;
-  --pro:#cb30e0;--pro-ink:#a12ab8;--pro-soft:#f8e9fb;
-  --hero-bg:radial-gradient(110% 80% at 88% 8%,#e2f5e8 0%,#f2f2f7 62%);
-  --band-bg:linear-gradient(135deg,#46c65f,#2b9b5b 50%,#117158);
+  --pro:#108555;--pro-ink:#0e6b45;--pro-soft:#e8f5ee;
+  --hero-bg:radial-gradient(110% 80% at 88% 8%,#e8f5ee 0%,#f2f2f7 62%);
+  --band-bg:linear-gradient(135deg,#219e59,#26a65d);
   --scr:#f3f2f7;
-  --radius:18px;--radius-sm:13px;--radius-btn:14px;
-  --icon-shadow:0 8px 24px #11715833;
+  --radius:16px;--radius-sm:14px;--radius-btn:14px;
+  --icon-shadow:0 8px 24px #0e6b4533;
 }
 /* 見出しが1行8字あるので、化学（1行6字まで）より小さくして左の列に収める */
 .hero h1{font-size:clamp(34px,4.6vw,60px)}
 .download .wrap{box-shadow:0 30px 60px -20px #0b3d2a59}
-/* 機能の続き（画面写真のないもの。Mac で撮って電話の枠つきの形にする） */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
-.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
-.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
-.more h3 em{font-style:normal;color:var(--accent-ink)}
-.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
-/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a55;outline:1px dashed #d4a800;outline-offset:1px;border-radius:3px}
-@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -73,8 +64,8 @@
   </div>
   <div class="hero-stage rv" style="--d:.15s">
    <span class="glow" aria-hidden="true"></span>
-   <div class="phone p1"><div class="scr"><img src="img/dna3d.jpg" alt="DNAの二重らせんの立体モデルの画面" width="426" height="737"></div></div>
-   <div class="phone p2"><div class="scr"><img src="img/graph.jpg" alt="生命表と生存曲線のグラフを読んで答える問題の画面" width="490" height="972"></div></div>
+   <div class="phone p1"><div class="scr"><img src="img/dna3d.jpg" alt="DNAの二重らせんの立体モデルの画面" width="480" height="976"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/graph.jpg" alt="生命表と生存曲線のグラフを読んで答える問題の画面" width="480" height="976"></div></div>
    <div class="chip c1" aria-hidden="true">共通テスト対策<b>グラフを<em>読む</em></b></div>
    <div class="chip c2" aria-hidden="true">DNAの二重らせん<b>3D</b></div>
   </div>
@@ -82,9 +73,9 @@
 </div>
 <div class="stats-wrap">
  <div class="stats rv">
-  <div><b><span class="todo">2,554</span><small>問</small></b><span>生物基礎と生物</span></div>
-  <div><b><span class="todo">66</span><small>冊</small></b><span>単元別演習</span></div>
-  <div><b><span class="todo">14</span><small>本</small></b><span>バーチャル<wbr>実験室</span></div>
+  <div><b>2,554<small>問</small></b><span>生物基礎と生物</span></div>
+  <div><b>67<small>冊</small></b><span>単元別演習</span></div>
+  <div><b>14<small>本</small></b><span>バーチャル<wbr>実験室</span></div>
  </div>
 </div>
 
@@ -98,24 +89,23 @@
   <div class="groups">
    <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>学ぶ</h3><p>図を見て、<wbr>読み進める。</p><ul>
     <li>分野ごとの講義<small>ページ送りで読み、<wbr>最後まで読むと「読了」</small></li>
-    <li>図版 <span class="todo">179</span>種類<small>講義と問題の図</small></li>
-    <li>3D <span class="todo">10</span>本・アニメーション <span class="todo">45</span>本<small>DNAの二重らせんも<wbr>指で回せる</small></li>
-    <li>バーチャル実験室 <span class="todo">14</span>本<small>手を動かして試す</small></li></ul></div>
+    <li>用語集<small>読みがなと、<wbr>ひとことの言いかえつき</small></li>
+    <li>3D 10本・アニメーション 45本<small>DNAの二重らせんも<wbr>指で回せる</small></li>
+    <li>バーチャル実験室 14本<small>手を動かして試す</small></li></ul></div>
    <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>解く</h3><p>教科書の問から<wbr>本番の形式まで。</p><ul>
     <li>定期テスト対策<small>教科書の問や例題と<wbr>同じレベル</small></li>
     <li>共通テスト対策<small>グラフや資料を<wbr>読み取って解く</small></li>
     <li>生物基礎と生物<small>切り替えて演習</small></li>
-    <li>単元別演習 <span class="todo">66</span>冊<small>本番に近い紙面の<wbr>問題冊子で</small></li></ul></div>
+    <li>単元別演習 67冊<small>本番に近い紙面の<wbr>問題冊子で</small></li></ul></div>
    <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></i>模試</h3><p>本番と同じ形で、<wbr>時間を計って。</p><ul>
     <li>共通テスト模試<small>生物と生物基礎</small></li>
-    <li>選択肢ごとの解説<small>正しい理由と<wbr>誤りの理由まで</small></li>
+    <li>考え方から読む解説<small>正誤の問題では、<wbr>誤りの選択肢と<wbr>正しい内容を並べる</small></li>
     <li>推定の平均点と偏差値<small>結果の画面で<wbr>目安が分かる</small></li>
     <li>前回の結果から<small>「もう一度解く」<wbr>「解説を見る」<wbr>「結果を見る」</small></li></ul></div>
    <div class="group is-pro rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>さらに深く <span class="pro">Pro</span></h3><p>買い切り500円で<wbr>上を目指す人に。</p><ul>
-    <li>生物の模試 第4回・第5回</li>
-    <li>生物基礎の模試 第4回</li>
-    <li><span class="todo">旧帝大対策</span><small>記述問題を<wbr>答案例と見比べる</small></li>
-    <li><span class="todo">問題冊子のPDF保存</span></li></ul></div>
+    <li>模試 第2〜6回<small>生物・生物基礎とも。<wbr>問題冊子のPDF保存つき</small></li>
+    <li>旧帝大対策<small>11講義と7大学のガイド。<wbr>記述の例題と部分点の目安</small></li>
+    <li>くわしい分析と学習の通知<small>偏差値の推移と<wbr>得意・苦手の単元</small></li></ul></div>
   </div>
  </div>
 </section>
@@ -128,17 +118,17 @@
   </div>
   <div class="features">
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/graph.jpg" alt="共通テスト対策の問題「生命表と生存曲線」の画面。ニホンザル・シジュウカラ・イワシの生存曲線のグラフを見て、比較の方法と結果の解釈を選ぶ。" width="490" height="972" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/graph.jpg" alt="共通テスト対策の問題「生命表と生存曲線」の画面。ニホンザル・シジュウカラ・イワシの生存曲線のグラフを見て、比較の方法と結果の解釈を選ぶ。" width="480" height="976" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">01</p>
    <p class="label">共通テスト対策</p>
    <h3>グラフを<wbr><em>読んで</em>解く。</h3>
    <p class="txt">共通テストの生物は、<wbr>資料やグラフから<wbr>考える問題が<wbr>中心です。<wbr>生命表と生存曲線のように、<wbr>軸・目盛り・凡例まで<wbr>整理された図を読み取って<wbr>答えます。</p>
-   <ul class="points"><li>図のつく問題が<wbr><span class="todo">196</span>問</li><li>誤りの選択肢は、<wbr>資料や知識をもとに<wbr>誤りと判断できる内容に</li></ul>
+   <ul class="points"><li>図のつく問題が<wbr>290問</li><li>誤りの選択肢は、<wbr>資料や知識をもとに<wbr>誤りと判断できる内容に</li></ul>
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/dna3d.jpg" alt="DNAの二重らせん（立体）の画面。リン酸と糖の骨格と塩基対のモデルがあり、「塩基対つき」と「骨格だけ」を切り替えられる。下に「この分野の講義を読む」のボタン。" width="426" height="737" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/dna3d.jpg" alt="DNAの二重らせん（立体）の画面。リン酸と糖の骨格と塩基対のモデルがあり、「塩基対つき」と「骨格だけ」を切り替えられる。下に「この分野の講義を読む」のボタン。" width="480" height="976" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">02</p>
    <p class="label">3D</p>
@@ -147,20 +137,26 @@
    <ul class="points"><li>「塩基対つき」と<wbr>「骨格だけ」を<wbr>切り替えて見られる</li><li>「この分野の講義を読む」から<wbr>そのまま講義へ</li></ul>
   </div>
  </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/lab.jpg" alt="バーチャル実験「カタラーゼのはたらき」の画面。肝臓片・ダイコン・酸化マンガン（Ⅳ）の試験管で「勢いよく発生」を選び、教科書の結果（気体〈酸素〉が発生する、など）と見くらべている。下は考察の問い。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">バーチャル実験室</p>
+   <h3>結果を記録して、<wbr><em>考える</em>。</h3>
+   <p class="txt">「カタラーゼのはたらき」では、<wbr>肝臓片・ダイコン・<wbr>酸化マンガン（Ⅳ）・<wbr>何も入れない試験管に<wbr>過酸化水素水を加えたときの<wbr>結果を記録し、<wbr>教科書の結果と<wbr>見くらべます。</p>
+   <ul class="points"><li>生物基礎11本・生物3本の<wbr>14本</li><li>目的・準備・手順・考察の形で、<wbr>気づいたことも書き残せる</li></ul>
   </div>
-  <div class="more">
-   <article class="rv">
-    <p class="label">バーチャル実験室</p>
-    <h3>手を動かして、<wbr><em>試す</em>。</h3>
-    <p class="txt">実験を、<wbr>アプリの中で<wbr>自分で動かして<wbr>確かめられます。<wbr>生物基礎と生物を<wbr>切り替えて選べます。</p>
-    <ul class="points"><li>バーチャル実験室は<wbr><span class="todo">14</span>本</li><li><span class="todo">（実験の例をアプリで確かめて足す）</span></li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="label">共通テスト模試</p>
-    <h3>本番の紙面で、<wbr><em>模試</em>を解く。</h3>
-    <p class="txt">生物と生物基礎の<wbr>共通テスト模試を、<wbr>本番に近い問題冊子で<wbr>解きます。<wbr>結果の画面では、<wbr>推定の平均点と<wbr><span class="nw">偏差値（目安）</span>を<wbr>確かめられます。</p>
-    <ul class="points"><li>生物 第1〜<span class="todo">5</span>回・<wbr>生物基礎 第1〜<span class="todo">4</span>回</li><li>解説は、選択肢ごとに<wbr>正しい理由と誤りの理由まで</li></ul>
-   </article>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/mock.jpg" alt="生物基礎 共通テスト模試 第1回の結果の画面。時間内の得点38点（50点満点）と偏差値54.1、推定平均34.0点、回ごとの点数の推移のグラフ、大問別の得点がある。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">共通テスト模試</p>
+   <h3>解いたあとに、<wbr><em>立ち位置</em>を知る。</h3>
+   <p class="txt">生物と生物基礎の<wbr>共通テスト模試を、<wbr>本番に近い問題冊子で、<wbr>時間を計って解きます。<wbr>結果の画面では、<wbr>推定の平均点と<wbr><span class="nw">偏差値（目安）</span>、<wbr>大問ごとの得点と<wbr>点数の推移を確かめられます。</p>
+   <ul class="points"><li>生物・生物基礎とも<wbr>第1〜6回</li><li>解説は「問題文のここを読む」<wbr>「方針」から。正誤の問題では、<wbr>誤りの選択肢を<wbr>正しい内容と並べて示す</li></ul>
+  </div>
+ </article>
   </div>
  </div>
 </section>
@@ -179,10 +175,11 @@
     <p class="desc">広告なし</p>
     <ul>
      <li>生物基礎と生物の講義</li>
-     <li>図版・3D・アニメーション・バーチャル実験室</li>
+     <li>3D・アニメーション・<wbr>バーチャル実験室</li>
      <li>定期テスト対策の問題<small>教科書の問や例題と同じレベル</small></li>
-     <li><span class="todo">共通テスト対策の問題・単元別演習</span></li>
-     <li>共通テスト模試 <span class="todo">第1〜3回</span><small>生物・生物基礎</small></li>
+     <li>共通テスト対策の問題と単元別演習<small>2,554問すべてと、単元別演習67冊</small></li>
+     <li>共通テスト模試 第1回<small>生物・生物基礎</small></li>
+     <li>旧帝大対策の講義を1本<small>「実験条件を比較表にする」</small></li>
     </ul>
    </div>
    <div class="plan is-pro rv" style="--d:.1s">
@@ -190,11 +187,11 @@
     <p class="price">500円<small>買い切り</small></p>
     <p class="desc">無料の機能に加えて、次が使えます。</p>
     <ul>
-     <li>生物の模試 第4回・第5回</li>
-     <li>生物基礎の模試 第4回</li>
-     <li><span class="todo">旧帝大対策</span><small>記述問題を、答案例と見比べて自分で確かめる</small></li>
-     <li><span class="todo">問題冊子のPDF保存</span></li>
-     <li><span class="todo">（ほかの中身をアプリで確かめて足す）</span></li>
+     <li>共通テスト模試 第2〜6回<small>生物・生物基礎とも</small></li>
+     <li>問題冊子のPDF保存<small>模試と単元別演習の冊子</small></li>
+     <li>旧帝大対策の全11講義<small>7大学別のガイド、記述の例題と部分点の目安まで</small></li>
+     <li>記録のくわしい分析<small>偏差値の推移と、得意・苦手の単元</small></li>
+     <li>学習の通知<small>決めた時刻に、その日に解く1セットを知らせる</small></li>
     </ul>
    </div>
   </div>
