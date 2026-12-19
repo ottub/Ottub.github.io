@@ -96,7 +96,7 @@
  .js .will-draw.is-seen .mk-fill{animation:draw 1.1s cubic-bezier(.4,.1,.3,1) .5s forwards}
 }
 @keyframes draw{to{stroke-dashoffset:0}}
-/* A〜C 試してみる（案）：ページの上で単語カード・1問・偏差値の目安を試せる */
+/* A〜C 試してみる：ページの上で単語カード・1問・偏差値の目安を試せる */
 .try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
 @media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
 .try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
@@ -136,13 +136,13 @@
 .wc-score b{color:var(--accent-ink);font-size:32px}
 .wc-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
 .wc-again{min-height:44px;padding:0 22px;font-size:14px}
-/* E 発音を聞く（案）：単語カードの横のボタンで、ブラウザの読み上げで発音を流す */
+/* E 発音を聞く：単語カードの横のボタンで、ブラウザの読み上げで発音を流す */
 .wc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .wc-say{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .wc-say svg{width:20px;height:20px}
 .wc-say.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
 .wc-say-note{font-size:11px;color:var(--muted);margin:0 2px}
-/* B 本番形式の1問（案）：アプリのリーディング第1問の演習（第1問 セット2）の問2を、紙面の形で読んでマークする */
+/* B 本番形式の1問：アプリのリーディング第1問の演習（第1問 セット2）の問2を、紙面の形で読んでマークする */
 .qpaper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 'Times New Roman',Times,Georgia,serif;color:#1b1e24}
 .qpaper p{margin:0 0 10px}
 .qp-lead{font-size:13.5px}
@@ -171,7 +171,7 @@
 .q-again{min-height:40px;padding:0 18px;font-size:13px}
 .qpaper [hidden]{display:none!important}
 @media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.qp-box{padding:10px 8px}.qp-box table{font-size:11.5px}.qp-box th,.qp-box td{padding:3px 4px}}
-/* D 触れる流れる帯（案）：帯の語を押すと止まり、アプリに入っている例文と訳が出る */
+/* D 触れる流れる帯：帯の語を押すと止まり、アプリに入っている例文と訳が出る */
 .marquee{position:relative}
 .marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
 .marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
@@ -347,7 +347,7 @@
   </div>
   <div class="try-grid">
    <div class="try-block rv">
-    <p class="try-label">A　単語カード</p>
+    <p class="try-label">単語カード</p>
     <h3>思い出してから、<wbr><em>めくる</em>。</h3>
     <p class="try-txt">意味を思い浮かべてから<wbr>「意味」を押してめくり、<wbr>覚えていたかを選びます。<wbr>アプリに入っている5語です。</p>
     <div class="wcard" id="wcard" data-cards='[{&quot;w&quot;: &quot;opportunity&quot;, &quot;pos&quot;: &quot;名詞&quot;, &quot;lv&quot;: &quot;A2&quot;, &quot;m&quot;: &quot;機会、好機&quot;, &quot;en&quot;: &quot;This trip gave her a good opportunity to use English.&quot;, &quot;sp&quot;: [26, 37], &quot;ja&quot;: &quot;この旅行は彼女に英語を使うよい機会を与えた。&quot;}, {&quot;w&quot;: &quot;curious&quot;, &quot;pos&quot;: &quot;形容詞&quot;, &quot;lv&quot;: &quot;B1&quot;, &quot;m&quot;: &quot;好奇心の強い、知りたがる&quot;, &quot;en&quot;: &quot;The children were curious about the bird in the tall tree.&quot;, &quot;sp&quot;: [18, 25], &quot;ja&quot;: &quot;子どもたちは、高い木にいる鳥に興味しんしんだった。&quot;}, {&quot;w&quot;: &quot;inevitable&quot;, &quot;pos&quot;: &quot;形容詞&quot;, &quot;lv&quot;: &quot;B1&quot;, &quot;m&quot;: &quot;避けられない、必然の&quot;, &quot;en&quot;: &quot;A delay was inevitable because of the heavy snow.&quot;, &quot;sp&quot;: [12, 22], &quot;ja&quot;: &quot;大雪のため遅れは避けられなかった。&quot;}, {&quot;w&quot;: &quot;perspective&quot;, &quot;pos&quot;: &quot;名詞&quot;, &quot;lv&quot;: &quot;B2&quot;, &quot;m&quot;: &quot;見方、観点&quot;, &quot;en&quot;: &quot;Traveling abroad gave him a new perspective on his own country.&quot;, &quot;sp&quot;: [32, 43], &quot;ja&quot;: &quot;海外旅行は、彼に自分の国を見る新しい視点を与えた。&quot;}, {&quot;w&quot;: &quot;a variety of&quot;, &quot;pos&quot;: &quot;イディオム&quot;, &quot;lv&quot;: &quot;&quot;, &quot;m&quot;: &quot;さまざまな&quot;, &quot;en&quot;: &quot;The shop sells a variety of teas, from very sweet ones to bitter ones.&quot;, &quot;sp&quot;: [15, 27], &quot;ja&quot;: &quot;その店はとても甘いものから苦いものまで、さまざまな種類の紅茶を売っている。&quot;}]'>
@@ -365,7 +365,7 @@
     </div>
    </div>
    <div class="try-block rv" style="--d:.08s">
-    <p class="try-label">B　本番形式の1問</p>
+    <p class="try-label">本番形式の1問</p>
     <h3>紙面を読んで、<wbr><em>マーク</em>する。</h3>
     <p class="try-txt">リーディング第1問の<wbr>演習から1問です。<wbr>英文を読んで、<wbr>答えの番号を押してください。</p>
     <div class="qpaper" lang="en">
@@ -489,7 +489,7 @@
  // 入手の帯が見えたら、マーク欄を塗る（⑤）
  if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
  else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
- // A 単語カード（案）：アプリと同じ5語を、めくって「知ってる・迷った・知らない」で進める
+ // A 単語カード：アプリと同じ5語を、めくって「知ってる・迷った・知らない」で進める
  const wc=document.getElementById('wcard');
  if(wc){
   const cards=JSON.parse(wc.dataset.cards);let i=0,known=0;
@@ -511,13 +511,13 @@
   $('.wc-again').addEventListener('click',()=>{i=0;known=0;$('.wc-body').hidden=false;$('.wc-btns').hidden=false;$('.wc-top').hidden=false;$('.wc-end').hidden=true;show()});
   show();
  }
- // E 発音を聞く（案）：ブラウザの読み上げで、いま出ている語を英語で読む
+ // E 発音を聞く：ブラウザの読み上げで、いま出ている語を英語で読む
  if(wc&&'speechSynthesis' in window){
   const say=wc.querySelector('.wc-say');say.hidden=false;wc.querySelector('.wc-say-note').hidden=false;
   say.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(wc.querySelector('.wc-word').textContent);u.lang='en-US';u.rate=.9;
    say.classList.add('on');u.onend=u.onerror=()=>say.classList.remove('on');speechSynthesis.speak(u)});
  }
- // B 本番形式の1問（案）：番号を押すとマークを塗り、正誤と、アプリの解説の要約を出す
+ // B 本番形式の1問：番号を押すとマークを塗り、正誤と、アプリの解説の要約を出す
  const qo=document.getElementById('qopts');
  if(qo){
   const res=qo.parentElement.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qo.dataset.ans,nums='①②③④';
@@ -529,7 +529,7 @@
   }));
   res.querySelector('.q-again').addEventListener('click',()=>{qo.classList.remove('done');qo.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;qo.querySelector('.q-opt').focus()});
  }
- // D 触れる流れる帯（案）：語を押すと帯が止まり、その語の例文と訳を出す
+ // D 触れる流れる帯：語を押すと帯が止まり、その語の例文と訳を出す
  const mq=document.querySelector('.marquee');
  if(mq){
   const pop=mq.querySelector('.mq-pop');let cur=null;
