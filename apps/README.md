@@ -31,24 +31,31 @@
 画面写真 `apps/kagaku/img/*.jpg` は assets/chemistry-intro.mp4 の7場面から切り出したもの（写真の四隅に残った動画の枠の暗い欠けは、隣の地の色で埋めた）。
 ページの数字（2,990問・模試の回・Pro の中身・体験ラボ16種）は配信中の 2.5.1 のコードとデータで確かめた。版が上がったら合わせて直す。
 
-### 数極（apps/sugoku/）— 下書き（2026-12-19、Mac での確かめ前）
+### 数極（apps/sugoku/）
 
-色は掲載用画像 assets/sugoku-screen.png と紹介動画 assets/sugoku-intro.mp4 の画素から取った値。アプリのコードの色の決まりで確かめて直す。
+色はアプリのコード（MathProblemApp、既定のスキン cyber の `Theme`）で確かめた値（2026-12-19、配信中の v2.6.0）。
 
 | 変数 | 値 | 出どころ |
 |---|---|---|
-| `--bg` | #0a1129 | 画面の地（夜の紺。掲載用画像で多い #0f1833 と #060c1e の間） |
-| `--surface` | #121b39 | 問題カード・テンキーの地 |
-| `--ink` / `--muted` | #e7edf8 / #a3aec8 | 見出しの字（掲載用画像）／補足の字（地の上で 8.4:1） |
-| `--accent` 系 | #32e2c6 | ミントの線・「答え合わせ」ボタン・正答の印（掲載用画像で最も多いミント） |
-| `--on-accent` | #04201c | ミントの上の字（「答え合わせ」の字の色に近い暗い緑） |
-| `--accent-2` | #2a8cff | 光の玉の二番めの色（仮。アプリに青の決まりがあれば合わせる） |
-| `--pro` | #f5b942 | プランの札（仮。アプリのプレミアムの色で直す） |
-| `--scr` | #050a1e | 画面写真の上端の色 |
+| `--bg` | #080d1f | 画面の地 `Theme.bg`（`mathproject/Models.swift`） |
+| `--surface` | #16203f | カード `Theme.cardBase` |
+| `--line` | #2a3a66 | 枠線 `Theme.stroke` |
+| `--ink` / `--muted` | #f5f7ff / #8c9cc4 | 字 `Theme.textPrimary`／補足の字 `Theme.textMuted`（地の上で 7:1 ほど） |
+| `--accent` / `--accent-ink` | #33e0c4 | 線・強調の字 `Theme.tealBright` |
+| `--accent-fill` | #33c9b0 | 主ボタンの塗り `Theme.teal` |
+| `--on-accent` | #05241f | ミントの上の字 `Theme.onAccent` |
+| `--accent-2` | #33c9b0 | 光の玉の二番めの色。アプリに青の決まりが無いので `Theme.teal` にした |
+| `--pro` | #f2c740 | プレミアムの金（`ContentView+Settings.swift`、`Theme.rankGold` と同じ） |
+| `--scr` | #050a1e | 画面写真の上の帯の地（紹介動画の上端の色）。講義の写真だけは画面の地 #fcfbf8 |
+| 字 | システムの字 | アプリは SF（タイトルとボタンは rounded）。ロゴ「数極」は画像のアイコンで見せる |
+| 角の丸み | カード 14px・ボタン 14px | `ContentView+Settings.swift`・`ContentView+Title.swift` の角丸 14 |
 | 飾り | 四隅の鉤の枠・「SUGOKU // MATH MASTERY」 | アイコン・紹介動画の枠と字 |
 
-画面写真 apps/sugoku/img/*.jpg は assets/sugoku-intro.mp4 の 3・7・11・15 秒から切り出した（427×834、x70 y598 から）。
-講義と共通テスト対策の画面写真は動画に無いので、Mac で撮って足す。黄色い点線（`.todo`）は確かめる値。仕上げで印を外す。
+画面写真 apps/sugoku/img/
+- figure・input・kyokuisen・ranking.jpg：assets/sugoku-intro.mp4 の 3・7・11・15 秒から切り出した（427×834、x70 y598 から）。
+- lecture.jpg・kyotsu.jpg：v2.6.0 をシミュレータ（iPhone 17e）で撮り、上の状態表示の帯（170px）を切って 427×834 にそろえた（2026-12-19）。撮影は開発用の起動キー（`QUIZLECTURE=read,kik01-7,1,bottom`、`QUIZKYOTSU=auto:iibc-001`）で画面を直接開いた。
+
+ページの数字（講義115・共通テスト135冊・通し模試 第1〜7回・プランの価格と中身）は v2.6.0 のコードとデータで確かめた。
 
 ### 物理マスター（apps/butsuri/）— 下書き（2026-12-19、Mac での確かめ前）
 

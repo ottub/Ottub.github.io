@@ -20,16 +20,16 @@
 /* 数極の見た目（出どころは apps/README.md）。夜の紺の地にミントの線、四隅の鉤（かぎ）の枠 */
 :root{
   color-scheme:dark;
-  --bg:#0a1129;--bg-2:#060c1e;--surface:#121b39;--ink:#e7edf8;--muted:#a3aec8;--line:#243056;
-  --accent:#32e2c6;--accent-ink:#32e2c6;--accent-fill:#32e2c6;--on-accent:#04201c;--accent-soft:#12383a;
-  --accent-2:#2a8cff;
-  --pro:#f5b942;--pro-ink:#f5b942;--pro-soft:#2a2414;
-  --hero-bg:radial-gradient(90% 70% at 80% 10%,#12284a 0%,#0a1129 60%);
+  --bg:#080d1f;--bg-2:#060a19;--surface:#16203f;--ink:#f5f7ff;--muted:#8c9cc4;--line:#2a3a66;
+  --accent:#33e0c4;--accent-ink:#33e0c4;--accent-fill:#33c9b0;--on-accent:#05241f;--accent-soft:#12383a;
+  --accent-2:#33c9b0;
+  --pro:#f2c740;--pro-ink:#f2c740;--pro-soft:#2a2414;
+  --hero-bg:radial-gradient(90% 70% at 80% 10%,#12284a 0%,#080d1f 60%);
   --band-bg:radial-gradient(80% 120% at 50% 0%,#11344a,#060c1e 70%);
   --scr:#050a1e;
-  --radius:16px;--radius-sm:12px;--radius-btn:14px;--radius-tile:10px;--radius-chip:12px;--radius-video:26px;
+  --radius:14px;--radius-sm:12px;--radius-btn:14px;--radius-tile:10px;--radius-chip:12px;--radius-video:26px;
   --icon-shadow:0 0 0 1px #32e2c633,0 10px 30px #32e2c633;--on-tile:#04201c;
-  --shadow:0 0 0 1px #243056,0 10px 30px #00000059;
+  --shadow:0 0 0 1px #2a3a66,0 10px 30px #00000059;
   --phone:#04060f;
   --mono:ui-monospace,'SF Mono',Menlo,monospace;
 }
@@ -51,19 +51,9 @@
 .button.soft{box-shadow:0 0 0 1px var(--line)}
 .download:before{background:radial-gradient(closest-side,#32e2c626,transparent)}
 .feature .num{-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 55%,var(--bg))}
-/* 機能の続き（画面写真のない2つ） */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
-.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
-.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
-.more h3 em{font-style:normal;color:var(--accent)}
-.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
-.badge-new{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:5px 9px;margin-left:8px;vertical-align:2px}
 .plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1160px}
-/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
 @media(max-width:980px){.plans.three{grid-template-columns:minmax(0,1fr);max-width:620px}}
-@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
-</style>
+@media(max-width:820px){</style>
 </head>
 <body>
 <header class="header">
@@ -99,15 +89,15 @@
    <div class="phone p1"><div class="scr"><img src="img/figure.jpg" alt="図形の問題の画面。三角形ABCの図を見て辺bの長さを答える" width="427" height="834"></div></div>
    <div class="phone p2"><div class="scr"><img src="img/kyokuisen.jpg" alt="極位戦の画面。残り時間とレートが表示され、等比数列の問題を解いている" width="427" height="834"></div></div>
    <div class="chip c1" aria-hidden="true">極位戦・レート<b><em>1,487</em></b></div>
-   <div class="chip c2" aria-hidden="true">講義<b><span class="todo">115</span></b></div>
+   <div class="chip c2" aria-hidden="true">講義<b>115</b></div>
   </div>
  </div>
 </div>
 <div class="stats-wrap">
  <div class="stats rv">
-  <div><b><span class="todo">115</span><small>講</small></b><span>代数・幾何・<wbr>解析・統計</span></div>
+  <div><b>115<small>講</small></b><span>代数・幾何・<wbr>解析・統計</span></div>
   <div><b>3<small>段階</small></b><span>易しい・普通・<wbr>難しい</span></div>
-  <div><b><span class="todo">7</span><small>回</small></b><span>共通テストの<wbr>通し模試</span></div>
+  <div><b>135<small>冊</small></b><span>共通テストの<wbr>冊子と模試</span></div>
  </div>
 </div>
 
@@ -120,7 +110,7 @@
   </div>
   <div class="groups">
    <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>学ぶ</h3><p>最初から順に、<wbr>図を動かして分かる。</p><ul>
-    <li>講義 <span class="todo">115</span>講<small>代数・幾何・解析・統計の4分野</small></li>
+    <li>講義 115講<small>代数・幾何・解析・統計の4分野</small></li>
     <li>動く図と立体の図<small>線や点が順に現れ、<wbr>立体は指で回せる</small></li>
     <li>例題と理解度チェック<small>読み終えたら<wbr>その単元の問題へ</small></li>
     <li>学習プリントのQRコード<small>カメラで読むと<wbr>対応する講義が開く</small></li></ul></div>
@@ -130,12 +120,12 @@
     <li>見たままの形で入力<small>分数・√・Σも<wbr>教科書どおり</small></li>
     <li>図形は図に明記<small>頂点・角・辺の長さを<wbr>図に書き込み</small></li></ul></div>
    <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></i>共通テスト対策</h3><p>本番と同じ紙面で。</p><ul>
-    <li>単元別の冊子<small>数学<span class="todo">15</span>分野。<wbr>各分野の1冊目は無料</small></li>
-    <li>通し模試 第1〜<span class="todo">7</span>回<small>数学I・A／数学II・B・C</small></li>
+    <li>単元別の冊子<small>数学15分野。<wbr>各分野の1冊目は無料</small></li>
+    <li>通し模試 第1〜7回<small>数学I・A／数学II・B・C。<wbr>第1回は無料</small></li>
     <li>冊子にペンで書き込み<small>マークで答えて採点</small></li>
     <li>答案の自動保存<small>開き直しても<wbr>続きから解ける</small></li></ul></div>
    <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></i>競う・続ける</h3><p>毎日の腕試しと<wbr>苦手の克服。</p><ul>
-    <li>極位戦<small>1日1回・制限時間つきの<wbr>10問</small></li>
+    <li>極位戦<small>1日1回・1問60秒の<wbr>10問</small></li>
     <li>学年別ランキング<small>3年生は文系・理系別</small></li>
     <li>今日の復習と克服中の単元<small>間違えた問題を<wbr>日をあけて出し直す</small></li>
     <li>スキンと極みパス<small>画面と曲を着せ替える</small></li></ul></div>
@@ -189,7 +179,7 @@
    <p class="label">ランキング</p>
    <h3>ランキングは<wbr><em>学年別</em>。</h3>
    <p class="txt">極位戦の成績は<wbr>学年ごとのランキングに<wbr>なります。<wbr>3年生は文系と理系に<wbr>分かれるので、<wbr>同じ範囲を学ぶ人と<wbr>競えます。</p>
-   <ul class="points"><li>レートと称号で<wbr>力の伸びが見える</li><li>表示されるのは<wbr>ニックネームとレートだけ</li></ul>
+   <ul class="points"><li>レートと称号で<wbr>力の伸びが見える</li><li>ランキングには<wbr>ニックネームで載る</li></ul>
   </div>
  </article>
  <article class="feature flip">
@@ -198,24 +188,30 @@
    <p class="num" aria-hidden="true">04</p>
    <p class="label">極位戦</p>
    <h3>毎日、<wbr><em>極位戦</em>で腕試し。</h3>
-   <p class="txt">極位戦は<wbr>1日1回の挑戦です。<wbr>制限時間の中で<wbr>10問を解き、<wbr>結果でレートが<wbr>上がり下がりします。<wbr>短い時間で、<wbr>毎日の習慣にできます。</p>
-   <ul class="points"><li>挑戦は1日1回、<wbr>制限時間つき</li><li>出題は自分の学年の範囲から</li></ul>
+   <p class="txt">極位戦は<wbr>1日1回の挑戦です。<wbr>1問60秒の制限時間で<wbr>10問を解き、<wbr>結果でレートが<wbr>上がり下がりします。<wbr>短い時間で、<wbr>毎日の習慣にできます。</p>
+   <ul class="points"><li>動画広告を見ると<wbr>1日3回まで挑戦できる</li><li>出題は自分の学年の範囲から</li></ul>
   </div>
  </article>
+   <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr" style="--scr:#fcfbf8;--ink:#1c1c1e"><img src="img/lecture.jpg" alt="講義の画面。空間図形の「2直線の位置関係」の頁で、立方体の図を指で回しながら読み進める。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">05</p>
+   <p class="label">講義</p>
+   <h3>最初から順に、<wbr><em>講義</em>で学ぶ。</h3>
+   <p class="txt">代数・幾何・解析・統計の<wbr>115の講義で、<wbr>高校数学を最初から<wbr>学べます。<wbr>ボタンを押すと<wbr>線や点が現れる図や、<wbr>指で回せる立体の図を見ながら、<wbr>例題と理解度チェックで<wbr>確かめて進みます。<wbr>多くの講義は、<wbr>読み終えたら<wbr>そのまま単元の問題へ。</p>
+   <ul class="points"><li>講義はキーワードで探せて、<wbr>文字の大きさも変えられる</li><li>もとになった教科書4冊のPDFも<wbr>読める <span class="pro">有料</span></li></ul>
   </div>
-  <div class="more">
-   <article class="rv">
-    <p class="label">講義<span class="badge-new">NEW</span></p>
-    <h3>最初から順に、<wbr><em>講義</em>で学ぶ。</h3>
-    <p class="txt">代数・幾何・解析・統計の<wbr><span class="todo">115</span>の講義で、<wbr>高校数学を最初から<wbr>学べます。<wbr>ボタンを押すと<wbr>線や点が現れる図や、<wbr>指で回せる立体の図を見ながら、<wbr>例題と理解度チェックで<wbr>確かめて進みます。<wbr>多くの講義は、<wbr>読み終えたら<wbr>そのまま単元の問題へ。</p>
-    <ul class="points"><li>講義はキーワードで探せて、<wbr>文字の大きさも変えられる</li><li>もとになった教科書4冊のPDFも<wbr>読める <span class="pro">プラン</span></li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="label">共通テスト対策</p>
-    <h3>本番の紙面で、<wbr><em>通し模試</em>まで。</h3>
-    <p class="txt">単元別の冊子と<wbr>通し模試を、<wbr>本番に近い紙面で解きます。<wbr>冊子にはペンで書き込めて、<wbr>答えはマークして採点。<wbr>成績からは<wbr>大問・小問ごとの得点や<wbr>点数の推移が見られます。</p>
-    <ul class="points"><li>通し模試は第1〜<span class="todo">7</span>回<wbr>（数学I・A／数学II・B・C）</li><li>共通テストで落とした小問を<wbr>一覧で見直せる</li></ul>
-   </article>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/kyotsu.jpg" alt="共通テスト対策の通し模試の画面。必答の第1〜3問に加え、選択の第4〜7問から3問を選んで始める。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">06</p>
+   <p class="label">共通テスト対策</p>
+   <h3>本番の紙面で、<wbr><em>通し模試</em>まで。</h3>
+   <p class="txt">単元別の冊子と<wbr>通し模試を、<wbr>本番に近い紙面で解きます。<wbr>冊子にはペンで書き込めて、<wbr>答えはマークして採点。<wbr>成績からは<wbr>大問・小問ごとの得点や<wbr>点数の推移が見られます。</p>
+   <ul class="points"><li>通し模試は第1〜7回<wbr>（数学I・A／数学II・B・C）。<wbr>第1回は無料</li><li>共通テストで落とした小問を<wbr>一覧で見直せる</li></ul>
+  </div>
+ </article>
   </div>
  </div>
 </section>
@@ -225,7 +221,7 @@
   <div class="head center rv">
    <p class="label">無料とプラン</p>
    <h2 class="sec-title">講義と演習は、<wbr>無料で。</h2>
-   <p class="sec-lead">講義・単元演習・極位戦は<wbr>無料で使えます。<wbr>教科書のPDFや<wbr>共通テストの冊子を<wbr>まとめて使いたい人には、<wbr>2つのプランがあります。</p>
+   <p class="sec-lead">講義・単元演習・極位戦は<wbr>無料で使えます。<wbr>広告を消したい人には<wbr>買い切りのプレミアム、<wbr>共通テストの冊子を<wbr>すべて解きたい人には<wbr>共通テスト対策プランがあります。</p>
   </div>
   <div class="plans three">
    <div class="plan rv">
@@ -233,35 +229,37 @@
     <p class="price">0円</p>
     <p class="desc">広告あり</p>
     <ul>
-     <li>講義 <span class="todo">115</span>講</li>
+     <li>講義 115講</li>
      <li>単元演習<small>易しい・普通・難しいの3段階</small></li>
-     <li>極位戦と学年別ランキング</li>
-     <li>復習<small>最近間違えた問題・今日の復習・克服中の単元</small></li>
-     <li>共通テストの冊子<small>各分野の1冊目は無料。ほかの冊子は動画広告を見ると1冊ごとに7日間読める</small></li>
+     <li>極位戦と学年別ランキング<small>1日1回。動画広告を見ると<wbr>あと2回</small></li>
+     <li>復習<small>最近間違えた問題・<wbr>今日の復習・<wbr>克服中の単元</small></li>
+     <li>共通テストの冊子<small>各分野の1冊目と<wbr>通し模試の第1回。<wbr>各分野の2冊目・3冊目は<wbr>動画広告を見ると<wbr>7日間読める</small></li>
     </ul>
    </div>
    <div class="plan is-pro rv" style="--d:.08s">
     <p class="tag">プレミアム</p>
-    <p class="price"><span class="todo">◯◯円</span><small class="todo">／月</small></p>
-    <p class="desc">はじめての購読は1週間の無料お試しつき</p>
+    <p class="price">300円<small>買い切り</small></p>
+    <p class="desc">一度の購入で、<wbr>ずっと使える</p>
     <ul>
-     <li>教科書4冊のPDF<small>代数・幾何・解析・統計。保存と共有もできる</small></li>
-     <li><span class="todo">広告なし</span></li>
-     <li><span class="todo">（ほかの中身をアプリで確かめて足す）</span></li>
+     <li>広告なし</li>
+     <li>教科書4冊のPDF<small>代数・幾何・解析・統計。<wbr>共有もできる</small></li>
+     <li>極位戦を1日3回</li>
+     <li>ブックマークと<wbr>最近間違えた問題<small>500問まで<wbr>（無料は20問）</small></li>
+     <li>桜スキン<small>解答タイマーと<wbr>時間の分析も</small></li>
     </ul>
    </div>
    <div class="plan is-pro rv" style="--d:.16s">
     <p class="tag">共通テスト対策プラン</p>
-    <p class="price"><span class="todo">◯◯円</span><small class="todo">／月</small></p>
-    <p class="desc">はじめての購読は1週間の無料お試しつき</p>
+    <p class="price">480円<small>／月</small></p>
+    <p class="desc">年額は3,800円。<wbr>はじめての購読は<wbr>1週間の無料お試しつき</p>
     <ul>
+     <li>共通テストの冊子すべて<small>単元別121冊と<wbr>通し模試14冊</small></li>
+     <li>通し模試 第1〜7回<small>数学I・A／数学II・B・C</small></li>
      <li>教科書4冊のPDF</li>
-     <li><span class="todo">共通テストの冊子すべて</span></li>
-     <li><span class="todo">通し模試 第1〜7回</span></li>
     </ul>
    </div>
   </div>
-  <p class="plan-note">プランは自動で更新されます。価格は日本のApp Storeのものです。</p>
+  <p class="plan-note">共通テスト対策プランは<wbr>自動で更新されます。<wbr>プレミアムとは別のプランで、<wbr>広告は消えません。<wbr>価格は日本のApp Storeのものです。</p>
  </div>
 </section>
 
@@ -274,7 +272,7 @@
   <ul class="spec">
    <li>無料・アプリ内課金あり</li>
    <li>iPhone・iPad</li>
-   <li class="todo">iOS 26以降</li>
+   <li>iOS 26以降</li>
    <li>v2.6.0</li>
   </ul>
   <div class="related">
