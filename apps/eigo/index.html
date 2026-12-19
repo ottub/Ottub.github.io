@@ -74,6 +74,16 @@
 }
 @keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
 @keyframes drift2{to{translate:-26% -16%;scale:1.25}}
+/* ④ 流れる帯：アプリに入っている英単語とイディオムが、意味つきで横に流れ続ける（「できること」と「機能」の間） */
+.marquee{overflow:hidden;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px)}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:baseline;gap:10px;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-fill);align-self:center;margin-left:22px}
+.marquee b{font:700 clamp(19px,2.2vw,24px)/1.2 var(--font-head);letter-spacing:.01em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 60s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -154,6 +164,7 @@
  </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><ul><li><b>perspective</b><span>見方、観点</span></li><li><b>a variety of</b><span>さまざまな</span></li><li><b>curious</b><span>好奇心の強い</span></li><li><b>opportunity</b><span>機会、好機</span></li><li><b>all of a sudden</b><span>突然</span></li><li><b>inevitable</b><span>避けられない</span></li><li><b>evidence</b><span>証拠、根拠</span></li><li><b>as a result</b><span>その結果</span></li><li><b>genuine</b><span>本物の</span></li><li><b>explore</b><span>探検する、調べる</span></li><li><b>in spite of</b><span>〜にもかかわらず</span></li><li><b>efficient</b><span>効率のよい</span></li><li><b>journey</b><span>旅、旅行</span></li><li><b>look forward to</b><span>楽しみに待つ</span></li><li><b>community</b><span>地域社会</span></li><li><b>achieve</b><span>達成する</span></li></ul><ul><li><b>perspective</b><span>見方、観点</span></li><li><b>a variety of</b><span>さまざまな</span></li><li><b>curious</b><span>好奇心の強い</span></li><li><b>opportunity</b><span>機会、好機</span></li><li><b>all of a sudden</b><span>突然</span></li><li><b>inevitable</b><span>避けられない</span></li><li><b>evidence</b><span>証拠、根拠</span></li><li><b>as a result</b><span>その結果</span></li><li><b>genuine</b><span>本物の</span></li><li><b>explore</b><span>探検する、調べる</span></li><li><b>in spite of</b><span>〜にもかかわらず</span></li><li><b>efficient</b><span>効率のよい</span></li><li><b>journey</b><span>旅、旅行</span></li><li><b>look forward to</b><span>楽しみに待つ</span></li><li><b>community</b><span>地域社会</span></li><li><b>achieve</b><span>達成する</span></li></ul></div></div>
 <section id="features" style="padding-top:0">
  <div class="wrap">
   <div class="head center rv">
