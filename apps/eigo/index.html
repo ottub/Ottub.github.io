@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f3">
+<title>英語マスター — 英語の基礎から、共通テストへ。｜i want</title>
+<meta name="description" content="英語マスターは、英単語5,047語・イディオム390件・英文法の基礎から、共通テストのリーディングとリスニングの通し模試まで学べるiPhone・iPadアプリです。登録不要。無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/eigo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="英語マスター — 英語の基礎から、共通テストへ。">
+<meta property="og:description" content="英単語・イディオム・英文法から、共通テストのリーディング・リスニングの通し模試まで。">
+<meta property="og:url" content="https://ottub.github.io/apps/eigo/">
+<meta property="og:image" content="https://ottub.github.io/assets/english-ad.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* 英語マスターの見た目（出どころは apps/README.md）。紙の参考書のような生成りの地に、墨の黒と朱の赤。見出しは明朝 */
+:root{
+  --bg:#faf8f3;--bg-2:#f4f1e9;--surface:#ffffff;--ink:#1b1e25;--muted:#5c5b57;--line:#e6e2d8;
+  --accent:#cc3430;--accent-ink:#b82e28;--accent-fill:#cc3430;--on-accent:#ffffff;--accent-soft:#f8e7e3;
+  --accent-2:#1b1e25;
+  --pro:#1b1e25;--pro-ink:#1b1e25;--pro-soft:#efece4;
+  --hero-bg:linear-gradient(180deg,#faf8f3,#f6f3ec);
+  --band-bg:linear-gradient(160deg,#1b1e25,#262a33);
+  --scr:#fbfaf5;
+  --radius:14px;--radius-sm:10px;--radius-btn:4px;--radius-tile:4px;--radius-chip:6px;--radius-video:26px;
+  --icon-shadow:0 0 0 1px #1b1e2514,0 10px 26px #1b1e2522;--on-tile:#ffffff;
+  --shadow:0 0 0 1px #e6e2d8,0 6px 18px #1b1e250d;
+  --phone:#1b1e25;
+  --font-head:'Hiragino Mincho ProN','YuMincho','Yu Mincho','Noto Serif JP',serif;--head-weight:700;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+/* 見出しの強調は、アプリのロゴと同じ「朱の帯に白い字、墨の影」 */
+.hero h1 em{display:inline-block;background:var(--accent-fill);-webkit-background-clip:border-box;background-clip:border-box;color:#fff;padding:0 .14em;margin-right:.04em;transform:rotate(-2.5deg);box-shadow:.09em .09em 0 var(--ink)}
+.feature h3 em,.more h3 em{font-style:normal;color:var(--accent-ink)}
+.button{box-shadow:4px 4px 0 var(--ink)}
+.button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.button.soft{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.header .get{box-shadow:none}
+.group h3 i{border-radius:var(--radius-tile)}
+.chip{box-shadow:0 0 0 1px var(--line),0 12px 26px #1b1e251f}
+.stats{box-shadow:0 0 0 1px var(--line),0 10px 26px #1b1e2512}
+.feature .num{font-family:var(--font-head)}
+/* 角括弧の小さな札（アプリのタイトル画面の「[ VOCAB … ]」） */
+.mono{display:flex;flex-wrap:wrap;gap:8px 22px;font:600 11px/1 var(--mono);letter-spacing:.22em;color:var(--muted);margin-top:24px}
+/* 機能の続き（画面写真のないもの） */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
+.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
+.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
+.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
+.download .wrap{box-shadow:8px 8px 0 var(--accent-fill)}
+.download:before{background:radial-gradient(closest-side,#cc343033,transparent)}
+/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
+.todo{background:#ffd84a2e;outline:1px dashed #d4a800;outline-offset:1px;border-radius:3px}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/english-icon.png" alt="" width="26" height="26">英語マスター</a>
+ <nav aria-label="このページの中">
+  <a href="#cando">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料と有料版</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/english-icon.png" alt="英語マスターのアプリアイコン" width="72" height="72">
+    <div><strong>英語マスター</strong><span>共通テスト英語・英単語・英文法</span></div>
+   </div>
+   <h1><span class="l">単語から、</span><span class="l"><em>本番</em>まで。</span></h1>
+   <p class="lead">英単語5,047語と<wbr>イディオム390件、<wbr>26単元の文法講義から、<wbr>共通テストの<wbr>リーディングと<wbr>リスニングの<wbr>通し模試まで。<wbr>答えを見た語は、<wbr>翌日以降の復習で<wbr>もう一度確かめます。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E8%8B%B1%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6816360716" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#features">画面で見る</a>
+   </div>
+   <p class="hero-note"><span>無料で始められる</span><span>登録不要</span><span>iPhone・iPad</span></p>
+   <p class="mono" aria-hidden="true"><span>[ VOCAB 5,047 ]</span><span>[ IDIOM 390 ]</span></p>
+  </div>
+  <div class="hero-stage rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span>
+   <!-- home.jpg は掲載用画像（v1.3.0 のころ）から切り出したもので「VOCAB 4,447・IDIOM 300」と古い数が写っている。Mac で 1.4.0 のタイトル画面を撮って差し替える -->
+   <div class="phone p1"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。「覚える」「演習」の入口と、復習・成績・設定のボタン" width="471" height="932"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/mock.jpg" alt="リーディングの通し模試の画面。残り時間、問題冊子の紙面、下にマーク欄" width="470" height="931"></div></div>
+   <div class="chip c1" aria-hidden="true">リーディング・通し模試<b><em>80</em>分・100点</b></div>
+   <div class="chip c2" aria-hidden="true">英単語<b>5,047<small style="font-size:12px;margin-left:2px">語</small></b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b>5,047<small>語</small></b><span>CEFR-J A1〜B2の<wbr>英単語</span></div>
+  <div><b>26<small>単元</small></b><span>文法講義・<wbr>確認問題78問</span></div>
+  <div><b>7<small>回ずつ</small></b><span>リーディング・<wbr>リスニングの<wbr>通し模試</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">覚えて、解いて、<br>ふり返る。</h2>
+   <p class="sec-lead">英単語と文法の<wbr>基礎固めから、<wbr>共通テストの<wbr>リーディングと<wbr>リスニングまで。<wbr>英語の勉強を<wbr>ひとつのアプリに<wbr>まとめました。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>覚える</h3><p>めくって、<wbr>思い出して覚える。</p><ul>
+    <li>単語チェック 5,047語<small>CEFR-JのA1〜B2。<wbr>英語の発音も聞ける</small></li>
+    <li>イディオムチェック 390件<small>めくって覚える。<wbr>例文つき</small></li>
+    <li>文法講義 26単元<small>英文を読むための文法を<wbr>順に。確認問題78問</small></li>
+    <li>中学の基礎 27項目<small>中学1〜3年の文法を<wbr>要点と確認の1問で</small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>解く</h3><p>小テストから<wbr>本番の形式まで。</p><ul>
+    <li>単語・イディオムテスト<small>「思い出す」と「四択」。<wbr>間違えた語だけも</small></li>
+    <li>リーディング<small>設問別演習56題と<wbr>通し模試 第1〜7回</small></li>
+    <li>リスニング<small>大問別演習30題と<wbr>通し模試 第1〜7回</small></li>
+    <li>紙面に書き込み<small>指でペンやマーカー</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></i>ふり返る</h3><p>忘れかけた語を<wbr>翌日以降に。</p><ul>
+    <li>今日の復習<small>要再確認の語と、<wbr>定着を確かめる語</small></li>
+    <li>答えを見た語はもう一度<small>翌日以降に<wbr>また出題</small></li>
+    <li><span class="todo">今日のメニュー</span><small>目標の級と<wbr>1日に覚える語数から、<wbr>その日の分をまとめる</small></li>
+    <li>成績<small>習得の状況と、<wbr>模試の時間内の得点</small></li></ul></div>
+   <div class="group is-pro rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>さらに解く <span class="pro">有料版</span></h3><p>買い切りで、<wbr>模試を重ねたい人に。</p><ul>
+    <li>通し模試 第2〜7回<small>リーディング・<wbr>リスニングとも</small></li>
+    <li>演習86題すべて<small>広告を見ずに解ける</small></li>
+    <li>くわしい成績<small>第1〜8問ごとの<wbr>正答率と推移</small></li>
+    <li>参考偏差値と広告なし<small>通し模試の回ごとの目安</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>英語マスター。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/mock.jpg" alt="リーディングの通し模試 第1回の画面。残り79分50秒、第1問の問題冊子の紙面と、下に問1〜問3のマーク欄がある。" width="470" height="931" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">通し模試</p>
+   <h3>本番の紙面で、<wbr><em>マーク</em>する。</h3>
+   <p class="txt">リーディングの通し模試は、<wbr>共通テストと同じ<wbr>第1〜8問の構成で、<wbr>80分・100点。<wbr>問題は冊子の紙面のまま<wbr>表示され、指で<wbr>書き込めます。<wbr>解答欄をすべて埋めると<wbr>採点し、本文と設問の<wbr>全訳も読めます。</p>
+   <ul class="points"><li>時間切れのあとも答案は保存。<wbr>正解を見る前なら<wbr>時間外として続けられる</li><li>iPhoneを横向きにすると、<wbr>マーク欄は右端から<wbr>引き出せる</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。ENGLISH MASTERのロゴの下に「覚える」「演習」の入口と、復習・成績・設定のボタンが並ぶ。" width="471" height="932" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">02</p>
+   <p class="label">ホーム</p>
+   <h3>入口は、<wbr><em>覚える</em>と演習。</h3>
+   <p class="txt">タイトル画面から<wbr>「覚える」と「演習」の<wbr>2つに分かれます。<wbr>単語・イディオム・文法は<wbr>「覚える」へ、<wbr>テストと共通テストの<wbr>問題は「演習」へ。<wbr>復習する語の数は、<wbr>ボタンの横に出ます。</p>
+   <ul class="points"><li>紙の参考書のような<wbr>落ち着いた画面</li><li>登録・ログインは不要。<wbr>学習の記録は端末の中だけに保存</li></ul>
+  </div>
+ </article>
+  </div>
+  <div class="more">
+   <article class="rv">
+    <p class="label">単語・イディオム</p>
+    <h3>分からない語は、<wbr><em>知らない</em>で先へ。</h3>
+    <p class="txt">単語は<wbr>意味を思い出してから<wbr>めくって確かめます。<wbr>迷ったら「知らない」で<wbr>先へ進み、<wbr>答えやヒントを見た語は<wbr>翌日以降に<wbr>もう一度出題されます。<wbr>イディオムは例文つきです。</p>
+    <ul class="points"><li>CEFR-JのA1〜B2、<wbr>英検準1級レベルの段まで</li><li>テストは「間違えた語だけ」も選べる</li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">文法</p>
+    <h3>読むための文法を、<wbr><em>順に</em>。</h3>
+    <p class="txt">文の骨格、時制と完了、<wbr>関係詞、仮定法、<wbr>倒置・省略・挿入、<wbr>文のつながりまで、<wbr>26単元の講義と<wbr>確認問題78問で<wbr>学びます。<wbr>中学の文法は<wbr>「中学の基礎」で<wbr>見直せます。</p>
+    <ul class="points"><li>中学の基礎は27項目。<wbr>要点の説明と確認の1問</li><li>講義に沿った<wbr>英文法プリントもある</li></ul>
+   </article>
+   <article class="rv">
+    <p class="label">リスニング</p>
+    <h3>音声は、<wbr><em>本番どおり</em>に流れる。</h3>
+    <p class="txt">通し模試は7回、<wbr>各32問・音声約30分・100点。<wbr>一時停止はなく、<wbr>第1問・第2問は2回、<wbr>第3〜6問は1回流れます。<wbr>解き終えたら、<wbr>英語の台本と日本語訳を<wbr>音声を聞き直しながら<wbr>確かめられます。</p>
+    <ul class="points"><li>大問別演習は<wbr>一時停止・5秒戻しができる</li><li>途中で「中断」すると<wbr>保存して戻れる</li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">復習と成績</p>
+    <h3>覚え直す語を、<wbr><em>今日の復習</em>に。</h3>
+    <p class="txt">要再確認の語と、<wbr>定着を確かめる語を<wbr>「今日の復習」に<wbr>まとめて出します。<wbr>「成績」では<wbr>単語・イディオムの<wbr>習得の状況と、<wbr>模試の時間内の得点を<wbr>確かめられます。</p>
+    <ul class="points"><li>復習画面の<wbr>「今日の復習を始める」から<wbr>すぐ始められる</li><li>リスニング第1回は<wbr>参考偏差値も無料で表示</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料と有料版</p>
+   <h2 class="sec-title">覚えるところは、<wbr>無料で。</h2>
+   <p class="sec-lead">単語・イディオム・文法と、<wbr>通し模試の第1回は<wbr>無料で使えます。<wbr>模試を重ねたい人には、<wbr>買い切りの<wbr>有料版があります。</p>
+  </div>
+  <div class="plans">
+   <div class="plan rv">
+    <p class="tag">無料</p>
+    <p class="price">0円</p>
+    <p class="desc">広告あり・登録不要</p>
+    <ul>
+     <li>単語5,047語・イディオム390件<small>チェックとテスト</small></li>
+     <li>文法講義26単元と<wbr>中学の基礎27項目</li>
+     <li>通し模試 第1回<small>リーディング・リスニング。<wbr>リスニング第1回は参考偏差値も</small></li>
+     <li>設問別・大問別の演習<small>各大問の1題目は、<wbr>広告を1回見ると解ける</small></li>
+     <li>今日の復習と成績</li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.1s">
+    <p class="tag">有料版</p>
+    <p class="price"><span class="todo">◯◯円</span><small>買い切り</small></p>
+    <p class="desc">無料の機能に加えて、次が使えます。</p>
+    <ul>
+     <li>通し模試 第2〜7回<small>リーディング・リスニングとも</small></li>
+     <li>設問別・大問別の演習 86題すべて<small>リーディング56題・リスニング30題。<wbr>広告を見ずに解ける</small></li>
+     <li>共通テストのくわしい成績<small>リーディング第1〜8問ごとの<wbr>正答率と推移</small></li>
+     <li>通し模試の参考偏差値<small>回ごとの目安（推定）</small></li>
+     <li>広告なし</li>
+     <li>書き込み入りPDFの保存・共有</li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">有料版は<wbr>一度の購入で<wbr>ずっと使えます。<wbr>参考偏差値は、<wbr>2026年度の共通テスト本試験の<wbr>平均点と標準偏差で<wbr>換算した目安です。<wbr>価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/english-icon.png" alt="" width="112" height="112">
+  <h2><span class="nw">英語の基礎から、</span><span class="nw">共通テストへ。</span></h2>
+  <p class="sub">英語マスター<br>共通テスト英語・英単語・英文法</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E8%8B%B1%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6816360716" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・アプリ内課金あり</li>
+   <li>iPhone・iPad</li>
+   <li>iOS 18.0以降</li>
+   <li>v1.4.0</li>
+  </ul>
+  <div class="related">
+   <a href="../../eng-print/">英文法プリント</a>
+   <a href="https://ottub.github.io/englishmaster/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/englishmaster/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../sugoku-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面は<wbr>実際のアプリのものです。アップデートで<wbr>表示や収録内容が<wbr>変わることがあります。英検は、公益財団法人 日本英語検定協会の登録商標です。本アプリは大学入試センター・日本英語検定協会とは関係のない、個人が開発した学習アプリです。Apple、App Store、iPhone、iPad は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
