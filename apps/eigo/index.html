@@ -17,45 +17,37 @@
 <link rel="stylesheet" href="../app-page.css">
 <style>
 @font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-/* 英語マスターの見た目（出どころは apps/README.md）。紙の参考書のような生成りの地に、墨の黒と朱の赤。見出しは明朝 */
+/* 英語マスターの見た目（出どころは apps/README.md）。アプリの色の決まり（Paper・Ink・SheetRed・Veil）の、紙の参考書のような生成りの地に墨の黒と朱の赤。見出しは明朝 */
 :root{
-  --bg:#faf8f3;--bg-2:#f4f1e9;--surface:#ffffff;--ink:#1b1e25;--muted:#5c5b57;--line:#e6e2d8;
-  --accent:#cc3430;--accent-ink:#b82e28;--accent-fill:#cc3430;--on-accent:#ffffff;--accent-soft:#f8e7e3;
-  --accent-2:#1b1e25;
-  --pro:#1b1e25;--pro-ink:#1b1e25;--pro-soft:#efece4;
+  --bg:#faf8f3;--bg-2:#f1eee6;--surface:#ffffff;--ink:#1b1e24;--muted:#4a4f58;--line:#ddd9cf;
+  --accent:#ce362f;--accent-ink:#9b241e;--accent-fill:#ce362f;--on-accent:#ffffff;--accent-soft:#f8e3df;
+  --accent-2:#1b1e24;
+  --pro:#1b1e24;--pro-ink:#1b1e24;--pro-soft:#f1eee6;
   --hero-bg:linear-gradient(180deg,#faf8f3,#f6f3ec);
-  --band-bg:linear-gradient(160deg,#1b1e25,#262a33);
+  --band-bg:linear-gradient(160deg,#1b1e24,#262a33);
   --scr:#fbfaf5;
-  --radius:14px;--radius-sm:10px;--radius-btn:4px;--radius-tile:4px;--radius-chip:6px;--radius-video:26px;
-  --icon-shadow:0 0 0 1px #1b1e2514,0 10px 26px #1b1e2522;--on-tile:#ffffff;
-  --shadow:0 0 0 1px #e6e2d8,0 6px 18px #1b1e250d;
-  --phone:#1b1e25;
+  --radius:14px;--radius-sm:12px;--radius-btn:4px;--radius-tile:4px;--radius-chip:10px;--radius-video:26px;
+  --icon-shadow:0 0 0 1px #1b1e2414,0 10px 26px #1b1e2422;--on-tile:#ffffff;
+  --shadow:0 0 0 1px #ddd9cf,0 6px 18px #1b1e240d;
+  --phone:#1b1e24;
   --font-head:'Hiragino Mincho ProN','YuMincho','Yu Mincho','Noto Serif JP',serif;--head-weight:700;
   --mono:ui-monospace,'SF Mono',Menlo,monospace;
 }
 /* 見出しの強調は、アプリのロゴと同じ「朱の帯に白い字、墨の影」 */
 .hero h1 em{display:inline-block;background:var(--accent-fill);-webkit-background-clip:border-box;background-clip:border-box;color:#fff;padding:0 .14em;margin-right:.04em;transform:rotate(-2.5deg);box-shadow:.09em .09em 0 var(--ink)}
-.feature h3 em,.more h3 em{font-style:normal;color:var(--accent-ink)}
+.feature h3 em{font-style:normal;color:var(--accent-ink)}
 .button{box-shadow:4px 4px 0 var(--ink)}
 .button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
 .button.soft{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
 .header .get{box-shadow:none}
 .group h3 i{border-radius:var(--radius-tile)}
-.chip{box-shadow:0 0 0 1px var(--line),0 12px 26px #1b1e251f}
-.stats{box-shadow:0 0 0 1px var(--line),0 10px 26px #1b1e2512}
+.chip{box-shadow:0 0 0 1px var(--line),0 12px 26px #1b1e241f}
+.stats{box-shadow:0 0 0 1px var(--line),0 10px 26px #1b1e2412}
 .feature .num{font-family:var(--font-head)}
 /* 角括弧の小さな札（アプリのタイトル画面の「[ VOCAB … ]」） */
 .mono{display:flex;flex-wrap:wrap;gap:8px 22px;font:600 11px/1 var(--mono);letter-spacing:.22em;color:var(--muted);margin-top:24px}
-/* 機能の続き（画面写真のないもの） */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
-.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
-.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
-.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
 .download .wrap{box-shadow:8px 8px 0 var(--accent-fill)}
-.download:before{background:radial-gradient(closest-side,#cc343033,transparent)}
-/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a2e;outline:1px dashed #d4a800;outline-offset:1px;border-radius:3px}
-@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+.download:before{background:radial-gradient(closest-side,#ce362f33,transparent)}
 </style>
 </head>
 <body>
@@ -90,7 +82,7 @@
   <div class="hero-stage rv" style="--d:.15s">
    <span class="glow" aria-hidden="true"></span>
    <!-- home.jpg は掲載用画像（v1.3.0 のころ）から切り出したもので「VOCAB 4,447・IDIOM 300」と古い数が写っている。Mac で 1.4.0 のタイトル画面を撮って差し替える -->
-   <div class="phone p1"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。「覚える」「演習」の入口と、復習・成績・設定のボタン" width="471" height="932"></div></div>
+   <div class="phone p1"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。上に「VOCAB 5,047」「IDIOM 390」、「覚える」「演習」の入口と、復習・成績・設定のボタン" width="480" height="976"></div></div>
    <div class="phone p2"><div class="scr"><img src="img/mock.jpg" alt="リーディングの通し模試の画面。残り時間、問題冊子の紙面、下にマーク欄" width="470" height="931"></div></div>
    <div class="chip c1" aria-hidden="true">リーディング・通し模試<b><em>80</em>分・100点</b></div>
    <div class="chip c2" aria-hidden="true">英単語<b>5,047<small style="font-size:12px;margin-left:2px">語</small></b></div>
@@ -114,6 +106,7 @@
   </div>
   <div class="groups">
    <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>覚える</h3><p>めくって、<wbr>思い出して覚える。</p><ul>
+    <li>今日のメニュー<small>目標の級と<wbr>1日に覚える語数から、<wbr>その日の分をまとめる</small></li>
     <li>単語チェック 5,047語<small>CEFR-JのA1〜B2。<wbr>英語の発音も聞ける</small></li>
     <li>イディオムチェック 390件<small>めくって覚える。<wbr>例文つき</small></li>
     <li>文法講義 26単元<small>英文を読むための文法を<wbr>順に。確認問題78問</small></li>
@@ -126,7 +119,6 @@
    <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></i>ふり返る</h3><p>忘れかけた語を<wbr>翌日以降に。</p><ul>
     <li>今日の復習<small>要再確認の語と、<wbr>定着を確かめる語</small></li>
     <li>答えを見た語はもう一度<small>翌日以降に<wbr>また出題</small></li>
-    <li><span class="todo">今日のメニュー</span><small>目標の級と<wbr>1日に覚える語数から、<wbr>その日の分をまとめる</small></li>
     <li>成績<small>習得の状況と、<wbr>模試の時間内の得点</small></li></ul></div>
    <div class="group is-pro rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>さらに解く <span class="pro">有料版</span></h3><p>買い切りで、<wbr>模試を重ねたい人に。</p><ul>
     <li>通し模試 第2〜7回<small>リーディング・<wbr>リスニングとも</small></li>
@@ -155,7 +147,7 @@
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。ENGLISH MASTERのロゴの下に「覚える」「演習」の入口と、復習・成績・設定のボタンが並ぶ。" width="471" height="932" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/home.jpg" alt="タイトル画面。上に「VOCAB 5,047」「IDIOM 390」の札、ENGLISH MASTERのロゴの下に「覚える」「演習」の入口と、復習・成績・設定のボタンが並ぶ。" width="480" height="976" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">02</p>
    <p class="label">ホーム</p>
@@ -164,32 +156,46 @@
    <ul class="points"><li>紙の参考書のような<wbr>落ち着いた画面</li><li>登録・ログインは不要。<wbr>学習の記録は端末の中だけに保存</li></ul>
   </div>
  </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/words.jpg" alt="単語カードの画面。英検準2級の名詞「IT」と例文があり、意味と例文の訳はタップでめくる。下に「知らない」「迷った」「知ってる」のボタン。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">単語・イディオム</p>
+   <h3>分からない語は、<wbr><em>知らない</em>で先へ。</h3>
+   <p class="txt">単語は<wbr>意味を思い出してから<wbr>めくって確かめます。<wbr>迷ったら「知らない」で<wbr>先へ進み、<wbr>答えやヒントを見た語は<wbr>翌日以降に<wbr>もう一度出題されます。<wbr>イディオムは例文つきです。</p>
+   <ul class="points"><li>CEFR-JのA1〜B2、<wbr>英検準1級レベルの段まで</li><li>テストは「間違えた語だけ」も選べる</li></ul>
   </div>
-  <div class="more">
-   <article class="rv">
-    <p class="label">単語・イディオム</p>
-    <h3>分からない語は、<wbr><em>知らない</em>で先へ。</h3>
-    <p class="txt">単語は<wbr>意味を思い出してから<wbr>めくって確かめます。<wbr>迷ったら「知らない」で<wbr>先へ進み、<wbr>答えやヒントを見た語は<wbr>翌日以降に<wbr>もう一度出題されます。<wbr>イディオムは例文つきです。</p>
-    <ul class="points"><li>CEFR-JのA1〜B2、<wbr>英検準1級レベルの段まで</li><li>テストは「間違えた語だけ」も選べる</li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="label">文法</p>
-    <h3>読むための文法を、<wbr><em>順に</em>。</h3>
-    <p class="txt">文の骨格、時制と完了、<wbr>関係詞、仮定法、<wbr>倒置・省略・挿入、<wbr>文のつながりまで、<wbr>26単元の講義と<wbr>確認問題78問で<wbr>学びます。<wbr>中学の文法は<wbr>「中学の基礎」で<wbr>見直せます。</p>
-    <ul class="points"><li>中学の基礎は27項目。<wbr>要点の説明と確認の1問</li><li>講義に沿った<wbr>英文法プリントもある</li></ul>
-   </article>
-   <article class="rv">
-    <p class="label">リスニング</p>
-    <h3>音声は、<wbr><em>本番どおり</em>に流れる。</h3>
-    <p class="txt">通し模試は7回、<wbr>各32問・音声約30分・100点。<wbr>一時停止はなく、<wbr>第1問・第2問は2回、<wbr>第3〜6問は1回流れます。<wbr>解き終えたら、<wbr>英語の台本と日本語訳を<wbr>音声を聞き直しながら<wbr>確かめられます。</p>
-    <ul class="points"><li>大問別演習は<wbr>一時停止・5秒戻しができる</li><li>途中で「中断」すると<wbr>保存して戻れる</li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="label">復習と成績</p>
-    <h3>覚え直す語を、<wbr><em>今日の復習</em>に。</h3>
-    <p class="txt">要再確認の語と、<wbr>定着を確かめる語を<wbr>「今日の復習」に<wbr>まとめて出します。<wbr>「成績」では<wbr>単語・イディオムの<wbr>習得の状況と、<wbr>模試の時間内の得点を<wbr>確かめられます。</p>
-    <ul class="points"><li>復習画面の<wbr>「今日の復習を始める」から<wbr>すぐ始められる</li><li>リスニング第1回は<wbr>参考偏差値も無料で表示</li></ul>
-   </article>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/grammar.jpg" alt="文法講義「文の骨格と修飾語」の要点のページ。Point 1〜3の説明が並び、下に「講義を始める」のボタンがある。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">文法</p>
+   <h3>読むための文法を、<wbr><em>順に</em>。</h3>
+   <p class="txt">文の骨格、時制と完了、<wbr>関係詞、仮定法、<wbr>倒置・省略・挿入、<wbr>文のつながりまで、<wbr>26単元の講義と<wbr>確認問題78問で<wbr>学びます。<wbr>単元ごとに、<wbr>まず要点を1ページで読み、<wbr>講義は1ブロックずつ<wbr>進みます。</p>
+   <ul class="points"><li>中学の文法は<wbr>「中学の基礎」27項目で見直せる。<wbr>要点の説明と確認の1問</li><li>講義に沿った<wbr>英文法プリントもある</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/listening.jpg" alt="リスニングの通し模試 第1回の画面。残り29分51秒、音声が再生中で、上に第1問〜第6問の札、問題冊子の紙面、下にマーク欄を開くボタンがある。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">05</p>
+   <p class="label">リスニング</p>
+   <h3>音声は、<wbr><em>本番どおり</em>に流れる。</h3>
+   <p class="txt">通し模試は7回、<wbr>各32問・音声約30分・100点。<wbr>一時停止はなく、<wbr>第1問・第2問は2回、<wbr>第3〜6問は1回流れます。<wbr>解き終えたら、<wbr>英語の台本と日本語訳を<wbr>音声を聞き直しながら<wbr>確かめられます。</p>
+   <ul class="points"><li>大問別演習は<wbr>一時停止・5秒戻しができる</li><li>途中で「中断」すると<wbr>保存して戻れる</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/review.jpg" alt="復習の画面。今日の復習が262件あり「今日の復習を始める」のボタン、その下に要再確認・確認済み・定着などの状態別の語数と、次に出る語の予定が並ぶ。" width="480" height="976" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">06</p>
+   <p class="label">復習と成績</p>
+   <h3>覚え直す語を、<wbr><em>今日の復習</em>に。</h3>
+   <p class="txt">要再確認の語と、<wbr>定着を確かめる語を<wbr>「今日の復習」に<wbr>まとめて出します。<wbr>「成績」では<wbr>単語・イディオムの<wbr>習得の状況と、<wbr>模試の時間内の得点を<wbr>確かめられます。</p>
+   <ul class="points"><li>復習画面の<wbr>「今日の復習を始める」から<wbr>すぐ始められる</li><li>リスニング第1回は<wbr>参考偏差値も無料で表示</li></ul>
+  </div>
+ </article>
   </div>
  </div>
 </section>
@@ -216,7 +222,7 @@
    </div>
    <div class="plan is-pro rv" style="--d:.1s">
     <p class="tag">有料版</p>
-    <p class="price"><span class="todo">◯◯円</span><small>買い切り</small></p>
+    <p class="price">500円<small>買い切り</small></p>
     <p class="desc">無料の機能に加えて、次が使えます。</p>
     <ul>
      <li>通し模試 第2〜7回<small>リーディング・リスニングとも</small></li>
