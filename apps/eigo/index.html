@@ -134,6 +134,12 @@
 .wc-score b{color:var(--accent-ink);font-size:32px}
 .wc-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
 .wc-again{min-height:44px;padding:0 22px;font-size:14px}
+/* E 発音を聞く（案）：単語カードの横のボタンで、ブラウザの読み上げで発音を流す */
+.wc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.wc-say{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.wc-say svg{width:20px;height:20px}
+.wc-say.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.wc-say-note{font-size:11px;color:var(--muted);margin:0 2px}
 </style>
 </head>
 <body>
@@ -302,10 +308,11 @@
      <div class="wc-top"><span class="wc-n">1 / 5</span><span class="wc-bar"><i></i></span></div>
      <div class="wc-body">
       <p class="wc-tags"><span class="wc-lv"></span><span class="wc-pos"></span></p>
-      <p class="wc-word"></p>
+      <div class="wc-head"><p class="wc-word"></p><button type="button" class="wc-say" hidden aria-label="発音を聞く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
       <button type="button" class="wc-flap" data-k="m"><span class="wc-k">意味</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
       <p class="wc-ex"></p>
       <button type="button" class="wc-flap" data-k="ja"><span class="wc-k">例文の訳</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
+      <p class="wc-say-note" hidden>発音はブラウザの読み上げの声です。<wbr>アプリの音声とは違います。</p>
      </div>
      <div class="wc-btns"><button type="button" data-a="no">×<br>知らない</button><button type="button" data-a="maybe">△<br>迷った</button><button type="button" data-a="yes">○<br>知ってる</button></div>
      <div class="wc-end" hidden><p class="wc-score"></p><p class="wc-sub">アプリには、<wbr>英単語5,047語と<wbr>イディオム390件が入っています。<wbr>答えやヒントを見た語は、<wbr>翌日以降にもう一度出ます。</p><button type="button" class="button soft wc-again">もう一度</button></div>
@@ -434,6 +441,12 @@
   }));
   $('.wc-again').addEventListener('click',()=>{i=0;known=0;$('.wc-body').hidden=false;$('.wc-btns').hidden=false;$('.wc-top').hidden=false;$('.wc-end').hidden=true;show()});
   show();
+ }
+ // E 発音を聞く（案）：ブラウザの読み上げで、いま出ている語を英語で読む
+ if(wc&&'speechSynthesis' in window){
+  const say=wc.querySelector('.wc-say');say.hidden=false;wc.querySelector('.wc-say-note').hidden=false;
+  say.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(wc.querySelector('.wc-word').textContent);u.lang='en-US';u.rate=.9;
+   say.classList.add('on');u.onend=u.onerror=()=>say.classList.remove('on');speechSynthesis.speak(u)});
  }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){
