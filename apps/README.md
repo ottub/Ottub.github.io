@@ -180,6 +180,7 @@ v1.3.0 から「紙の参考書のような落ち着いた見た目」。生成�
 - home.jpg・words.jpg・grammar.jpg・listening.jpg・review.jpg：1.4.0 をシミュレータ（iPhone 17e）で撮り、上の状態表示の帯（120px）を切って 480×976 にそろえた（2026-12-19）。撮影はアプリの撮影用の画面操作の試験（`EnglishMasterScreenshots`、`WholeAppCaptureTests`）を作業ツリーで流した。文法と復習の2枚は、その作業ツリーだけに足した試験で撮った（アプリのリポジトリには入れていない）。
   - home.jpg：タイトル画面（VOCAB 5,047・IDIOM 390）。以前の写真は 4,447語・300件の古い画面だったので撮り直した。
   - words.jpg：単語カード（英検準2級「IT」）。
+  - words-back.jpg：同じカードの「意味」をめくった画面。機能03で words.jpg と重ね、左右になぞって比べる（試作、2026-12-20）。
   - grammar.jpg：文法講義「文の骨格と修飾語」の要点のページ。
   - listening.jpg：リスニングの通し模試 第1回（再生中）。
   - review.jpg：復習の画面（数は撮影用の見本の記録）。
