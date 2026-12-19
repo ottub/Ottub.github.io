@@ -17,18 +17,18 @@
 <link rel="stylesheet" href="../app-page.css">
 <style>
 @font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-/* 古文蔵の見た目（出どころは apps/README.md）。生成りの紙の地、墨の字、朱の差し色、見出しは明朝 */
+/* 古文蔵の見た目（出どころは apps/README.md）。アプリの生成りの紙の地・墨の字・朱の傍線・金茶の線、見出しは明朝。広告非表示の札は購入ボタンと同じ墨 */
 :root{
-  --bg:#f6f2e7;--bg-2:#efe9da;--surface:#fefdf8;--ink:#1d1910;--muted:#6b655a;--line:#e4dccb;
-  --accent:#bd4a37;--accent-ink:#9e3326;--accent-fill:#bd4a37;--on-accent:#ffffff;--accent-soft:#f3e2da;
-  --accent-2:#c7a46e;
-  --pro:#8a6a3e;--pro-ink:#7a5a2e;--pro-soft:#efe6d3;
-  --hero-bg:radial-gradient(110% 80% at 88% 8%,#f1e7d6 0%,#f6f2e7 62%);
-  --band-bg:radial-gradient(80% 120% at 50% 0%,#3a3128,#1d1914 70%);
-  --scr:#f6f2e7;
-  --radius:14px;--radius-sm:10px;--radius-btn:10px;--radius-tile:10px;--radius-chip:12px;
-  --icon-shadow:0 0 0 1px #1d191014,0 8px 24px #3a312826;
-  --shadow:0 0 0 1px #e4dccb,0 4px 16px #3a31280d;
+  --bg:#f6f2e8;--bg-2:#efe9db;--surface:#fffdf7;--ink:#211d18;--muted:#6b655a;--line:#e3dbc8;
+  --accent:#b44736;--accent-ink:#b44736;--accent-fill:#b44736;--on-accent:#ffffff;--accent-soft:#f3e2da;
+  --accent-2:#9b7950;
+  --pro:#1c1917;--pro-ink:#1c1917;--pro-soft:#ece5d5;
+  --hero-bg:radial-gradient(110% 80% at 88% 8%,#efe7d4 0%,#f6f2e8 62%);
+  --band-bg:radial-gradient(80% 120% at 50% 0%,#3a3128,#1c1917 70%);
+  --scr:#f6f2e8;
+  --radius:14px;--radius-sm:12px;--radius-btn:10px;--radius-tile:12px;--radius-chip:12px;
+  --icon-shadow:0 0 0 1px #211d1814,0 8px 24px #3a312826;
+  --shadow:0 0 0 1px #e3dbc8,0 4px 16px #3a31280d;
   --phone:#15120d;
   --font-head:'Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho','Noto Serif JP',serif;--head-weight:600;
 }
@@ -41,17 +41,8 @@
 .download h2:before{margin:0 auto 20px}
 .hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent-ink)}
 .sec-title,.feature h3,.download h2{letter-spacing:.02em}
-.download:before{background:radial-gradient(closest-side,#c7a46e26,transparent)}
+.download:before{background:radial-gradient(closest-side,#9b795026,transparent)}
 .download .wrap{box-shadow:0 30px 60px -20px #00000080}
-/* 機能の続き（画面写真のないもの。Mac で撮って電話の枠つきの形にする） */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
-.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
-.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px;letter-spacing:.02em}
-.more h3 em{font-style:normal;color:var(--accent-ink)}
-.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
-/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a55;outline:1px dashed #d4a800;outline-offset:1px;border-radius:3px}
-@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -75,7 +66,7 @@
     <div><strong>古文蔵</strong><span>高校古文 / 言語文化・古典探究</span></div>
    </div>
    <h1><span class="l">古文を、</span><span class="l">縦書きで<em>読む</em>。</span></h1>
-   <p class="lead">古文9作品を、<wbr>縦書きの本文で読み、<wbr>朗読を聞き、<wbr>問題を解いて<wbr>確かめます。<wbr>古典文法の講義と<wbr>確認問題もあります。</p>
+   <p class="lead">古文9作品の本文を<wbr>縦書きで読み、<wbr>26章の朗読を聞き、<wbr>問題を解いて<wbr>確かめます。<wbr>古典文法の講義と<wbr>確認問題もあります。</p>
    <div class="hero-actions">
     <a class="button" href="https://apps.apple.com/jp/app/%E5%8F%A4%E6%96%87%E8%94%B5/id6811652501" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
     <a class="button soft" href="#features">画面を見る</a>
@@ -85,15 +76,15 @@
   <div class="hero-stage rv" style="--d:.15s">
    <span class="glow" aria-hidden="true"></span>
    <div class="phone p1"><div class="scr"><img src="img/reading.jpg" alt="『おくのほそ道』冒頭を縦書きで読む画面。朗読している句に色がついている" width="479" height="854"></div></div>
-   <div class="phone p2"><div class="scr"><img src="img/question.jpg" alt="「春はあけぼの」の本文を見ながら、傍線部の読みを選ぶ問題の画面" width="479" height="984"></div></div>
-   <div class="chip c1" aria-hidden="true">春はあけぼの<b>問一 <em>読み</em></b></div>
+   <div class="phone p2"><div class="scr"><img src="img/question.jpg" alt="『方丈記』「ゆく河の流れ」の本文を見ながら、傍線部の読みを選ぶ問題の画面" width="480" height="828"></div></div>
+   <div class="chip c1" aria-hidden="true">ゆく河の流れ<b>問一 <em>読み</em></b></div>
    <div class="chip c2" aria-hidden="true">朗読<b>26章</b></div>
   </div>
  </div>
 </div>
 <div class="stats-wrap">
  <div class="stats rv">
-  <div><b>9<small>作品</small></b><span>縦書きの本文と<wbr>朗読</span></div>
+  <div><b>9<small>作品</small></b><span>縦書きで読める<wbr>本文</span></div>
   <div><b>104<small>問</small></b><span>定期テスト・<wbr>共通テスト対策</span></div>
   <div><b>12<small>回</small></b><span>古典文法の講義</span></div>
  </div>
@@ -109,10 +100,10 @@
   <div class="groups">
    <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>読む</h3><p>縦書きの本文を、<wbr>ページをめくって。</p><ul>
     <li>9作品の本文<small>縦書きで読める</small></li>
-    <li>ルビと注<small><span class="todo">ボタンで表示を切り替え</span></small></li>
-    <li>出典<small><span class="todo">本文の出典を確かめられる</span></small></li></ul></div>
+    <li>ルビと注<small>ボタンで表示を切り替え</small></li>
+    <li>出典<small>底本・提供元・利用条件を<wbr>作品ごとに明記</small></li></ul></div>
    <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></i>聞く</h3><p>朗読で、<wbr>古文のリズムを。</p><ul>
-    <li>朗読音声 26章<small>抑揚と間を整えて<wbr>聞き取りやすく</small></li>
+    <li>朗読音声 26章<small>8作品の、<wbr>教科書に載る章</small></li>
     <li>読む句に色がつく<small>いまどこを読んでいるか<wbr>目で追える</small></li>
     <li>字幕<small>読み上げている所を<wbr>上の帯に表示</small></li>
     <li>ページも進む<small>縦書きでは<wbr>朗読に合わせてめくれる</small></li></ul></div>
@@ -120,7 +111,7 @@
     <li>定期テスト対策 11教材</li>
     <li>共通テスト対策 2教材</li>
     <li>傍線部の問題<small>本文の中の傍線を<wbr>見ながら答える</small></li>
-    <li>採点のあと<small><span class="todo">全訳と詳しい解説で復習</span></small></li></ul></div>
+    <li>採点のあと<small>全訳・語釈・設問の詳解で<wbr>振り返る</small></li></ul></div>
    <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></i>文法</h3><p>読むための<wbr>古典文法。</p><ul>
     <li>古典文法の講義 12回<small>助動詞の講義も</small></li>
     <li>確認問題 72問<small>講義で学んだことを<wbr>問題で確かめる</small></li></ul></div>
@@ -136,12 +127,12 @@
   </div>
   <div class="features">
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/question.jpg" alt="問題の画面。上に「春はあけぼの」の縦書きの本文があり、「やうやう」に傍線が引かれている。下に、傍線部を現代仮名遣いに直したものを4つから選ぶ問一。" width="479" height="984" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/question.jpg" alt="問題の画面。上に『方丈記』「ゆく河の流れ」の縦書きの本文があり、「かはらず」に傍線が引かれている。下に、傍線部を現代仮名遣いに直したものを選ぶ問一。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">01</p>
    <p class="label">問題演習</p>
    <h3>本文を見ながら、<wbr><em>解く</em>。</h3>
-   <p class="txt">画面の上に<wbr>縦書きの本文、<wbr>下に問題。<wbr>傍線は本文の中に<wbr>引かれるので、<wbr>前後を読み返しながら<wbr>答えを選べます。<wbr>「春はあけぼの」なら、<wbr>まず「やうやう」の<wbr>読みから。</p>
+   <p class="txt">画面の上に<wbr>縦書きの本文、<wbr>下に問題。<wbr>傍線は本文の中に<wbr>引かれるので、<wbr>前後を読み返しながら<wbr>答えを選べます。<wbr>「ゆく河の流れ」なら、<wbr>まず「かはらず」の<wbr>読みから。</p>
    <ul class="points"><li>定期テスト対策11教材と<wbr>共通テスト対策2教材、<wbr>計104問</li><li>問題ごとに<wbr>「読み」などの種類が<wbr>示される</li></ul>
   </div>
  </article>
@@ -152,23 +143,29 @@
    <p class="label">朗読</p>
    <h3>音読に合わせて、<wbr><em>色</em>がつく。</h3>
    <p class="txt">朗読を流すと、<wbr>いま読んでいる句に<wbr>色がつき、<wbr>上の字幕にも<wbr>同じ所が示されます。<wbr>目で追いながら<wbr>耳で聞けるので、<wbr>古文の区切りと<wbr>リズムがつかめます。</p>
-   <ul class="points"><li>朗読音声は26章。<wbr>v1.0.2で、読みの誤りを直し<wbr>すべて作り直した</li><li>縦書きでは、<wbr>朗読に合わせて<wbr>ページが進む</li></ul>
+   <ul class="points"><li>朗読音声は8作品の26章。<wbr>v1.0.2で、<wbr>すべて作り直した</li><li>縦書きでは、<wbr>朗読に合わせて<wbr>ページが進む</li></ul>
   </div>
  </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/grammar.jpg" alt="古典文法の講義「活用の基礎」の画面。「活用形は六つ。下に何が続くかで決まる」から始まる本文が縦書きで組まれ、下に「次へ」と「前へ」のボタンとページ番号がある。" width="480" height="828" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">古典文法</p>
+   <h3>読むための<wbr><em>文法</em>を、<wbr>縦書きで。</h3>
+   <p class="txt">活用の基礎から<wbr>助動詞の見分け方まで、<wbr>12回の講義を<wbr>縦書きで読み、<wbr>72問の確認問題で<wbr>確かめます。<wbr>講義はボタンで<wbr>ページを送って<wbr>読み進めます。</p>
+   <ul class="points"><li>活用の基礎・助動詞（前半）・<wbr>助動詞（後半）・<wbr>助動詞（受身・使役ほか）の4章</li><li>印刷して使える<wbr>古典文法プリントは<wbr>サイトで無料</li></ul>
   </div>
-  <div class="more">
-   <article class="rv">
-    <p class="label">古典文法</p>
-    <h3>読むための<wbr><em>文法</em>を、<wbr>12回で。</h3>
-    <p class="txt">古典文法を<wbr>12回の講義で学び、<wbr>72問の確認問題で<wbr>確かめます。<wbr>助動詞の講義と<wbr>確認問題もそろっています。</p>
-    <ul class="points"><li>講義12回・確認問題72問</li><li>印刷して使える<wbr>古典文法プリントは<wbr>サイトで無料</li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="label">作品</p>
-    <h3>9作品を、<wbr><em>縦書き</em>で。</h3>
-    <p class="txt">『枕草子』の<wbr>「春はあけぼの」や、<wbr>『おくのほそ道』の冒頭など、<wbr>9作品の本文を<wbr>縦書きで読めます。<wbr>画面には<wbr>ルビと注のボタンも<wbr>あります。</p>
-    <ul class="points"><li><span class="todo">（9作品の名前をアプリで確かめて足す）</span></li></ul>
-   </article>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/works.jpg" alt="『方丈記』「ゆく河の流れ」を縦書きで読む画面。文字の大きさ・ルビ・注・縦・音読のボタンがあり、本文にルビがついている。" width="480" height="828" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">作品</p>
+   <h3>9作品を、<wbr><em>縦書き</em>で。</h3>
+   <p class="txt">『方丈記』の<wbr>「ゆく河の流れ」や、<wbr>『おくのほそ道』の冒頭など、<wbr>9作品の本文を<wbr>縦書きで読めます。<wbr>字の大きさを変えたり、<wbr>ルビと注を<wbr>切り替えたりしながら、<wbr>ページをめくって<wbr>読み進めます。</p>
+   <ul class="points"><li>伊勢物語・土佐日記・枕草子・<wbr>大鏡・今鏡・方丈記・<wbr>宇治拾遺物語・おくのほそ道・<wbr>増鏡</li><li>伊勢物語・大鏡・<wbr>宇治拾遺物語は、<wbr>教科書に載る章を<wbr>縦書きで読める</li></ul>
+  </div>
+ </article>
   </div>
  </div>
 </section>
@@ -178,7 +175,7 @@
   <div class="head center rv">
    <p class="label">料金</p>
    <h2 class="sec-title">読む・聞く・解くは、<wbr>無料で。</h2>
-   <p class="sec-lead">本文・朗読・問題・文法は<wbr><span class="todo">すべて無料</span>で<wbr>使えます（広告あり）。<wbr>広告を消したい人には、<wbr>買い切りの広告非表示が<wbr>あります。</p>
+   <p class="sec-lead">本文・朗読・問題・文法は<wbr>すべて無料で<wbr>使えます（広告あり）。<wbr>広告を消したい人には、<wbr>買い切りの広告非表示が<wbr>あります。</p>
   </div>
   <div class="plans">
    <div class="plan rv">
@@ -186,7 +183,7 @@
     <p class="price">0円</p>
     <p class="desc">広告あり</p>
     <ul>
-     <li>9作品の本文と朗読</li>
+     <li>9作品の本文と、8作品26章の朗読</li>
      <li>定期テスト対策・共通テスト対策<small>13教材・104問</small></li>
      <li>古典文法の講義と確認問題<small>講義12回・確認問題72問</small></li>
     </ul>
@@ -194,10 +191,9 @@
    <div class="plan is-pro rv" style="--d:.1s">
     <p class="tag">広告非表示</p>
     <p class="price">300円<small>買い切り</small></p>
-    <p class="desc"><span class="todo">使える中身は無料と同じで</span>、広告が出なくなります。</p>
+    <p class="desc">使える中身は無料と同じで、広告が出なくなります。</p>
     <ul>
-     <li>広告を表示しない</li>
-     <li><span class="todo">（ほかに変わる点があれば足す）</span></li>
+     <li>広告を表示しない<small>無料ではタイトル以外の画面に<wbr>バナー広告が出る</small></li>
     </ul>
    </div>
   </div>
