@@ -98,7 +98,7 @@
 @keyframes draw{to{stroke-dashoffset:0}}
 /* A〜C 試してみる（案）：ページの上で単語カード・1問・偏差値の目安を試せる */
 .try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
-.try-block{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
 .try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
 .try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
 .try-block h3 em{font-style:normal;color:var(--accent-ink)}
@@ -116,7 +116,7 @@
 .wcard{container-type:inline-size}
 .wc-word{font:700 min(36px,9.5cqw)/1.2 Georgia,'Times New Roman',serif;overflow-wrap:normal;word-break:normal;margin:2px 0 12px;padding-bottom:6px;background:linear-gradient(var(--accent-fill),var(--accent-fill)) left bottom/44px 3px no-repeat}
 .wc-flap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:repeating-linear-gradient(135deg,#f8e3df 0 6px,#fbeeeb 6px 12px);border-left:4px solid var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:13px}
-.wc-flap .wc-v{display:none;color:var(--ink);font-size:15px}
+.wc-flap .wc-v{min-width:0;display:none;color:var(--ink);font-size:15px}
 .wc-flap .wc-hint{margin-left:auto;font-size:12px}
 .wc-flap.open{background:var(--bg-2);border-left-color:transparent;cursor:default;flex-direction:column;align-items:flex-start;gap:2px}
 .wc-flap.open .wc-k{font-size:11px;color:var(--muted)}
@@ -150,7 +150,7 @@
 .qp-title small{display:block;font-weight:400;font-style:italic;font-size:12.5px}
 .qp-tw{overflow-x:auto;margin:0 0 10px}
 .qp-box table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.4}
-.qp-box th,.qp-box td{border:1px solid #1b1e2466;padding:4px 6px;text-align:left;vertical-align:top}
+.qp-box th,.qp-box td{hyphens:auto;border:1px solid #1b1e2466;padding:4px 5px;text-align:left;vertical-align:top}
 .qp-box th{font-weight:700;background:#f4f2ec}
 .qp-addr{font-size:12.5px;margin:0!important}
 .qp-stem{font-size:14px}
@@ -169,6 +169,8 @@
 .q-exp{font-size:13px;line-height:1.75;color:var(--ink);margin:0 0 12px!important}
 .q-again{min-height:40px;padding:0 18px;font-size:13px}
 .qpaper [hidden]{display:none!important}
+.dev-scale span{white-space:nowrap}
+@media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.qp-box{padding:10px 8px}.qp-box table{font-size:11.5px}.qp-box th,.qp-box td{padding:3px 4px}}
 /* C 参考偏差値の目安（案）：アプリと同じ式（2026年度本試験の平均点と標準偏差）で点数を換算する */
 .dev{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px}
 .dev-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg-2);border-radius:999px;padding:4px;margin-bottom:16px}
@@ -186,6 +188,21 @@
 .dev-scale span,.dev-scale b{position:absolute;top:12px;translate:-50% 0;font-size:11px;color:var(--muted);font-weight:500}
 .dev-scale b{top:-22px;font-weight:700;color:var(--ink)}
 .dev-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:12px 2px 0}
+/* D 触れる流れる帯（案）：帯の語を押すと止まり、アプリに入っている例文と訳が出る */
+.marquee{position:relative}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 18px/1.3 var(--font-head);margin:0 0 6px}
+.mq-en{font:15px/1.55 Georgia,'Times New Roman',serif;margin:0 0 4px}
+.mq-en u{text-decoration-color:var(--accent-fill);text-underline-offset:3px}
+.mq-ja{font-size:13px;color:var(--muted);margin:0;word-break:normal;line-break:strict}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:var(--muted);cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+.marquee{overflow-x:clip;overflow-y:visible}
 </style>
 </head>
 <body>
@@ -266,7 +283,7 @@
  </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><ul><li><b>perspective</b><span>見方、観点</span></li><li><b>a variety of</b><span>さまざまな</span></li><li><b>curious</b><span>好奇心の強い</span></li><li><b>opportunity</b><span>機会、好機</span></li><li><b>all of a sudden</b><span>突然</span></li><li><b>inevitable</b><span>避けられない</span></li><li><b>evidence</b><span>証拠、根拠</span></li><li><b>as a result</b><span>その結果</span></li><li><b>genuine</b><span>本物の</span></li><li><b>explore</b><span>探検する、調べる</span></li><li><b>in spite of</b><span>〜にもかかわらず</span></li><li><b>efficient</b><span>効率のよい</span></li><li><b>journey</b><span>旅、旅行</span></li><li><b>look forward to</b><span>楽しみに待つ</span></li><li><b>community</b><span>地域社会</span></li><li><b>achieve</b><span>達成する</span></li></ul><ul><li><b>perspective</b><span>見方、観点</span></li><li><b>a variety of</b><span>さまざまな</span></li><li><b>curious</b><span>好奇心の強い</span></li><li><b>opportunity</b><span>機会、好機</span></li><li><b>all of a sudden</b><span>突然</span></li><li><b>inevitable</b><span>避けられない</span></li><li><b>evidence</b><span>証拠、根拠</span></li><li><b>as a result</b><span>その結果</span></li><li><b>genuine</b><span>本物の</span></li><li><b>explore</b><span>探検する、調べる</span></li><li><b>in spite of</b><span>〜にもかかわらず</span></li><li><b>efficient</b><span>効率のよい</span></li><li><b>journey</b><span>旅、旅行</span></li><li><b>look forward to</b><span>楽しみに待つ</span></li><li><b>community</b><span>地域社会</span></li><li><b>achieve</b><span>達成する</span></li></ul></div></div>
+<div class="marquee" aria-label="アプリに入っている単語（押すと例文が出ます）"><div class="marquee-track"><ul><li><button type="button" data-en="Traveling abroad gave him a new perspective on his own country." data-ja="海外旅行は、彼に自分の国を見る新しい視点を与えた。"><b>perspective</b><span>見方、観点</span></button></li><li><button type="button" data-en="The shop sells a variety of teas, from very sweet ones to bitter ones." data-ja="その店はとても甘いものから苦いものまで、さまざまな種類の紅茶を売っている。"><b>a variety of</b><span>さまざまな</span></button></li><li><button type="button" data-en="The children were curious about the bird in the tall tree." data-ja="子どもたちは、高い木にいる鳥に興味しんしんだった。"><b>curious</b><span>好奇心の強い</span></button></li><li><button type="button" data-en="This trip gave her a good opportunity to use English." data-ja="この旅行は彼女に英語を使うよい機会を与えた。"><b>opportunity</b><span>機会、好機</span></button></li><li><button type="button" data-en="The room was quiet, and then all of a sudden the lights went out." data-ja="部屋は静かだったが、突然明かりが消えた。"><b>all of a sudden</b><span>突然</span></button></li><li><button type="button" data-en="A delay was inevitable because of the heavy snow." data-ja="大雪のため遅れは避けられなかった。"><b>inevitable</b><span>避けられない</span></button></li><li><button type="button" data-en="The wet ground was clear evidence of heavy rain." data-ja="ぬれた地面は大雨が降った明らかな証拠だった。"><b>evidence</b><span>証拠、根拠</span></button></li><li><button type="button" data-en="It rained hard all night, and as a result the small river became dangerous." data-ja="一晩中激しく雨が降り、その結果、その小さな川は危険になった。"><b>as a result</b><span>その結果</span></button></li><li><button type="button" data-en="This bag is made of genuine leather, not plastic." data-ja="このかばんはプラスチックではなく、本革でできている。"><b>genuine</b><span>本物の</span></button></li><li><button type="button" data-en="We want to explore the forest path behind our house." data-ja="私たちは家の裏の森の小道を探検したい。"><b>explore</b><span>探検する、調べる</span></button></li><li><button type="button" data-en="They finished the whole game outside in spite of the heavy rain." data-ja="激しい雨にもかかわらず、彼らは外で試合を最後までやりきった。"><b>in spite of</b><span>〜にもかかわらず</span></button></li><li><button type="button" data-en="This heater is quiet and very efficient." data-ja="この暖房器具は静かでとても効率がよい。"><b>efficient</b><span>効率のよい</span></button></li><li><button type="button" data-en="Our journey to the mountain village took six long hours." data-ja="山の村までの旅は6時間もかかった。"><b>journey</b><span>旅、旅行</span></button></li><li><button type="button" data-en="I am looking forward to seeing my cousins during the winter holidays." data-ja="私は冬休みにいとこたちに会えるのを楽しみにしている。"><b>look forward to</b><span>楽しみに待つ</span></button></li><li><button type="button" data-en="Everyone in our community helped clean the park after the storm." data-ja="嵐のあと、地域の全員が公園の掃除を手伝った。"><b>community</b><span>地域社会</span></button></li><li><button type="button" data-en="She achieved her dream of becoming a nurse last year." data-ja="彼女は昨年、看護師になるという夢をかなえた。"><b>achieve</b><span>達成する</span></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-en="Traveling abroad gave him a new perspective on his own country." data-ja="海外旅行は、彼に自分の国を見る新しい視点を与えた。"><b>perspective</b><span>見方、観点</span></button></li><li><button type="button" tabindex="-1" data-en="The shop sells a variety of teas, from very sweet ones to bitter ones." data-ja="その店はとても甘いものから苦いものまで、さまざまな種類の紅茶を売っている。"><b>a variety of</b><span>さまざまな</span></button></li><li><button type="button" tabindex="-1" data-en="The children were curious about the bird in the tall tree." data-ja="子どもたちは、高い木にいる鳥に興味しんしんだった。"><b>curious</b><span>好奇心の強い</span></button></li><li><button type="button" tabindex="-1" data-en="This trip gave her a good opportunity to use English." data-ja="この旅行は彼女に英語を使うよい機会を与えた。"><b>opportunity</b><span>機会、好機</span></button></li><li><button type="button" tabindex="-1" data-en="The room was quiet, and then all of a sudden the lights went out." data-ja="部屋は静かだったが、突然明かりが消えた。"><b>all of a sudden</b><span>突然</span></button></li><li><button type="button" tabindex="-1" data-en="A delay was inevitable because of the heavy snow." data-ja="大雪のため遅れは避けられなかった。"><b>inevitable</b><span>避けられない</span></button></li><li><button type="button" tabindex="-1" data-en="The wet ground was clear evidence of heavy rain." data-ja="ぬれた地面は大雨が降った明らかな証拠だった。"><b>evidence</b><span>証拠、根拠</span></button></li><li><button type="button" tabindex="-1" data-en="It rained hard all night, and as a result the small river became dangerous." data-ja="一晩中激しく雨が降り、その結果、その小さな川は危険になった。"><b>as a result</b><span>その結果</span></button></li><li><button type="button" tabindex="-1" data-en="This bag is made of genuine leather, not plastic." data-ja="このかばんはプラスチックではなく、本革でできている。"><b>genuine</b><span>本物の</span></button></li><li><button type="button" tabindex="-1" data-en="We want to explore the forest path behind our house." data-ja="私たちは家の裏の森の小道を探検したい。"><b>explore</b><span>探検する、調べる</span></button></li><li><button type="button" tabindex="-1" data-en="They finished the whole game outside in spite of the heavy rain." data-ja="激しい雨にもかかわらず、彼らは外で試合を最後までやりきった。"><b>in spite of</b><span>〜にもかかわらず</span></button></li><li><button type="button" tabindex="-1" data-en="This heater is quiet and very efficient." data-ja="この暖房器具は静かでとても効率がよい。"><b>efficient</b><span>効率のよい</span></button></li><li><button type="button" tabindex="-1" data-en="Our journey to the mountain village took six long hours." data-ja="山の村までの旅は6時間もかかった。"><b>journey</b><span>旅、旅行</span></button></li><li><button type="button" tabindex="-1" data-en="I am looking forward to seeing my cousins during the winter holidays." data-ja="私は冬休みにいとこたちに会えるのを楽しみにしている。"><b>look forward to</b><span>楽しみに待つ</span></button></li><li><button type="button" tabindex="-1" data-en="Everyone in our community helped clean the park after the storm." data-ja="嵐のあと、地域の全員が公園の掃除を手伝った。"><b>community</b><span>地域社会</span></button></li><li><button type="button" tabindex="-1" data-en="She achieved her dream of becoming a nurse last year." data-ja="彼女は昨年、看護師になるという夢をかなえた。"><b>achieve</b><span>達成する</span></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="例文" hidden><p class="mq-w"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
 <section id="features" style="padding-top:0">
  <div class="wrap">
   <div class="head center rv">
@@ -368,7 +385,7 @@
     <p class="try-label">B　本番形式の1問</p>
     <h3>紙面を読んで、<wbr><em>マーク</em>する。</h3>
     <p class="try-txt">リーディング第1問の<wbr>演習から1問です。<wbr>英文を読んで、<wbr>答えの番号を押してください。</p>
-    <div class="qpaper">
+    <div class="qpaper" lang="en">
      <p class="qp-lead">You are studying in Canada and want to learn to cook. You find this page on the website of a community center near your house.</p>
      <div class="qp-box">
       <p class="qp-title">Maple Street Community Kitchen<small>Cooking classes — autumn term</small></p>
@@ -382,9 +399,9 @@
       <p>Places are limited, so please book online at least three days in advance. If you cannot attend, let us know by 17:00 on the day before and we will transfer you to another class. After that, no refund is possible. Members of the community center receive a $3 discount on every class. Please wear comfortable clothes and, for safety, tie back long hair.</p>
       <p class="qp-addr">Maple Street Community Kitchen, 5 Maple Street. Bus 21 stops directly outside.</p>
      </div>
-     <p class="qp-stem"><b>問</b> What should you do if you find that you cannot attend your class?</p>
+     <p class="qp-stem"><b lang="ja">問</b> What should you do if you find that you cannot attend your class?</p>
      <ul class="q-opts" id="qopts" data-ans="2"><li><button type="button" class="q-opt" data-v="1"><span class="q-ov">1</span><span class="q-tx">Ask the cook to send you the recipe</span></button></li><li><button type="button" class="q-opt" data-v="2"><span class="q-ov">2</span><span class="q-tx">Contact the kitchen before 5 p.m. on the previous day</span></button></li><li><button type="button" class="q-opt" data-v="3"><span class="q-ov">3</span><span class="q-tx">Send a friend to the class instead of you</span></button></li><li><button type="button" class="q-opt" data-v="4"><span class="q-ov">4</span><span class="q-tx">Book a different class three days later</span></button></li></ul>
-     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">教室に行けなくなったときの行動を問う設問です。表の後の段落に "let us know by 17:00 on the day before and we will transfer you to another class" とあり、前日の17時までに連絡すれば別の教室に移してもらえます。これを述べた②が正解です。</p><button type="button" class="button soft q-again">もう一度</button></div>
+     <div class="q-res" lang="ja" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">教室に行けなくなったときの行動を問う設問です。表の後の段落に "let us know by 17:00 on the day before and we will transfer you to another class" とあり、前日の17時までに連絡すれば別の教室に移してもらえます。これを述べた②が正解です。</p><button type="button" class="button soft q-again">もう一度</button></div>
     </div>
    </div>
    <div class="try-block rv" style="--d:.16s">
@@ -550,6 +567,24 @@
   dev.querySelectorAll('.dev-tabs button').forEach(b=>b.addEventListener('click',()=>{
    dev.querySelectorAll('.dev-tabs button').forEach(x=>x.setAttribute('aria-checked',x===b));m=+b.dataset.m;sd=+b.dataset.s;upd()}));
   r.addEventListener('input',upd);upd();
+ }
+ // D 触れる流れる帯（案）：語を押すと帯が止まり、その語の例文と訳を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   const w=b.querySelector('b').textContent,en=b.dataset.en,re=new RegExp('('+w.split(' ').map(x=>x.slice(0,Math.max(4,x.length-1))+'\\w*').join(' ')+')','i');
+   pop.querySelector('.mq-w').textContent=w+'　'+b.querySelector('span').textContent;
+   pop.querySelector('.mq-en').innerHTML=esc(en).replace(re,'<u>$1</u>');pop.querySelector('.mq-ja').textContent=b.dataset.ja;pop.hidden=false;
+   const r=b.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=(x-mr.left)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px');
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',close);
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();b&&b.focus()}});
  }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){
