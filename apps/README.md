@@ -57,35 +57,34 @@
 
 ページの数字（講義115・共通テスト135冊・通し模試 第1〜7回・プランの価格と中身）は v2.6.0 のコードとデータで確かめた。
 
-### 物理マスター（apps/butsuri/）— 下書き（2026-12-19、Mac での確かめ前）
+### 物理マスター（apps/butsuri/）
 
-色は掲載用画像 assets/physics-screen.png・assets/physics-ad.jpg とアイコン assets/physics-icon.png の画素から取った値。アプリのコードの色の決まりで確かめて直す。
-画面は化学マスターと同じ iOS の明るい灰色の地と白いカード。ブランドの色はアイコンの赤、操作（再生ボタン・数値）は iOS の青。
+色はアプリのコード（PhysicsMaster、iPhone の新しい画面が使う `Brand`）で確かめた値（2026-12-19、配信中の v2.6.0）。
+画面は化学マスターと同じ iOS の明るい灰色の地と白いカード。ブランドの色はアイコンと同じ赤。
 
 | 変数 | 値 | 出どころ |
 |---|---|---|
-| `--bg` | #f2f2f7 | 画面の地（physics-screen.png で2番めに多い色。`systemGroupedBackground` と同じ値） |
-| `--surface` | #ffffff | 実験の図・グラフ・操作のカード |
-| `--ink` / `--muted` | #1c1c1e / #636366 | 化学と同じ iOS 標準に近い字の色（補足は地の上で 5.37:1） |
-| `--accent` | #e74c2c | アイコンの赤のグラデーションの明るい端 |
-| `--accent-fill` | #da251c | 講義の「次へ」ボタンの塗り（physics-ad.jpg。白い字と 4.93:1） |
-| `--accent-ink` | #c8231b | 地の上の字・線。同じ色相で濃くした値（地の上で 5.07:1、白の上で 5.66:1） |
-| `--accent-soft` | #fde8e5 | 薄い赤の地（仮。accent-ink の字と 4.81:1） |
-| `--accent-2` | #0088ff | 実験の「再生」ボタン・数値の青（physics-screen.png で最も多い色の付いた画素。iOS 26 の `systemBlue`） |
-| `--band-bg` | #970d18 → #bf2d22 → #e74c2c | アイコンの赤のグラデーション（左上・中央・右下の画素） |
-| `--pro` / `--pro-ink` | #cb30e0 / #a12ab8 | **仮**。化学マスターの Pro の紫をそのまま使った。物理の Pro の札の色をコードで確かめる |
+| `--bg` | #f2f2f7 | 画面の地（iOS の `systemGroupedBackground`） |
+| `--surface` | #ffffff | カード `Brand.cardSurface`（`Views/Title/TitleBrand.swift`） |
+| `--ink` / `--muted` | #1c1c1e / #636366 | アプリは iOS 標準の字の色。ページでは化学と同じ値（補足は地の上で 5.37:1） |
+| `--accent-fill` | #d9251b | 主ボタンの塗り `Brand.fill`・見出しの強調 `Brand.accent`（白い字と 4.96:1） |
+| `--accent-ink` | #9f1d15 | 濃い赤の字 `Brand.accentDeep` |
+| `--accent-soft` | #fdecea | 薄い赤の地 `Brand.accentSoft` |
+| `--accent` / `--accent-2` | #e84f2e | グラデーションの明るい端（`Brand.gradientColors` の3色め）。光の玉と線に使う |
+| `--band-bg` | #960d17 → #d9261c → #e84f2e | 帯・スプラッシュの面 `Brand.surface`（左上から右下） |
+| 見出しの強調 | #960d17 → #d9261c → #e84f2e | 同じグラデーション。共通の作りの accent-ink → accent-2 を上書き |
+| `--pro` / `--pro-ink` / `--pro-soft` | #c77a12 / #9a5c0a / #fbecd0 | Pro の札 `MockTag("Pro", tone: .warn)` の字と地（`DailySetText.tone(.review)`）。ページの字は白の上で読めるよう少し濃くした |
 | `--scr` | #f3f2f7 | 画面写真の上端の色 |
-| 見出しの強調 | #b3141c → #e74c2c | 共通の作りの accent-ink → accent-2 だと赤と青が混ざるので、赤だけのグラデーションに上書き |
 | 字 | システムの字（-apple-system・ヒラギノ角ゴ） | 画面は SF 標準 |
-| 角の丸み | カード 18px・ボタン 16px | 画面のカードは化学と同じくらい。「次へ」は角丸の四角、「再生」は丸に近い（コードで確かめる） |
+| 角の丸み | カード 16px・ボタン 13px | カードの角丸 16（`AnalysisView.swift` など）、主ボタン 13 |
 | 見出しの大きさ | clamp(34px,4.6vw,60px) | 見出し「公式の向こうで、／何が起きている？」が1行8字あるため、化学（6字）より小さくした |
 
-画面写真 apps/butsuri/img/ は紹介動画が無いので掲載用画像から切り出した。
-- lab.jpg：physics-screen.png の y84 から下（状態表示の帯を除く）600×1220 を 480×976 に縮小。
-- lecture.jpg：physics-ad.jpg の端末の画面 (87,302)–(513,1038) の 426×736。四隅の丸い欠けは、内側の色を外へ伸ばして埋めた。
+画面写真 apps/butsuri/img/
+- lab.jpg：掲載用画像 assets/physics-screen.png の y84 から下（状態表示の帯を除く）600×1220 を 480×976 に縮小。
+- lecture.jpg：assets/physics-ad.jpg の端末の画面 (87,302)–(513,1038) の 426×736。四隅の丸い欠けは、内側の色を外へ伸ばして埋めた。
+- question.jpg・mock.jpg：v2.6.0 をシミュレータ（iPhone 17e）で撮り、上の状態表示の帯（120px）を切って 480×976 にそろえた（2026-12-19）。撮影は開発用の起動キー（問題は `PREVIEW_SCREEN=quiz PREVIEW_QUESTIONS=1014`、模試は `PREVIEW_ROUTE=mock PREVIEW_MOCK=solving PREVIEW_INK=1`）で画面を直接開いた。
 
-問題演習と模試は画面写真が無いので `.more` のカードにした。Mac で撮って、ほかの機能と同じ電話の枠つきの形にする。
-黄色い点線（`.todo`）は確かめる値。仕上げで印を外す。
+ページの数字（全1,670問・171分野、実験室89本・アニメーション83本・立体19本、模試 全13回、Pro の中身と価格）は v2.6.0 のコードとデータで確かめた。2.7.0 は審査中で、通ると単元別演習が増える（ページは 2.6.0 に合わせた）。
 
 ### 生物マスター（apps/seibutsu/）— 下書き（2026-12-19、Mac での確かめ前）
 
