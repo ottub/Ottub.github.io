@@ -97,7 +97,8 @@
 }
 @keyframes draw{to{stroke-dashoffset:0}}
 /* A〜C 試してみる（案）：ページの上で単語カード・1問・偏差値の目安を試せる */
-.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
 .try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
 .try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
 .try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
@@ -169,25 +170,7 @@
 .q-exp{font-size:13px;line-height:1.75;color:var(--ink);margin:0 0 12px!important}
 .q-again{min-height:40px;padding:0 18px;font-size:13px}
 .qpaper [hidden]{display:none!important}
-.dev-scale span{white-space:nowrap}
 @media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.qp-box{padding:10px 8px}.qp-box table{font-size:11.5px}.qp-box th,.qp-box td{padding:3px 4px}}
-/* C 参考偏差値の目安（案）：アプリと同じ式（2026年度本試験の平均点と標準偏差）で点数を換算する */
-.dev{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px}
-.dev-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg-2);border-radius:999px;padding:4px;margin-bottom:16px}
-.dev-tabs button{min-height:40px;border:0;border-radius:999px;background:none;font:700 13px var(--font);color:var(--muted);cursor:pointer}
-.dev-tabs [aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
-.dev-row{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
-.dev-row input{flex:1;accent-color:var(--accent-fill);height:32px}
-.dev-pt{font:700 22px/1 var(--font);min-width:3.6em;text-align:right}
-.dev-pt small{font-size:12px;margin-left:2px}
-.dev-out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 30px;margin-top:14px;text-align:center}
-.dev-k{font-size:12px;font-weight:700;color:var(--muted);margin:0}
-.dev-v{font:var(--head-weight) 56px/1.1 var(--font-head);color:var(--accent-ink);margin:2px 0 14px;font-variant-numeric:tabular-nums}
-.dev-scale{position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--bg-2),var(--accent-soft) 50%,var(--accent-fill));margin:0 8px}
-.dev-scale i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px #0004;translate:-50% -50%;left:var(--x,50%);transition:left .2s}
-.dev-scale span,.dev-scale b{position:absolute;top:12px;translate:-50% 0;font-size:11px;color:var(--muted);font-weight:500}
-.dev-scale b{top:-22px;font-weight:700;color:var(--ink)}
-.dev-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:12px 2px 0}
 /* D 触れる流れる帯（案）：帯の語を押すと止まり、アプリに入っている例文と訳が出る */
 .marquee{position:relative}
 .marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
@@ -404,17 +387,6 @@
      <div class="q-res" lang="ja" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">教室に行けなくなったときの行動を問う設問です。表の後の段落に "let us know by 17:00 on the day before and we will transfer you to another class" とあり、前日の17時までに連絡すれば別の教室に移してもらえます。これを述べた②が正解です。</p><button type="button" class="button soft q-again">もう一度</button></div>
     </div>
    </div>
-   <div class="try-block rv" style="--d:.16s">
-    <p class="try-label">C　参考偏差値の目安</p>
-    <h3>点数から、<wbr><em>位置</em>をつかむ。</h3>
-    <p class="try-txt">100点満点の点数を動かすと、<wbr>アプリと同じ計算で<wbr>参考偏差値が出ます。</p>
-    <div class="dev" id="dev">
-     <div class="dev-tabs" role="radiogroup" aria-label="科目"><button type="button" role="radio" aria-checked="true" data-m="62.81" data-s="23.72">リーディング</button><button type="button" role="radio" aria-checked="false" data-m="54.65" data-s="18.40">リスニング</button></div>
-     <label class="dev-row"><span>点数</span><input type="range" min="0" max="100" step="1" value="70" aria-label="点数"><output class="dev-pt">70<small>点</small></output></label>
-     <div class="dev-out"><p class="dev-k">参考偏差値</p><p class="dev-v">53</p><div class="dev-scale" aria-hidden="true"><i></i><span style="left:0">30</span><span style="left:33.3%">40</span><span style="left:66.6%">60</span><span style="left:100%">70</span><b class="dev-mean" style="left:50%">平均</b></div></div>
-     <p class="dev-note">2026年度の共通テスト本試験の平均点と標準偏差で換算した目安です。<wbr>アプリでは、通し模試を時間内に初めて解いた回にだけ出ます。</p>
-    </div>
-   </div>
   </div>
  </div>
 </section>
@@ -556,17 +528,6 @@
    res.hidden=false;
   }));
   res.querySelector('.q-again').addEventListener('click',()=>{qo.classList.remove('done');qo.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;qo.querySelector('.q-opt').focus()});
- }
- // C 参考偏差値の目安（案）：50＋10×（点数−平均点）÷標準偏差 を整数に丸める（アプリの ReferenceDeviationRecords と同じ）
- const dev=document.getElementById('dev');
- if(dev){
-  const r=dev.querySelector('input'),pt=dev.querySelector('.dev-pt'),v=dev.querySelector('.dev-v'),sc=dev.querySelector('.dev-scale');
-  let m=62.81,sd=23.72;
-  const upd=()=>{const p=+r.value,d=Math.round(50+10*(p-m)/sd);
-   pt.innerHTML=p+'<small>点</small>';v.textContent=d;sc.style.setProperty('--x',Math.min(100,Math.max(0,(d-30)/40*100))+'%')};
-  dev.querySelectorAll('.dev-tabs button').forEach(b=>b.addEventListener('click',()=>{
-   dev.querySelectorAll('.dev-tabs button').forEach(x=>x.setAttribute('aria-checked',x===b));m=+b.dataset.m;sd=+b.dataset.s;upd()}));
-  r.addEventListener('input',upd);upd();
  }
  // D 触れる流れる帯（案）：語を押すと帯が止まり、その語の例文と訳を出す
  const mq=document.querySelector('.marquee');
