@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1129">
+<title>数極 — 解く。競う。数学を、極める。｜i want</title>
+<meta name="description" content="数極（すうごく）は、高校数学を講義・単元演習・共通テスト対策・学年別ランキング「極位戦」で学べるiPhone・iPadアプリです。分数や√も教科書どおりの形で入力できます。無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/sugoku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="数極 — 解く。競う。数学を、極める。">
+<meta property="og:description" content="高校数学を、講義・単元演習・共通テスト対策と、学年別ランキング「極位戦」で。">
+<meta property="og:url" content="https://ottub.github.io/apps/sugoku/">
+<meta property="og:image" content="https://ottub.github.io/assets/sugoku-intro-poster.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* 数極の見た目（出どころは apps/README.md）。夜の紺の地にミントの線、四隅の鉤（かぎ）の枠 */
+:root{
+  color-scheme:dark;
+  --bg:#0a1129;--bg-2:#060c1e;--surface:#121b39;--ink:#e7edf8;--muted:#a3aec8;--line:#243056;
+  --accent:#32e2c6;--accent-ink:#32e2c6;--accent-fill:#32e2c6;--on-accent:#04201c;--accent-soft:#12383a;
+  --accent-2:#2a8cff;
+  --pro:#f5b942;--pro-ink:#f5b942;--pro-soft:#2a2414;
+  --hero-bg:radial-gradient(90% 70% at 80% 10%,#12284a 0%,#0a1129 60%);
+  --band-bg:radial-gradient(80% 120% at 50% 0%,#11344a,#060c1e 70%);
+  --scr:#050a1e;
+  --radius:16px;--radius-sm:12px;--radius-btn:14px;--radius-tile:10px;--radius-chip:12px;--radius-video:26px;
+  --icon-shadow:0 0 0 1px #32e2c633,0 10px 30px #32e2c633;--on-tile:#04201c;
+  --shadow:0 0 0 1px #243056,0 10px 30px #00000059;
+  --phone:#04060f;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+.brand{filter:brightness(1.15)}
+/* 画面の四隅の鉤（アプリと紹介動画の枠） */
+.hero:before,.hero:after,.download .wrap:before,.download .wrap:after{content:'';position:absolute;width:44px;height:44px;border:2px solid var(--accent);opacity:.8;pointer-events:none}
+.hero:before{left:clamp(10px,2.4vw,28px);top:clamp(10px,2.4vw,28px);border-right:0;border-bottom:0}
+.hero:after{right:clamp(10px,2.4vw,28px);bottom:clamp(10px,2.4vw,28px);border-left:0;border-top:0}
+.download .wrap:before{left:14px;top:14px;border-right:0;border-bottom:0;width:30px;height:30px}
+.download .wrap:after{right:14px;bottom:14px;border-left:0;border-top:0;width:30px;height:30px}
+.mono{font:600 11px/1 var(--mono);letter-spacing:.32em;color:var(--muted);margin-top:22px}
+.mono b{color:var(--accent);font-weight:600}
+.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent);text-shadow:0 0 24px #32e2c659}
+.phone{box-shadow:0 0 0 1.5px #32e2c680,0 0 26px #32e2c626,0 30px 60px -12px #000000a6}
+.group h3 i{box-shadow:0 0 16px #32e2c640}
+.pro{color:#1f1606}
+.group.is-pro h3 i{background:var(--pro)}
+.button{box-shadow:0 0 0 1px #32e2c6,0 8px 24px #32e2c640}
+.button.soft{box-shadow:0 0 0 1px var(--line)}
+.download:before{background:radial-gradient(closest-side,#32e2c626,transparent)}
+.feature .num{-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 55%,var(--bg))}
+/* 機能の続き（画面写真のない2つ） */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
+.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
+.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
+.more h3 em{font-style:normal;color:var(--accent)}
+.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
+.badge-new{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:5px 9px;margin-left:8px;vertical-align:2px}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1160px}
+/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
+.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
+@media(max-width:980px){.plans.three{grid-template-columns:minmax(0,1fr);max-width:620px}}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/sugoku-icon.png" alt="" width="26" height="26">数極</a>
+ <nav aria-label="このページの中">
+  <a href="#cando" data-secs="#cando,#film">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料とプラン</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/sugoku-icon.png" alt="数極のアプリアイコン" width="72" height="72">
+    <div><strong>数極<small style="font-size:13px;font-weight:600;color:var(--muted);margin-left:8px">すうごく</small></strong><span>高校数学 / 数学I・A・II・B・C・III</span></div>
+   </div>
+   <h1><span class="l">解く。競う。</span><span class="l">数学を、<em>極める</em>。</span></h1>
+   <p class="lead">高校数学を、<wbr>講義と単元演習と<wbr>共通テスト対策で。<wbr>分数も√もΣも、<wbr>教科書どおりの形で<wbr>答えを入れます。<wbr>毎日の腕試しは、<wbr>学年別ランキング<wbr>「極位戦」で。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#film">21秒の紹介動画</a>
+   </div>
+   <p class="hero-note"><span>無料で始められる</span><span>数学I〜III・A〜C</span><span>iPhone・iPad</span></p>
+   <p class="mono" aria-hidden="true">SUGOKU <b>//</b> MATH MASTERY</p>
+  </div>
+  <div class="hero-stage rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span>
+   <div class="phone p1"><div class="scr"><img src="img/figure.jpg" alt="図形の問題の画面。三角形ABCの図を見て辺bの長さを答える" width="427" height="834"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/kyokuisen.jpg" alt="極位戦の画面。残り時間とレートが表示され、等比数列の問題を解いている" width="427" height="834"></div></div>
+   <div class="chip c1" aria-hidden="true">極位戦・レート<b><em>1,487</em></b></div>
+   <div class="chip c2" aria-hidden="true">講義<b><span class="todo">115</span></b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b><span class="todo">115</span><small>講</small></b><span>代数・幾何・<wbr>解析・統計</span></div>
+  <div><b>3<small>段階</small></b><span>易しい・普通・<wbr>難しい</span></div>
+  <div><b><span class="todo">7</span><small>回</small></b><span>共通テストの<wbr>通し模試</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">学んで、解いて、<br>競って、ふり返る。</h2>
+   <p class="sec-lead">定期テストから<wbr>共通テストまで、<wbr>高校数学の<wbr>毎日の勉強を<wbr>ひとつのアプリで。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>学ぶ</h3><p>最初から順に、<wbr>図を動かして分かる。</p><ul>
+    <li>講義 <span class="todo">115</span>講<small>代数・幾何・解析・統計の4分野</small></li>
+    <li>動く図と立体の図<small>線や点が順に現れ、<wbr>立体は指で回せる</small></li>
+    <li>例題と理解度チェック<small>読み終えたら<wbr>その単元の問題へ</small></li>
+    <li>学習プリントのQRコード<small>カメラで読むと<wbr>対応する講義が開く</small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>解く</h3><p>基礎から<wbr>入試レベルまで。</p><ul>
+    <li>単元演習<small>数学I・A・II・B・C・IIIの<wbr>幅広い単元</small></li>
+    <li>3段階の難しさ<small>易しい・普通・難しい</small></li>
+    <li>見たままの形で入力<small>分数・√・Σも<wbr>教科書どおり</small></li>
+    <li>図形は図に明記<small>頂点・角・辺の長さを<wbr>図に書き込み</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></i>共通テスト対策</h3><p>本番と同じ紙面で。</p><ul>
+    <li>単元別の冊子<small>数学<span class="todo">15</span>分野。<wbr>各分野の1冊目は無料</small></li>
+    <li>通し模試 第1〜<span class="todo">7</span>回<small>数学I・A／数学II・B・C</small></li>
+    <li>冊子にペンで書き込み<small>マークで答えて採点</small></li>
+    <li>答案の自動保存<small>開き直しても<wbr>続きから解ける</small></li></ul></div>
+   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></i>競う・続ける</h3><p>毎日の腕試しと<wbr>苦手の克服。</p><ul>
+    <li>極位戦<small>1日1回・制限時間つきの<wbr>10問</small></li>
+    <li>学年別ランキング<small>3年生は文系・理系別</small></li>
+    <li>今日の復習と克服中の単元<small>間違えた問題を<wbr>日をあけて出し直す</small></li>
+    <li>スキンと極みパス<small>画面と曲を着せ替える</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="film" class="film">
+ <div class="film-inner">
+  <div class="rv">
+   <p class="label">紹介動画</p>
+   <h2 class="sec-title">21秒で<br>ひととおり。</h2>
+   <p class="sec-lead">アプリの実際の画面で、<wbr>数極の4つの<wbr>特長を順に見られます。<wbr>音声つきです。</p>
+   <ol><li>数式は、教科書どおり</li><li>図形は、図で解く</li><li>ランキングは学年別</li><li>毎日、極位戦で腕試し</li></ol>
+  </div>
+  <video class="rv" style="--d:.1s" src="../../assets/sugoku-intro.mp4" poster="../../assets/sugoku-intro-poster.jpg" controls playsinline preload="none" aria-label="数極の紹介動画"></video>
+ </div>
+</section>
+
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>数極。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/input.jpg" alt="Σを使った和の問題の画面。分数の形の解答マスに、符号と数字を入れて答える。下にテンキーがある。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">入力</p>
+   <h3>数式は、<wbr><em>教科書どおり</em>。</h3>
+   <p class="txt">答えは整数だけでなく、<wbr>分数や√、符号も<wbr>そのままの形で入れます。<wbr>解答マスが答えの形を<wbr>示すので、<wbr>式の書き方も<wbr>自然に身につきます。</p>
+   <ul class="points"><li>分数・√・Σも<wbr>見たままの形で</li><li>テンキーは<wbr>隠して問題を広く見られる</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/figure.jpg" alt="三角形の問題の画面。A=30°、B=90°、a=5の三角形ABCの図があり、辺bの長さを答える。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">02</p>
+   <p class="label">図形</p>
+   <h3>図形は、<wbr><em>図</em>で解く。</h3>
+   <p class="txt">図形の問題には、<wbr>頂点・角・辺の長さを<wbr>書き込んだ図が付きます。<wbr>関数の問題では、<wbr>切片や頂点などの<wbr>代表の点も図に示します。</p>
+   <ul class="points"><li>角度と辺の長さを<wbr>図に明記</li><li>易しい・普通・難しいの<wbr>3段階から選べる</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/ranking.jpg" alt="極位戦ランキングの画面。高校1年生のタブで、自分のレートと順位、上位の人のレートが並んでいる。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">ランキング</p>
+   <h3>ランキングは<wbr><em>学年別</em>。</h3>
+   <p class="txt">極位戦の成績は<wbr>学年ごとのランキングに<wbr>なります。<wbr>3年生は文系と理系に<wbr>分かれるので、<wbr>同じ範囲を学ぶ人と<wbr>競えます。</p>
+   <ul class="points"><li>レートと称号で<wbr>力の伸びが見える</li><li>表示されるのは<wbr>ニックネームとレートだけ</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/kyokuisen.jpg" alt="極位戦の画面。残り55秒のタイマーとレート1,487が表示され、等比数列の和を答える問題を解いている。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">極位戦</p>
+   <h3>毎日、<wbr><em>極位戦</em>で腕試し。</h3>
+   <p class="txt">極位戦は<wbr>1日1回の挑戦です。<wbr>制限時間の中で<wbr>10問を解き、<wbr>結果でレートが<wbr>上がり下がりします。<wbr>短い時間で、<wbr>毎日の習慣にできます。</p>
+   <ul class="points"><li>挑戦は1日1回、<wbr>制限時間つき</li><li>出題は自分の学年の範囲から</li></ul>
+  </div>
+ </article>
+  </div>
+  <div class="more">
+   <article class="rv">
+    <p class="label">講義<span class="badge-new">NEW</span></p>
+    <h3>最初から順に、<wbr><em>講義</em>で学ぶ。</h3>
+    <p class="txt">代数・幾何・解析・統計の<wbr><span class="todo">115</span>の講義で、<wbr>高校数学を最初から<wbr>学べます。<wbr>ボタンを押すと<wbr>線や点が現れる図や、<wbr>指で回せる立体の図を見ながら、<wbr>例題と理解度チェックで<wbr>確かめて進みます。<wbr>多くの講義は、<wbr>読み終えたら<wbr>そのまま単元の問題へ。</p>
+    <ul class="points"><li>講義はキーワードで探せて、<wbr>文字の大きさも変えられる</li><li>もとになった教科書4冊のPDFも<wbr>読める <span class="pro">プラン</span></li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">共通テスト対策</p>
+    <h3>本番の紙面で、<wbr><em>通し模試</em>まで。</h3>
+    <p class="txt">単元別の冊子と<wbr>通し模試を、<wbr>本番に近い紙面で解きます。<wbr>冊子にはペンで書き込めて、<wbr>答えはマークして採点。<wbr>成績からは<wbr>大問・小問ごとの得点や<wbr>点数の推移が見られます。</p>
+    <ul class="points"><li>通し模試は第1〜<span class="todo">7</span>回<wbr>（数学I・A／数学II・B・C）</li><li>共通テストで落とした小問を<wbr>一覧で見直せる</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料とプラン</p>
+   <h2 class="sec-title">講義と演習は、<wbr>無料で。</h2>
+   <p class="sec-lead">講義・単元演習・極位戦は<wbr>無料で使えます。<wbr>教科書のPDFや<wbr>共通テストの冊子を<wbr>まとめて使いたい人には、<wbr>2つのプランがあります。</p>
+  </div>
+  <div class="plans three">
+   <div class="plan rv">
+    <p class="tag">無料</p>
+    <p class="price">0円</p>
+    <p class="desc">広告あり</p>
+    <ul>
+     <li>講義 <span class="todo">115</span>講</li>
+     <li>単元演習<small>易しい・普通・難しいの3段階</small></li>
+     <li>極位戦と学年別ランキング</li>
+     <li>復習<small>最近間違えた問題・今日の復習・克服中の単元</small></li>
+     <li>共通テストの冊子<small>各分野の1冊目は無料。ほかの冊子は動画広告を見ると1冊ごとに7日間読める</small></li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.08s">
+    <p class="tag">プレミアム</p>
+    <p class="price"><span class="todo">◯◯円</span><small class="todo">／月</small></p>
+    <p class="desc">はじめての購読は1週間の無料お試しつき</p>
+    <ul>
+     <li>教科書4冊のPDF<small>代数・幾何・解析・統計。保存と共有もできる</small></li>
+     <li><span class="todo">広告なし</span></li>
+     <li><span class="todo">（ほかの中身をアプリで確かめて足す）</span></li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.16s">
+    <p class="tag">共通テスト対策プラン</p>
+    <p class="price"><span class="todo">◯◯円</span><small class="todo">／月</small></p>
+    <p class="desc">はじめての購読は1週間の無料お試しつき</p>
+    <ul>
+     <li>教科書4冊のPDF</li>
+     <li><span class="todo">共通テストの冊子すべて</span></li>
+     <li><span class="todo">通し模試 第1〜7回</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">プランは自動で更新されます。価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/sugoku-icon.png" alt="" width="112" height="112">
+  <h2><span class="nw">解く。競う。</span><span class="nw">数学を、極める。</span></h2>
+  <p class="sub">数極（すうごく）<br>高校数学 / 数学I・A・II・B・C・III</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・アプリ内課金あり</li>
+   <li>iPhone・iPad</li>
+   <li class="todo">iOS 26以降</li>
+   <li>v2.6.0</li>
+  </ul>
+  <div class="related">
+   <a href="../../sugoku-print/">数学の学習プリント</a>
+   <a href="https://ottub.github.io/sugoku/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/sugoku/privacy-policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../sugoku-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面は<wbr>実際のアプリのものです。アップデートで<wbr>表示や収録内容が<wbr>変わることがあります。Apple、App Store、iPhone、iPad は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
