@@ -113,7 +113,8 @@
 .wc-tags{display:flex;gap:6px;margin:0 0 6px}
 .wc-tags span{font-size:11px;font-weight:700;background:var(--bg-2);border-radius:999px;padding:3px 9px;color:var(--muted)}
 .wc-tags span:empty{display:none}
-.wc-word{font:700 clamp(30px,4vw,36px)/1.2 Georgia,'Times New Roman',serif;margin:2px 0 12px;padding-bottom:6px;background:linear-gradient(var(--accent-fill),var(--accent-fill)) left bottom/44px 3px no-repeat}
+.wcard{container-type:inline-size}
+.wc-word{font:700 min(36px,9.5cqw)/1.2 Georgia,'Times New Roman',serif;overflow-wrap:normal;word-break:normal;margin:2px 0 12px;padding-bottom:6px;background:linear-gradient(var(--accent-fill),var(--accent-fill)) left bottom/44px 3px no-repeat}
 .wc-flap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:repeating-linear-gradient(135deg,#f8e3df 0 6px,#fbeeeb 6px 12px);border-left:4px solid var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:13px}
 .wc-flap .wc-v{display:none;color:var(--ink);font-size:15px}
 .wc-flap .wc-hint{margin-left:auto;font-size:12px}
@@ -140,6 +141,34 @@
 .wc-say svg{width:20px;height:20px}
 .wc-say.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
 .wc-say-note{font-size:11px;color:var(--muted);margin:0 2px}
+/* B 本番形式の1問（案）：アプリのリーディング第1問の演習（第1問 セット2）の問2を、紙面の形で読んでマークする */
+.qpaper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 'Times New Roman',Times,Georgia,serif;color:#1b1e24}
+.qpaper p{margin:0 0 10px}
+.qp-lead{font-size:13.5px}
+.qp-box{border:1px solid #1b1e24;padding:12px 14px;margin:0 0 14px;font-size:13px}
+.qp-title{text-align:center;font-weight:700;font-size:15px}
+.qp-title small{display:block;font-weight:400;font-style:italic;font-size:12.5px}
+.qp-tw{overflow-x:auto;margin:0 0 10px}
+.qp-box table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.4}
+.qp-box th,.qp-box td{border:1px solid #1b1e2466;padding:4px 6px;text-align:left;vertical-align:top}
+.qp-box th{font-weight:700;background:#f4f2ec}
+.qp-addr{font-size:12.5px;margin:0!important}
+.qp-stem{font-size:14px}
+.qp-stem b{font-family:var(--font-head);margin-right:6px}
+.q-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.q-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 8px;border-radius:8px;font-size:13.5px}
+.q-opt:hover{background:var(--bg)}
+.q-opt:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px}
+.q-ov{flex-shrink:0;display:grid;place-items:center;width:22px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:700 13px/1 var(--font);transition:background .25s,color .25s}
+.q-opt.picked .q-ov{background:#1b1e24;border-color:#1b1e24;color:#1b1e24}
+.q-opt.right .q-tx{background:#e6f2e8;box-shadow:0 0 0 4px #e6f2e8;border-radius:2px}
+.q-opts.done .q-opt{cursor:default}
+.q-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg-2);font-family:var(--font)}
+.q-judge{font:var(--head-weight) 18px/1.4 var(--font-head)!important;margin:0 0 6px!important}
+.q-judge.ok{color:#245f33}.q-judge.ng{color:var(--accent-ink)}
+.q-exp{font-size:13px;line-height:1.75;color:var(--ink);margin:0 0 12px!important}
+.q-again{min-height:40px;padding:0 18px;font-size:13px}
+.qpaper [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -318,6 +347,29 @@
      <div class="wc-end" hidden><p class="wc-score"></p><p class="wc-sub">アプリには、<wbr>英単語5,047語と<wbr>イディオム390件が入っています。<wbr>答えやヒントを見た語は、<wbr>翌日以降にもう一度出ます。</p><button type="button" class="button soft wc-again">もう一度</button></div>
     </div>
    </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">B　本番形式の1問</p>
+    <h3>紙面を読んで、<wbr><em>マーク</em>する。</h3>
+    <p class="try-txt">リーディング第1問の<wbr>演習から1問です。<wbr>英文を読んで、<wbr>答えの番号を押してください。</p>
+    <div class="qpaper">
+     <p class="qp-lead">You are studying in Canada and want to learn to cook. You find this page on the website of a community center near your house.</p>
+     <div class="qp-box">
+      <p class="qp-title">Maple Street Community Kitchen<small>Cooking classes — autumn term</small></p>
+      <p>Our kitchen is open to everyone over 15, and no previous experience is required. Each class lasts two hours, and you take home the food you make. All ingredients are included in the price, but please bring a container to carry your food.</p>
+      <div class="qp-tw"><table><thead><tr><th>Class</th><th>Day and time</th><th>Price</th><th>How the class works</th></tr></thead><tbody>
+       <tr><td>Simple bread</td><td>Monday 18:00</td><td>$18</td><td>Watch the cook, then bake your own loaf.</td></tr>
+       <tr><td>Soup and salad</td><td>Wednesday 18:30</td><td>$15</td><td>The cook makes one bowl, then you make yours.</td></tr>
+       <tr><td>Noodles</td><td>Thursday 18:00</td><td>$22</td><td>A short demonstration, then it is your turn.</td></tr>
+       <tr><td>Family desserts</td><td>Saturday 14:00</td><td>$20</td><td>Copy the cook step by step at your table.</td></tr>
+      </tbody></table></div>
+      <p>Places are limited, so please book online at least three days in advance. If you cannot attend, let us know by 17:00 on the day before and we will transfer you to another class. After that, no refund is possible. Members of the community center receive a $3 discount on every class. Please wear comfortable clothes and, for safety, tie back long hair.</p>
+      <p class="qp-addr">Maple Street Community Kitchen, 5 Maple Street. Bus 21 stops directly outside.</p>
+     </div>
+     <p class="qp-stem"><b>問</b> What should you do if you find that you cannot attend your class?</p>
+     <ul class="q-opts" id="qopts" data-ans="2"><li><button type="button" class="q-opt" data-v="1"><span class="q-ov">1</span><span class="q-tx">Ask the cook to send you the recipe</span></button></li><li><button type="button" class="q-opt" data-v="2"><span class="q-ov">2</span><span class="q-tx">Contact the kitchen before 5 p.m. on the previous day</span></button></li><li><button type="button" class="q-opt" data-v="3"><span class="q-ov">3</span><span class="q-tx">Send a friend to the class instead of you</span></button></li><li><button type="button" class="q-opt" data-v="4"><span class="q-ov">4</span><span class="q-tx">Book a different class three days later</span></button></li></ul>
+     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">教室に行けなくなったときの行動を問う設問です。表の後の段落に "let us know by 17:00 on the day before and we will transfer you to another class" とあり、前日の17時までに連絡すれば別の教室に移してもらえます。これを述べた②が正解です。</p><button type="button" class="button soft q-again">もう一度</button></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
@@ -447,6 +499,18 @@
   const say=wc.querySelector('.wc-say');say.hidden=false;wc.querySelector('.wc-say-note').hidden=false;
   say.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(wc.querySelector('.wc-word').textContent);u.lang='en-US';u.rate=.9;
    say.classList.add('on');u.onend=u.onerror=()=>say.classList.remove('on');speechSynthesis.speak(u)});
+ }
+ // B 本番形式の1問（案）：番号を押すとマークを塗り、正誤と、アプリの解説の要約を出す
+ const qo=document.getElementById('qopts');
+ if(qo){
+  const res=qo.parentElement.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qo.dataset.ans,nums='①②③④';
+  qo.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
+   if(qo.classList.contains('done'))return;qo.classList.add('done');b.classList.add('picked');
+   qo.querySelector(`[data-v="${ans}"]`).classList.add('right');
+   const ok=b.dataset.v===ans;j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解は'+nums[ans-1]+'です。';
+   res.hidden=false;
+  }));
+  res.querySelector('.q-again').addEventListener('click',()=>{qo.classList.remove('done');qo.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;qo.querySelector('.q-opt').focus()});
  }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){
