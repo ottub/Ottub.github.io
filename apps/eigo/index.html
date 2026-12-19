@@ -186,6 +186,10 @@
 .mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:var(--muted);cursor:pointer}
 .marquee .mq-pop[hidden]{display:none}
 .marquee{overflow-x:clip;overflow-y:visible}
+.marquee .mq-pop{position:fixed}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.wc-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -354,7 +358,7 @@
      <div class="wc-top"><span class="wc-n">1 / 5</span><span class="wc-bar"><i></i></span></div>
      <div class="wc-body">
       <p class="wc-tags"><span class="wc-lv"></span><span class="wc-pos"></span></p>
-      <div class="wc-head"><p class="wc-word"></p><button type="button" class="wc-say" hidden aria-label="発音を聞く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+      <div class="wc-head"><p class="wc-word" aria-live="polite"></p><button type="button" class="wc-say" hidden aria-label="発音を聞く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
       <button type="button" class="wc-flap" data-k="m"><span class="wc-k">意味</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
       <p class="wc-ex"></p>
       <button type="button" class="wc-flap" data-k="ja"><span class="wc-k">例文の訳</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
@@ -508,12 +512,13 @@
    $('.wc-score').innerHTML='5語のうち、<wbr>「知ってる」は<b>'+known+'</b>語';
    $('.wc-body').hidden=true;$('.wc-btns').hidden=true;$('.wc-top').hidden=true;$('.wc-end').hidden=false;$('.wc-again').focus();
   }));
-  $('.wc-again').addEventListener('click',()=>{i=0;known=0;$('.wc-body').hidden=false;$('.wc-btns').hidden=false;$('.wc-top').hidden=false;$('.wc-end').hidden=true;show()});
+  $('.wc-again').addEventListener('click',()=>{i=0;known=0;$('.wc-body').hidden=false;$('.wc-btns').hidden=false;$('.wc-top').hidden=false;$('.wc-end').hidden=true;show();wc.querySelector('.wc-flap').focus()});
   show();
  }
  // E 発音を聞く：ブラウザの読み上げで、いま出ている語を英語で読む
  if(wc&&'speechSynthesis' in window){
   const say=wc.querySelector('.wc-say');say.hidden=false;wc.querySelector('.wc-say-note').hidden=false;
+  wc.querySelectorAll('.wc-btns button,.wc-again').forEach(b=>b.addEventListener('click',()=>speechSynthesis.cancel()));
   say.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(wc.querySelector('.wc-word').textContent);u.lang='en-US';u.rate=.9;
    say.classList.add('on');u.onend=u.onerror=()=>say.classList.remove('on');speechSynthesis.speak(u)});
  }
@@ -533,6 +538,10 @@
  const mq=document.querySelector('.marquee');
  if(mq){
   const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
   const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
   mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
@@ -540,12 +549,14 @@
    const w=b.querySelector('b').textContent,en=b.dataset.en,re=new RegExp('('+w.split(' ').map(x=>x.slice(0,Math.max(4,x.length-1))+'\\w*').join(' ')+')','i');
    pop.querySelector('.mq-w').textContent=w+'　'+b.querySelector('span').textContent;
    pop.querySelector('.mq-en').innerHTML=esc(en).replace(re,'<u>$1</u>');pop.querySelector('.mq-ja').textContent=b.dataset.ja;pop.hidden=false;
-   const r=b.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=(x-mr.left)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px');
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
   }));
-  pop.querySelector('.mq-x').addEventListener('click',close);
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
   document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();b&&b.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
  }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){

@@ -132,6 +132,10 @@
 .q-exp{font-size:13.5px;line-height:1.8;margin:0 0 12px!important}
 .qpaper [hidden]{display:none!important}
 @media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}}
+.marquee .mq-pop{position:fixed}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.wc-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -321,7 +325,7 @@
      <div class="wc-top"><span class="wc-n">1 / 5</span><span class="wc-bar"><i></i></span></div>
      <div class="wc-body">
       <p class="wc-tags"><span class="wc-pos"></span></p>
-      <p class="wc-word"></p>
+      <p class="wc-word" aria-live="polite"></p>
       <button type="button" class="wc-flap" data-k="m"><span class="wc-k">化学式</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
       <button type="button" class="wc-flap" data-k="sub"><span class="wc-k">性質</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
      </div>
@@ -440,7 +444,7 @@
    if(i<cards.length){show();return}
    $('.wc-score').innerHTML=cards.length+'つのうち、<wbr>「知ってる」は<b>'+known+'</b>つ';part(true);$('.wc-again').focus();
   }));
-  $('.wc-again').addEventListener('click',()=>{i=0;known=0;part(false);show()});
+  $('.wc-again').addEventListener('click',()=>{i=0;known=0;part(false);show();wc.querySelector('.wc-flap').focus()});
   show();
  }
  // 1問：番号を押すとマークを塗り、正誤と、アプリの解説を出す
@@ -459,17 +463,23 @@
  const mq=document.querySelector('.marquee');
  if(mq){
   const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
   const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
   mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
    e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
    pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
    pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
-   const r=b.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=(x-mr.left)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px');
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
   }));
-  pop.querySelector('.mq-x').addEventListener('click',close);
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
   document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();b&&b.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
  }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){
