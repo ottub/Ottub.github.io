@@ -61,6 +61,84 @@
  .js .will-draw.is-seen .mk-fill{animation:draw 1.1s cubic-bezier(.4,.1,.3,1) .5s forwards}
 }
 @keyframes draw{to{stroke-dashoffset:0}}
+/* 流れる帯：アプリに入っていることばが横に流れ、押すと止まって説明が出る（英語のページと同じ作り） */
+.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-fill);margin-left:44px}
+.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 70s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1b1e24;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
+.mq-m{font-size:14px;line-height:1.7;margin:0}
+.mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
+.mq-ja{font-size:12.5px;color:#5b616e;margin:0}
+.mq-en:empty,.mq-ja:empty{display:none}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:#5b616e;cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+/* 試してみる：アプリに入っている用語と問題を、ページの上でめくり・解ける */
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
+.try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
+.try-block h3 em{font-style:normal;color:var(--accent-ink)}
+.try-txt{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+.wcard [hidden]{display:none!important}
+.wcard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;container-type:inline-size}
+.wc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wc-n{font:700 12px/1 var(--font);background:var(--ink);color:var(--bg);border-radius:999px;padding:5px 10px}
+.wc-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.wc-bar i{display:block;height:100%;width:20%;background:var(--accent-fill);transition:width .3s}
+.wc-body{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wc-tags{display:flex;gap:6px;margin:0 0 6px}
+.wc-tags span{font-size:11px;font-weight:700;background:var(--bg-2);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.wc-tags span:empty{display:none}
+.wc-word{font:var(--head-weight) min(32px,9cqw)/1.3 var(--font-head);margin:2px 0 12px;padding-bottom:6px;background:linear-gradient(var(--accent-fill),var(--accent-fill)) left bottom/44px 3px no-repeat}
+.wc-flap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 85%,#fff) 0 6px,var(--accent-soft) 6px 12px);border-left:4px solid var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:13px}
+.wc-flap .wc-v{min-width:0;display:none;color:var(--ink);font-size:14.5px;font-weight:500;line-height:1.7}
+.wc-flap .wc-hint{margin-left:auto;font-size:12px}
+.wc-flap.open{background:var(--bg-2);border-left-color:transparent;cursor:default;flex-direction:column;align-items:flex-start;gap:2px}
+.wc-flap.open .wc-k{font-size:11px;color:var(--muted)}
+.wc-flap.open .wc-v{display:block}
+.wc-flap.open .wc-hint{display:none}
+.wc-flap:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.wc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wc-btns button{min-height:56px;border-radius:12px;font:700 12px/1.3 var(--font);cursor:pointer;border:1.5px solid}
+.wc-btns [data-a=no]{background:#fbe6e4;border-color:#d26b62;color:#9b241e}
+.wc-btns [data-a=maybe]{background:#fbf0dc;border-color:#c79a45;color:#7a5410}
+.wc-btns [data-a=yes]{background:#e6f2e8;border-color:#5d9b6a;color:#245f33}
+.wc-end{text-align:center;padding:18px 6px 6px}
+.wc-score{font:var(--head-weight) 21px/1.5 var(--font-head);margin:0 0 8px}
+.wc-score b{color:var(--accent-ink);font-size:32px}
+.wc-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.wc-again,.q-again{min-height:44px;padding:0 22px;font-size:14px}
+.qpaper{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;color:var(--ink)}
+.qpaper p{margin:0 0 10px}
+.qp-box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--bg)}
+.qp-stem{font-weight:600}
+.q-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.q-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 8px;border-radius:8px;font-size:14.5px;line-height:1.6}
+.q-opt:hover{background:var(--bg)}
+.q-opt:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px}
+.q-ov{flex-shrink:0;display:grid;place-items:center;width:22px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:700 13px/1 var(--font);transition:background .25s,color .25s}
+.q-opt.picked .q-ov{background:var(--ink);border-color:var(--ink);color:var(--ink)}
+.q-opt.right .q-tx{background:#e6f2e8;color:#1b1e24;box-shadow:0 0 0 4px #e6f2e8;border-radius:2px}
+.q-opts.done .q-opt{cursor:default}
+.q-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg-2)}
+.q-judge{font:var(--head-weight) 18px/1.4 var(--font-head)!important;margin:0 0 6px!important}
+.q-judge.ok{color:#2e7d44}.q-judge.ng{color:var(--accent-ink)}
+.q-exp{font-size:13.5px;line-height:1.8;margin:0 0 12px!important}
+.qpaper [hidden]{display:none!important}
+@media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -140,6 +218,7 @@
  </div>
 </section>
 
+<div class="marquee" aria-label="アプリの用語集に入っていることば（押すと説明が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="速度とは、速さと運動の向きをあわせもつ量です。"><b>速度</b></button></li><li><button type="button" data-m="加速度とは、単位時間当たりの速度の変化です。"><b>加速度</b></button></li><li><button type="button" data-m="重力とは、地球が物体に及ぼす力です。"><b>重力</b></button></li><li><button type="button" data-m="摩擦力とは、面が物体に対して運動を妨げる向きに及ぼす力です。"><b>摩擦力</b></button></li><li><button type="button" data-m="浮力とは、流体から物体へ重力と反対向きにはたらく力です。"><b>浮力</b></button></li><li><button type="button" data-m="等速円運動とは、物体が円周上を一定の速さで回る運動です。"><b>等速円運動</b></button></li><li><button type="button" data-m="波長とは、隣りあう山と山の間隔など、波 1 つ分の長さです。"><b>波長</b></button></li><li><button type="button" data-m="横波とは、媒質の振動方向が波の進行方向に垂直な波です。"><b>横波</b></button></li><li><button type="button" data-m="縦波とは、媒質の振動方向が波の進行方向と平行な波です。"><b>縦波</b></button></li><li><button type="button" data-m="音波とは、音として伝わる縦波です。"><b>音波</b></button></li><li><button type="button" data-m="電気量とは、電荷の量です。"><b>電気量</b></button></li><li><button type="button" data-m="電場とは、静電気力が及ぶ空間に生じるものです。"><b>電場</b></button></li><li><button type="button" data-m="直列接続とは、電流の流れが1本道になる接続です。"><b>直列接続</b></button></li><li><button type="button" data-m="静電気力とは、静止した電荷の間にはたらく力です。"><b>静電気力</b></button></li><li><button type="button" data-m="中性子とは、電気をもたない粒子です。"><b>中性子</b></button></li><li><button type="button" data-m="光子とは、光を構成する粒子です。"><b>光子</b></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="速度とは、速さと運動の向きをあわせもつ量です。"><b>速度</b></button></li><li><button type="button" tabindex="-1" data-m="加速度とは、単位時間当たりの速度の変化です。"><b>加速度</b></button></li><li><button type="button" tabindex="-1" data-m="重力とは、地球が物体に及ぼす力です。"><b>重力</b></button></li><li><button type="button" tabindex="-1" data-m="摩擦力とは、面が物体に対して運動を妨げる向きに及ぼす力です。"><b>摩擦力</b></button></li><li><button type="button" tabindex="-1" data-m="浮力とは、流体から物体へ重力と反対向きにはたらく力です。"><b>浮力</b></button></li><li><button type="button" tabindex="-1" data-m="等速円運動とは、物体が円周上を一定の速さで回る運動です。"><b>等速円運動</b></button></li><li><button type="button" tabindex="-1" data-m="波長とは、隣りあう山と山の間隔など、波 1 つ分の長さです。"><b>波長</b></button></li><li><button type="button" tabindex="-1" data-m="横波とは、媒質の振動方向が波の進行方向に垂直な波です。"><b>横波</b></button></li><li><button type="button" tabindex="-1" data-m="縦波とは、媒質の振動方向が波の進行方向と平行な波です。"><b>縦波</b></button></li><li><button type="button" tabindex="-1" data-m="音波とは、音として伝わる縦波です。"><b>音波</b></button></li><li><button type="button" tabindex="-1" data-m="電気量とは、電荷の量です。"><b>電気量</b></button></li><li><button type="button" tabindex="-1" data-m="電場とは、静電気力が及ぶ空間に生じるものです。"><b>電場</b></button></li><li><button type="button" tabindex="-1" data-m="直列接続とは、電流の流れが1本道になる接続です。"><b>直列接続</b></button></li><li><button type="button" tabindex="-1" data-m="静電気力とは、静止した電荷の間にはたらく力です。"><b>静電気力</b></button></li><li><button type="button" tabindex="-1" data-m="中性子とは、電気をもたない粒子です。"><b>中性子</b></button></li><li><button type="button" tabindex="-1" data-m="光子とは、光を構成する粒子です。"><b>光子</b></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="ことばの説明" hidden><p class="mq-w"></p><p class="mq-m"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
 <section id="features">
  <div class="wrap">
   <div class="head center rv">
@@ -191,6 +270,44 @@
  </div>
 </section>
 
+<section id="try">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">試してみる</p>
+   <h2 class="sec-title">入れる前に、<wbr>少しだけ。</h2>
+   <p class="sec-lead">アプリに入っている用語と問題を、<wbr>このページの上で試せます。</p>
+  </div>
+  <div class="try-grid">
+   <div class="try-block rv">
+    <p class="try-label">用語カード</p>
+    <h3>思い出してから、<wbr><em>めくる</em>。</h3>
+    <p class="try-txt">用語を見て意味を思い浮かべてから<wbr>「意味」を押してめくり、<wbr>覚えていたかを選びます。<wbr>アプリの用語集から5つです。</p>
+    <div class="wcard" id="wcard" data-cards="[{&quot;w&quot;: &quot;運動量&quot;, &quot;tag&quot;: &quot;用語&quot;, &quot;m&quot;: &quot;運動量とは、質量と速度の積で表される、運動の勢いを表す量です。&quot;, &quot;sub&quot;: &quot;&quot;}, {&quot;w&quot;: &quot;力積&quot;, &quot;tag&quot;: &quot;用語&quot;, &quot;m&quot;: &quot;力積とは、力 F と、その力がはたらく時間 Δt の積 FΔt です。&quot;, &quot;sub&quot;: &quot;単位にはニュートン秒 [N・s] を用います。&quot;}, {&quot;w&quot;: &quot;ボイルの法則&quot;, &quot;tag&quot;: &quot;用語&quot;, &quot;m&quot;: &quot;ボイルの法則とは、温度が一定の気体では体積 V が圧力 p に反比例し、積 pV が一定になる関係です。&quot;, &quot;sub&quot;: &quot;&quot;}, {&quot;w&quot;: &quot;半減期&quot;, &quot;tag&quot;: &quot;用語&quot;, &quot;m&quot;: &quot;半減期とは、放射性崩壊によって、もとの原子核の数が半分になるまでの時間です。&quot;, &quot;sub&quot;: &quot;半減期は原子核の種類ごとに決まっています。&quot;}, {&quot;w&quot;: &quot;光電効果&quot;, &quot;tag&quot;: &quot;用語&quot;, &quot;m&quot;: &quot;光電効果とは、金属の表面に光を当てたとき、電子が金属から飛び出す現象です。&quot;, &quot;sub&quot;: &quot;&quot;}]">
+     <div class="wc-top"><span class="wc-n">1 / 5</span><span class="wc-bar"><i></i></span></div>
+     <div class="wc-body">
+      <p class="wc-tags"><span class="wc-pos"></span></p>
+      <p class="wc-word"></p>
+      <button type="button" class="wc-flap" data-k="m"><span class="wc-k">意味</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
+      <button type="button" class="wc-flap" data-k="sub"><span class="wc-k">補足</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
+     </div>
+     <div class="wc-btns"><button type="button" data-a="no">×<br>知らない</button><button type="button" data-a="maybe">△<br>迷った</button><button type="button" data-a="yes">○<br>知ってる</button></div>
+     <div class="wc-end" hidden><p class="wc-score"></p><p class="wc-sub">アプリの用語集には128語が入っていて、<wbr>説明から講義へ進めます。</p><button type="button" class="button soft wc-again">もう一度</button></div>
+    </div>
+   </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">アプリの1問</p>
+    <h3>解いて、<wbr><em>すぐ</em>確かめる。</h3>
+    <p class="try-txt">「運動の法則と運動方程式」の問題から1問です。<wbr>答えの番号を押してください。</p>
+    <div class="qpaper">
+     
+     <p class="qp-stem">なめらかな水平面上にある質量 2.0 kg の物体に、右向きに 8.0 N の力と、左向きに 5.0 N の力を同時に加えた。この物体の加速度はどの向きに何 m/s² か。最も適当なものを選べ。</p>
+     <ul class="q-opts" id="qopts" data-ans="1"><li><button type="button" class="q-opt" data-v="1"><span class="q-ov">1</span><span class="q-tx">右向きに 1.5 m/s²</span></button></li><li><button type="button" class="q-opt" data-v="2"><span class="q-ov">2</span><span class="q-tx">右向きに 4.0 m/s²</span></button></li><li><button type="button" class="q-opt" data-v="3"><span class="q-ov">3</span><span class="q-tx">左向きに 1.5 m/s²</span></button></li><li><button type="button" class="q-opt" data-v="4"><span class="q-ov">4</span><span class="q-tx">左向きに 2.5 m/s²</span></button></li></ul>
+     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">鉛直方向の重力と垂直抗力はつりあっているので、水平方向について運動方程式を立てる。右向きを正とすると合力は 8.0 − 5.0 ＝ 3.0 N であり、「ma ＝ F」より 2.0 × a ＝ 3.0、a ＝ 1.5 m/s² となる。正の値なので向きは右向きである。運動方程式の F に個別の力ではなく合力を代入することが要点である。</p><button type="button" class="button soft q-again">もう一度</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="plans">
  <div class="wrap">
   <div class="head center rv">
@@ -272,6 +389,54 @@
  // 入手の帯が見えたら、マーク欄を塗る
  if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
  else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
+ // 用語カード：5語をめくって「知らない・迷った・知ってる」で進め、最後に「知ってる」の数を出す
+ const wc=document.getElementById('wcard');
+ if(wc){
+  const cards=JSON.parse(wc.dataset.cards);let i=0,known=0;
+  const $=q=>wc.querySelector(q);
+  const show=()=>{const c=cards[i];
+   $('.wc-n').textContent=(i+1)+' / '+cards.length;$('.wc-bar i').style.width=((i+1)/cards.length*100)+'%';
+   $('.wc-pos').textContent=c.tag||'';$('.wc-word').textContent=c.w;
+   wc.querySelectorAll('.wc-flap').forEach(b=>{const v=c[b.dataset.k];b.hidden=!v;b.classList.remove('open');b.querySelector('.wc-v').textContent=v||'';b.setAttribute('aria-expanded','false')});
+  };
+  wc.querySelectorAll('.wc-flap').forEach(b=>b.addEventListener('click',()=>{b.classList.add('open');b.setAttribute('aria-expanded','true')}));
+  const part=h=>{$('.wc-body').hidden=h;$('.wc-btns').hidden=h;$('.wc-top').hidden=h;$('.wc-end').hidden=!h};
+  wc.querySelectorAll('.wc-btns button').forEach(b=>b.addEventListener('click',()=>{
+   if(b.dataset.a==='yes')known++;i++;
+   if(i<cards.length){show();return}
+   $('.wc-score').innerHTML=cards.length+'つのうち、<wbr>「知ってる」は<b>'+known+'</b>つ';part(true);$('.wc-again').focus();
+  }));
+  $('.wc-again').addEventListener('click',()=>{i=0;known=0;part(false);show()});
+  show();
+ }
+ // 1問：番号を押すとマークを塗り、正誤と、アプリの解説を出す
+ const qo=document.getElementById('qopts');
+ if(qo){
+  const res=qo.parentElement.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qo.dataset.ans,nums='①②③④⑤⑥⑦⑧';
+  qo.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
+   if(qo.classList.contains('done'))return;qo.classList.add('done');b.classList.add('picked');
+   qo.querySelector(`[data-v="${ans}"]`).classList.add('right');
+   const ok=b.dataset.v===ans;j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解は'+nums[ans-1]+'です。';
+   res.hidden=false;
+  }));
+  res.querySelector('.q-again').addEventListener('click',()=>{qo.classList.remove('done');qo.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;qo.querySelector('.q-opt').focus()});
+ }
+ // 流れる帯：ことばを押すと帯が止まり、その説明を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
+   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
+   const r=b.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=(x-mr.left)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px');
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',close);
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();b&&b.focus()}});
+ }
  const els=[...document.querySelectorAll('.rv')];
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
