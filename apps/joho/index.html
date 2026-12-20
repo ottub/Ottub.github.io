@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<title>情報マスター — 情報Ⅰを、手を動かして。｜i want</title>
+<meta name="description" content="情報マスターは、共通テストの情報Ⅰを、講義・単元演習・大問型セット・60分模試で学べるiPhone・iPadアプリです。プログラムは1行ずつ実行し、データ分析はグラフを動かして確かめられます。登録不要、無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/joho/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="情報マスター — 情報Ⅰを、手を動かして。">
+<meta property="og:description" content="情報Ⅰを、講義から60分模試まで。プログラムは1行ずつ、データ分析はグラフを動かして。">
+<meta property="og:url" content="https://ottub.github.io/apps/joho/">
+<meta property="og:image" content="https://ottub.github.io/assets/informatics-intro-poster.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* 情報マスターの見た目（出どころは apps/README.md）。iOS の明るい灰色の地と白いカードに情報の青。紹介動画の斜めの青と黒の帯、掲載用画像の方眼 */
+:root{
+  --bg:#f2f2f7;--bg-2:#ececf0;--surface:#ffffff;--ink:#1c1c1e;--muted:#5b5b66;--line:#e1e4ec;
+  --accent:#2d63b5;--accent-ink:#2457a8;--accent-fill:#2457a8;--on-accent:#ffffff;--accent-soft:#e3ebf8;
+  --accent-2:#3a6fc4;
+  --pro:#1c1c1e;--pro-ink:#1c1c1e;--pro-soft:#ececf0;
+  --hero-bg:linear-gradient(#2457a80d 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#2457a80d 1px,transparent 1px) 0 0/28px 28px,#f8f9fd;
+  --band-bg:linear-gradient(135deg,#2d63b5,#3a6fc4);
+  --scr:#f7f7fb;
+  --radius:16px;--radius-sm:12px;--radius-btn:12px;--radius-tile:12px;--radius-chip:14px;--radius-video:26px;
+  --icon-shadow:0 10px 26px #2457a833;
+  --phone:#111111;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+/* 下書きの印：Mac で本体と照らして確かめる値（仕上げで外す） */
+.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
+/* はじめの画面の後ろに、紹介動画の斜めの青と黒の帯（PC幅だけ。字の下には敷かない） */
+.hero-inner{position:relative;z-index:1}
+@media(min-width:821px){
+.hero:before{content:'';position:absolute;left:50%;right:-20%;top:30%;height:30%;background:var(--accent);transform:rotate(-12deg);transform-origin:left center}
+.hero:after{content:'';position:absolute;left:52%;right:-20%;bottom:-6%;height:12%;background:var(--phone);transform:rotate(-12deg);transform-origin:left center}
+}
+.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent-ink)}
+.mono{font:600 11px/1 var(--mono);letter-spacing:.24em;color:var(--accent-ink);margin-top:22px}
+.mono b{color:var(--ink);font-weight:600}
+/* 機能の番号は、紹介動画の「01」と同じ黒く太い数字。小さな英字の見出しも動画から */
+.feature .num{color:var(--ink);-webkit-text-stroke:0;letter-spacing:-.06em}
+.kick{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin-left:6px}
+.download:before{background:radial-gradient(closest-side,#ffffff33,transparent)}
+/* まだ写真の無い画面：Mac で撮って入れる場所 */
+.shot-todo{display:grid;place-items:center;aspect-ratio:416/849;padding:18px;text-align:center;font-size:13px;line-height:1.7;color:var(--muted);background:repeating-linear-gradient(135deg,#0000000a 0 10px,transparent 10px 20px)}
+/* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .p1{animation:bob 7s ease-in-out infinite}
+ .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
+}
+@keyframes bob{50%{translate:0 -12px}}
+/* ③ 背景の色のにじみ：上部の電話の裏の、情報の青と墨の光が、20秒ほどかけてゆっくり漂う */
+.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,var(--ink),transparent);opacity:.14}
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
+ .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
+}
+@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
+@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
+/* ⑤ 1行ずつ実行：入手の帯が見えたとき、プログラムの印が1行めから3行めへ順に進む（プログラム・トレーナーの「▶」と行の帯） */
+.runrow{position:relative;width:min(100%,300px);margin:4px auto 14px;text-align:left;font:500 13px/26px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 0;overflow:hidden}
+.runrow p{position:relative;z-index:1;margin:0;padding:0 12px 0 30px;white-space:nowrap}
+.runrow p span{color:var(--muted);margin-right:6px}
+.runrow .hl{position:absolute;left:0;right:0;top:6px;height:26px;background:var(--accent-soft);translate:0 52px}
+.runrow .hl:before{content:'▶';position:absolute;left:12px;top:0;font-size:11px;color:var(--accent-ink)}
+@media (prefers-reduced-motion:no-preference){
+ .js .will-draw .hl{translate:0 0}
+ .js .will-draw.is-seen .hl{animation:run 2.6s linear .4s forwards}
+}
+@keyframes run{0%,30%{translate:0 0}36%,64%{translate:0 26px}70%,100%{translate:0 52px}}
+/* 流れる帯：アプリの20単元が横に流れ、押すと止まって章と中身が出る（高校版の数極・英語と同じ作り） */
+.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-2);margin-left:44px}
+.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 80s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:fixed;z-index:5;width:min(340px,calc(100vw - 32px));background:#fff;color:#1b1e24;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
+.mq-m{font-size:13px;line-height:1.7;margin:0;color:var(--accent-ink);font-weight:700}
+.mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
+.mq-ja{font-size:12.5px;color:#5b616e;margin:0}
+.mq-en:empty,.mq-ja:empty{display:none}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:#5b616e;cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+/* 試してみる：アプリの講義の例と、プログラム・トレーナーの1問を、ページの上で */
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
+.try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
+.try-block h3 em{font-style:normal;color:var(--accent-ink)}
+.try-txt{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+.qpaper{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;color:var(--ink)}
+.qpaper p{margin:0 0 10px}
+.qp-stem{font-weight:600}
+.qpaper [hidden]{display:none!important}
+.q-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.q-judge{font:var(--head-weight) 18px/1.4 var(--font-head)!important;margin:0 0 6px!important}
+.q-judge.ok{color:#1a7b43}.q-judge.ng{color:#b3261e}
+.q-exp{font-size:13.5px;line-height:1.8;margin:0 0 12px!important}
+.q-again,.q-check{min-height:44px;padding:0 22px;font-size:14px}
+.q-check:disabled{opacity:.45;cursor:default}
+/* 届く人を選ぶ（講義「情報の公開とSNS」の例） */
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.person{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
+.person:before{content:'';width:14px;height:14px;border-radius:50%;border:1.5px solid var(--accent-ink);flex-shrink:0}
+.person[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-ink);color:var(--accent-ink)}
+.person[aria-pressed=true]:before{background:var(--accent-ink);box-shadow:inset 0 0 0 2px var(--accent-soft)}
+.person:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.people.done .person{cursor:default}
+.person.miss{border-style:dashed;border-color:#b3261e}
+.reach{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 12px;text-align:center}
+.reach th,.reach td{border:1px solid var(--line);padding:5px 4px;font-weight:600}
+.reach th{background:var(--bg-2);font-weight:700}
+.reach th:first-child{text-align:left}
+.reach-wrap{overflow-x:auto}
+/* プログラムを1行ずつ実行（プログラム・トレーナーと同じ行番号・印・変数表） */
+.tr-code{list-style:none;margin:0 0 12px;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:500 14px/1.9 var(--mono);overflow-x:auto}
+.tr-code li{position:relative;padding:0 12px 0 34px;white-space:nowrap}
+.tr-code li span{color:var(--muted);margin-right:8px;font-size:12px}
+.tr-code li.now{background:var(--accent-soft)}
+.tr-code li.now:before{content:'▶';position:absolute;left:12px;font-size:11px;color:var(--accent-ink)}
+.tr-vars{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 12px}
+.tr-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:700}
+.tr-head small{font-size:12px;font-weight:600;color:var(--muted)}
+.tr-tbl{width:100%;border-collapse:collapse;font:500 14px/1.6 var(--mono)}
+.tr-tbl th,.tr-tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.tr-tbl th{background:var(--bg-2);font:700 12px/1.4 var(--font)}
+.tr-tbl td.chg{background:#fff6d6;font-weight:700}
+.tr-btns{display:flex;flex-wrap:wrap;gap:8px}
+.tr-btns .button{min-height:44px;padding:0 20px;font-size:14px}
+.tr-btns .button:disabled{opacity:.45;cursor:default;transform:none}
+.tr-msg{font-size:13.5px;line-height:1.8;margin:12px 0 0!important;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.tr-msg:empty{display:none}
+.tr-note{font-size:12px;color:var(--muted);margin:10px 0 0!important}
+@media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.tr-code{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/informatics-icon.png" alt="" width="26" height="26">情報マスター</a>
+ <nav aria-label="このページの中">
+  <a href="#cando" data-secs="#cando,#film">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料と有料版</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/informatics-icon.png" alt="情報マスターのアプリアイコン" width="72" height="72">
+    <div><strong>情報マスター</strong><span>共通テスト 情報Ⅰ</span></div>
+   </div>
+   <h1><span class="l">情報Ⅰを、</span><span class="l"><em>手を動かして</em>。</span></h1>
+   <p class="lead">講義で学び、<wbr>単元演習で確かめ、<wbr>大問の形式で解き、<wbr>60分の模試で仕上げます。<wbr>プログラムは1行ずつ実行し、<wbr>データ分析は<wbr>グラフを動かして<wbr>確かめられます。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E6%83%85%E5%A0%B1%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6818530141" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#film">21秒の紹介動画</a>
+   </div>
+   <p class="hero-note"><span>無料で始められる</span><span>登録不要</span><span>iPhone・iPad</span></p>
+   <p class="mono" aria-hidden="true">CODE <b>/</b> DATA <b>/</b> UNITS <b>/</b> LECTURE</p>
+  </div>
+  <div class="hero-stage rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
+   <div class="phone p1"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。路線バスの乗客の数を求めるプログラムを、1行ずつ実行している" width="416" height="849"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。書店の売り場の面積と来店者数の散布図を読んで答える" width="470" height="932"></div></div>
+   <div class="chip c1" aria-hidden="true">60分模試<b><em>100</em>点満点</b></div>
+   <div class="chip c2" aria-hidden="true">変数表<b>ステップ 2</b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b>20<small>単元</small></b><span>情報Ⅰの<wbr>四つの領域</span></div>
+  <div><b>6<small>回</small></b><span>60分・100点の<wbr>模試</span></div>
+  <div><b>2<small>つ</small></b><span>プログラムと<wbr>データ分析の<wbr>トレーナー</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">学んで、動かして、<br>本番の形で解く。</h2>
+   <p class="sec-lead">共通テストの情報Ⅰは、<wbr>第3問のプログラムと<wbr>第4問のデータ分析で<wbr>あわせて50点。<wbr>この二つを練習する<wbr>専用の画面があります。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>学ぶ</h3><p>しくみから<wbr>順に分かる。</p><ul>
+    <li>講義 20単元<small>四つの領域。<wbr>図や表をまじえて</small></li>
+    <li>要点チェック<small>「確認する」で正誤と説明。<wbr>成績には入らない</small></li>
+    <li>読んだところを記憶<small>続きから読める</small></li>
+    <li>iPadは左右に並べて<small>講義は目次と本文、<wbr>演習はプログラムと問題文</small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></i>手を動かす</h3><p>第3問と第4問を<wbr>専用の画面で。</p><ul>
+    <li>プログラム・トレーナー<small>共通テスト用の表記を<wbr>1行ずつ実行</small></li>
+    <li>変数と配列の表<small>値の変わり方を<wbr>表で見てトレース</small></li>
+    <li>データ分析トレーナー<small>表・グラフ・散布図を<wbr>読み取る</small></li>
+    <li>層別や移動平均の幅<small>変えると図が<wbr>どう変わるかを確かめる</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>解く</h3><p>単元ごとから<wbr>本番の形式まで。</p><ul>
+    <li>単元演習<small>難易度を選ぶ。<wbr>途中でやめても「続きから」</small></li>
+    <li>大問型セット演習<small>第1〜4問の形の<wbr>資料つきの問題</small></li>
+    <li>60分模試 6回<small>100点満点。<wbr>問題冊子とマークシート</small></li>
+    <li>推定の平均点と偏差値<small>問題ごとの正答率も</small></li></ul></div>
+   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></i>ふり返る</h3><p>つまずきの<wbr>原因まで分かる。</p><ul>
+    <li>領域別・形式別の正答率<small>数値と色で</small></li>
+    <li>原因別の正答率<small>添字の開始・反復の境界・<wbr>条件漏れなど</small></li>
+    <li>復習キュー<small>誤答・未回答・保留の<wbr>問題が集まる</small></li>
+    <li>ブックマーク<small>復習キューと<wbr>あわせて見直す</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="film" class="film">
+ <div class="film-inner">
+  <div class="rv">
+   <p class="label">紹介動画</p>
+   <h2 class="sec-title">21秒で<br>ひととおり。</h2>
+   <p class="sec-lead">アプリの実際の画面で、<wbr>情報マスターの<wbr>4つの使い方を<wbr>順に見られます。<wbr>音声つきです。</p>
+   <ol><li>プログラムを一行ずつ追える</li><li>グラフを動かしてデータを読む</li><li>全20単元の演習で定着</li><li>講義で、しくみから理解</li></ol>
+  </div>
+  <video class="rv" style="--d:.1s" src="../../assets/informatics-intro.mp4" poster="../../assets/informatics-intro-poster.jpg" controls playsinline preload="none" aria-label="情報マスターの紹介動画"></video>
+ </div>
+</section>
+
+<div class="marquee" aria-label="アプリの20単元（講義に沿った学習プリントの単元名。押すと章と中身が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="単元1・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：公開範囲と共有の広がり・届く人数と発信者の責任・デマと情報の確かめ方"><b>情報の公開とSNS</b><span>単元1</span></button></li><li><button type="button" data-m="単元2・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：知的財産権と産業財産権・著作物と著作権・著作物の利用と引用・肖像権とクリエイティブ・コモンズ"><b>著作権・肖像権・知的財産</b><span>単元2</span></button></li><li><button type="button" data-m="単元3・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：個人情報と組み合わせによる特定・利用目的と第三者への提供・仮名加工情報と匿名加工情報"><b>個人情報・匿名性</b><span>単元3</span></button></li><li><button type="button" data-m="単元4・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：情報セキュリティの3要素・マルウェアと対策・フィッシングとホスト名の見分け方・不正アクセスと法律・本人確認とアクセス権"><b>情報セキュリティと安全な行動</b><span>単元4</span></button></li><li><button type="button" data-m="単元5・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：問題の明確化と解決の流れ・情報を整理する方法・調査の設計・実行・振り返りと評価"><b>問題発見と調査の設計</b><span>単元5</span></button></li><li><button type="button" data-m="単元6・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：ビットと必要なビット数・2進法・16進法と表せる範囲・桁あふれ・文字コードと符号化・データの量と単位"><b>ビット・2進法・16進法・符号化</b><span>単元6</span></button></li><li><button type="button" data-m="単元7・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：チェックディジット・チェックディジットの逆算と見逃し・パリティビット・誤りの訂正"><b>誤り検出（チェックディジット・パリティ）</b><span>単元7</span></button></li><li><button type="button" data-m="単元8・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：画素・解像度と階調・色のビット数と明暗の変換・拡大・縮小とラスタ・ベクタ"><b>画像の表現（解像度・階調・ラスタ／ベクタ）</b><span>単元8</span></button></li><li><button type="button" data-m="単元9・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：音のデジタル化とデータ量・動画のデータ量・圧縮と展開"><b>音声・動画とデータ量・圧縮</b><span>単元9</span></button></li><li><button type="button" data-m="単元10・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：情報デザインの考え方・情報の整理の基準・構造化と階層の設計・誰にでも伝わるデザイン・操作のデザイン"><b>情報デザイン（構造化・操作の設計）</b><span>単元10</span></button></li><li><button type="button" data-m="単元11・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：コンピュータの構成と記憶装置・CPUが命令を実行する仕組み・レジスタとクロック・論理演算と真理値表・半加算器と全加算器"><b>コンピュータの構成と論理演算</b><span>単元11</span></button></li><li><button type="button" data-m="単元12・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：変数と代入・値の交換と配列・配列を順に処理する・添字の範囲と評価の順"><b>変数・配列・添字</b><span>単元12</span></button></li><li><button type="button" data-m="単元13・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：条件分岐と条件式・回数を決めた繰り返し・関数と戻り値・条件による繰り返し"><b>分岐・反復・関数</b><span>単元13</span></button></li><li><button type="button" data-m="単元14・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：合計と平均・条件に合うものを数える・最大値・最小値・線形探索・前の値と比べる・選択ソート"><b>探索・集計・状態更新のアルゴリズム</b><span>単元14</span></button></li><li><button type="button" data-m="単元15・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：モデルの種類・規則から次の状態を求める・状態を更新する順序・乱数を使ったシミュレーション"><b>モデル化とシミュレーション</b><span>単元15</span></button></li><li><button type="button" data-m="単元16・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：LAN・WANと経路・パケット交換・TCP/IPの階層・IPアドレスとDNS・電子メールと障害の切り分け"><b>ネットワークとプロトコル</b><span>単元16</span></button></li><li><button type="button" data-m="単元17・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：共通鍵暗号と公開鍵暗号・ハッシュ関数・電子署名と電子証明書・可用性とバックアップ"><b>認証・暗号・署名・可用性</b><span>単元17</span></button></li><li><button type="button" data-m="単元18・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：情報システムの仕組み・フィールド・レコードと主キー・選択・射影・結合・データの重複と正規化"><b>情報システムとデータベース</b><span>単元18</span></button></li><li><button type="button" data-m="単元19・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：データの種類と尺度・データの整形・度数分布とヒストグラム・中央値と四分位数・箱ひげ図・量と割合のグラフ"><b>データの整形と尺度・図表・分布</b><span>単元19</span></button></li><li><button type="button" data-m="単元20・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：散布図・相関と因果・回帰直線と残差・移動平均・クロス集計"><b>相関・回帰・移動平均・クロス集計</b><span>単元20</span></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="単元1・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：公開範囲と共有の広がり・届く人数と発信者の責任・デマと情報の確かめ方"><b>情報の公開とSNS</b><span>単元1</span></button></li><li><button type="button" tabindex="-1" data-m="単元2・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：知的財産権と産業財産権・著作物と著作権・著作物の利用と引用・肖像権とクリエイティブ・コモンズ"><b>著作権・肖像権・知的財産</b><span>単元2</span></button></li><li><button type="button" tabindex="-1" data-m="単元3・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：個人情報と組み合わせによる特定・利用目的と第三者への提供・仮名加工情報と匿名加工情報"><b>個人情報・匿名性</b><span>単元3</span></button></li><li><button type="button" tabindex="-1" data-m="単元4・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：情報セキュリティの3要素・マルウェアと対策・フィッシングとホスト名の見分け方・不正アクセスと法律・本人確認とアクセス権"><b>情報セキュリティと安全な行動</b><span>単元4</span></button></li><li><button type="button" tabindex="-1" data-m="単元5・第1章「情報社会の問題解決」" data-ex="学習プリントの中身：問題の明確化と解決の流れ・情報を整理する方法・調査の設計・実行・振り返りと評価"><b>問題発見と調査の設計</b><span>単元5</span></button></li><li><button type="button" tabindex="-1" data-m="単元6・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：ビットと必要なビット数・2進法・16進法と表せる範囲・桁あふれ・文字コードと符号化・データの量と単位"><b>ビット・2進法・16進法・符号化</b><span>単元6</span></button></li><li><button type="button" tabindex="-1" data-m="単元7・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：チェックディジット・チェックディジットの逆算と見逃し・パリティビット・誤りの訂正"><b>誤り検出（チェックディジット・パリティ）</b><span>単元7</span></button></li><li><button type="button" tabindex="-1" data-m="単元8・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：画素・解像度と階調・色のビット数と明暗の変換・拡大・縮小とラスタ・ベクタ"><b>画像の表現（解像度・階調・ラスタ／ベクタ）</b><span>単元8</span></button></li><li><button type="button" tabindex="-1" data-m="単元9・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：音のデジタル化とデータ量・動画のデータ量・圧縮と展開"><b>音声・動画とデータ量・圧縮</b><span>単元9</span></button></li><li><button type="button" tabindex="-1" data-m="単元10・第2章「コミュニケーションと情報デザイン」" data-ex="学習プリントの中身：情報デザインの考え方・情報の整理の基準・構造化と階層の設計・誰にでも伝わるデザイン・操作のデザイン"><b>情報デザイン（構造化・操作の設計）</b><span>単元10</span></button></li><li><button type="button" tabindex="-1" data-m="単元11・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：コンピュータの構成と記憶装置・CPUが命令を実行する仕組み・レジスタとクロック・論理演算と真理値表・半加算器と全加算器"><b>コンピュータの構成と論理演算</b><span>単元11</span></button></li><li><button type="button" tabindex="-1" data-m="単元12・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：変数と代入・値の交換と配列・配列を順に処理する・添字の範囲と評価の順"><b>変数・配列・添字</b><span>単元12</span></button></li><li><button type="button" tabindex="-1" data-m="単元13・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：条件分岐と条件式・回数を決めた繰り返し・関数と戻り値・条件による繰り返し"><b>分岐・反復・関数</b><span>単元13</span></button></li><li><button type="button" tabindex="-1" data-m="単元14・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：合計と平均・条件に合うものを数える・最大値・最小値・線形探索・前の値と比べる・選択ソート"><b>探索・集計・状態更新のアルゴリズム</b><span>単元14</span></button></li><li><button type="button" tabindex="-1" data-m="単元15・第3章「コンピュータとプログラミング」" data-ex="学習プリントの中身：モデルの種類・規則から次の状態を求める・状態を更新する順序・乱数を使ったシミュレーション"><b>モデル化とシミュレーション</b><span>単元15</span></button></li><li><button type="button" tabindex="-1" data-m="単元16・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：LAN・WANと経路・パケット交換・TCP/IPの階層・IPアドレスとDNS・電子メールと障害の切り分け"><b>ネットワークとプロトコル</b><span>単元16</span></button></li><li><button type="button" tabindex="-1" data-m="単元17・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：共通鍵暗号と公開鍵暗号・ハッシュ関数・電子署名と電子証明書・可用性とバックアップ"><b>認証・暗号・署名・可用性</b><span>単元17</span></button></li><li><button type="button" tabindex="-1" data-m="単元18・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：情報システムの仕組み・フィールド・レコードと主キー・選択・射影・結合・データの重複と正規化"><b>情報システムとデータベース</b><span>単元18</span></button></li><li><button type="button" tabindex="-1" data-m="単元19・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：データの種類と尺度・データの整形・度数分布とヒストグラム・中央値と四分位数・箱ひげ図・量と割合のグラフ"><b>データの整形と尺度・図表・分布</b><span>単元19</span></button></li><li><button type="button" tabindex="-1" data-m="単元20・第4章「情報通信ネットワークとデータの活用」" data-ex="学習プリントの中身：散布図・相関と因果・回帰直線と残差・移動平均・クロス集計"><b>相関・回帰・移動平均・クロス集計</b><span>単元20</span></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="単元の説明" hidden><p class="mq-w"></p><p class="mq-m"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
+
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>情報マスター。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。変数kyakuとoriを使うプログラムの2行目を実行したところで、下に解答・変数・出力の切り替えと変数表がある。" width="416" height="849" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">プログラム<span class="kick" aria-hidden="true">STEP BY STEP</span></p>
+   <h3>プログラムを、<wbr><em>一行ずつ</em>追う。</h3>
+   <p class="txt">共通テスト用の<wbr>プログラムの表記を、<wbr>1行ずつ実行できます。<wbr>いま実行した行に印が付き、<wbr>変数と配列が<wbr>どう変わったかを<wbr>表で見ながら、<wbr>トレースの手順を<wbr>身につけます。</p>
+   <ul class="points"><li>配列の添字が<wbr>何から始まるかを、<wbr>問題の上に表示</li><li>「保留」にして<wbr>あとで答えることもできる</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。ある地域の14の書店の売り場の面積と1日の来店者数の散布図を見て、空欄に入るものを答える。" width="470" height="932" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">02</p>
+   <p class="label">データ分析<span class="kick" aria-hidden="true">DATA ANALYSIS</span></p>
+   <h3>グラフを<wbr><em>動かして</em>、<wbr>データを読む。</h3>
+   <p class="txt">表・グラフ・散布図から<wbr>読み取る練習です。<wbr>層別や移動平均の幅を<wbr>自分で変えて、<wbr>図がどう変わるかを<wbr>確かめられます。<wbr>図は拡大して<wbr>細かいところまで見られます。</p>
+   <ul class="points"><li>第4問型では、<wbr>総務省統計局などが公表した<wbr>統計の数値を使い、出典つき</li><li>問題はすべてこのアプリのための自作</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/units.jpg" alt="単元20の演習の画面。7日目の幅±1日の移動平均を求める問題で、11.3・11.7・14.2・15.7の4つから選ぶ。" width="416" height="849" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">単元演習<span class="kick" aria-hidden="true">20 UNITS</span></p>
+   <h3>全20単元の<wbr><em>演習</em>で定着。</h3>
+   <p class="txt">単元ごとに<wbr>難易度を選んで始めます。<wbr>答えは単一選択・複数選択・<wbr>数字の各桁を答える<wbr>マーク形式。<wbr>途中でやめても、<wbr>「続きから」で戻れます。</p>
+   <ul class="points"><li>一度解いた演習は、<wbr>前回の結果から<wbr>「もう一度解く」「解説を見る」を選べる</li><li>大問型セットは<wbr>共通テストの第1〜4問の形</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/lecture.jpg" alt="講義「情報の公開とSNS」の画面。投稿がフォロワーの共有で広がっていく様子を図にし、下に説明の文と表1がある。" width="416" height="849" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">講義<span class="kick" aria-hidden="true">LECTURES</span></p>
+   <h3>講義で、<wbr><em>しくみ</em>から理解。</h3>
+   <p class="txt">情報Ⅰの範囲を<wbr>四つの領域・20単元に分け、<wbr>図や表をまじえた<wbr>講義で学びます。<wbr>SNSで投稿が<wbr>広がっていく様子なら、<wbr>届く人を<wbr>図と表で数えて<wbr>確かめます。</p>
+   <ul class="points"><li>各単元に要点チェック。<wbr>結果は成績に入らないので<wbr>何度でも試せる</li><li>講義に沿った<wbr>学習プリントもある（無料）</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">60分模試の画面（問題冊子と<br>マークシート、残り時間）を<br>撮って入れる</span></div></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">05</p>
+   <p class="label">60分模試</p>
+   <h3>本番と同じ構成で、<wbr><em>60分模試</em>。</h3>
+   <p class="txt">100点満点・60分の模試を<wbr>6回分収録しています。<wbr>大問ごとの配点は<wbr>20・15・15・25・25点。<wbr>問題冊子を拡大して読み、<wbr>残り時間を見ながら<wbr>マークシートに答え、<wbr>保留と未回答を確かめて<wbr>提出します。</p>
+   <ul class="points"><li>結果は大問別・形式別の得点表と、<wbr>推定の平均点・偏差値、<wbr>問題ごとの正答率</li><li>解説は「最初の一手」と、<wbr>選んだ選択肢ごとの原因から</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">成績の画面（領域別・<br>原因別の正答率）を<br>撮って入れる</span></div></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">06</p>
+   <p class="label">成績と復習</p>
+   <h3>つまずきの<wbr><em>原因</em>から練習。</h3>
+   <p class="txt">領域別・形式別の正答率を、<wbr>数値と色で確かめられます。<wbr>添字の開始や<wbr>反復の境界など、<wbr>間違えやすい原因ごとの<wbr>正答率も出るので、<wbr>苦手な原因を選んで<wbr>演習に戻れます。</p>
+   <ul class="points"><li>誤答・未回答・保留の問題は<wbr>復習キューに集まる</li><li>iPhoneでもiPadでも、<wbr>問題冊子にペンで書き込める</li></ul>
+  </div>
+ </article>
+  </div>
+ </div>
+</section>
+
+<section id="try">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">試してみる</p>
+   <h2 class="sec-title">入れる前に、<wbr>少しだけ。</h2>
+   <p class="sec-lead">アプリの講義の例と<wbr>プログラム・トレーナーの問題を、<wbr>このページの上で試せます。</p>
+  </div>
+  <div class="try-grid">
+   <div class="try-block rv">
+    <p class="try-label">講義「情報の公開とSNS」の例</p>
+    <h3>投稿は、<wbr><em>だれに</em>届く？</h3>
+    <p class="try-txt">講義の例です。<wbr>届く人をすべて押して選び、<wbr>答え合わせをしてください。</p>
+    <div class="qpaper">
+     <p>松本さんのフォロワーが中田さん・西村さん・野口さん・原さんの4人，西村さんのフォロワーが松本さん・野口さん・東さんの3人で，西村さんが松本さんの投稿を共有したとする。</p>
+     <p class="qp-stem">松本さんの投稿が届く人を、すべて選びなさい。</p>
+     <div class="people" id="qreach" role="group" aria-label="届く人" data-ans="中田,西村,野口,原,東">
+      <button type="button" class="person" aria-pressed="false" data-p="中田">中田さん</button><button type="button" class="person" aria-pressed="false" data-p="西村">西村さん</button><button type="button" class="person" aria-pressed="false" data-p="野口">野口さん</button><button type="button" class="person" aria-pressed="false" data-p="原">原さん</button><button type="button" class="person" aria-pressed="false" data-p="東">東さん</button><button type="button" class="person" aria-pressed="false" data-p="松本">松本さん</button>
+     </div>
+     <button type="button" class="button q-check" disabled>答え合わせ</button>
+     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p>
+      <div class="reach-wrap"><table class="reach"><caption class="tr-note" style="caption-side:bottom;text-align:left">○は届く人。講義の表1と同じ形です。</caption><tr><th scope="col"></th><th scope="col">中田</th><th scope="col">西村</th><th scope="col">野口</th><th scope="col">原</th><th scope="col">東</th></tr><tr><th scope="row">松本さんの投稿で届く</th><td>○</td><td>○</td><td>○</td><td>○</td><td></td></tr><tr><th scope="row">西村さんの共有で届く</th><td></td><td></td><td>○</td><td></td><td>○</td></tr></table></div>
+      <p class="q-exp">届いた人を数えるときは、<wbr>投稿した人と共有した人の<wbr>それぞれについて<wbr>フォロワーを書き出し、<wbr>一人ずつ確かめます。<wbr>野口さんは両方のフォロワーなので1人と数え、<wbr><span class="todo">西村さんのフォロワーの松本さんは<wbr>投稿した本人なので数えません</span>。<wbr>届いたのは5人です。</p>
+      <button type="button" class="button soft q-again">もう一度</button></div>
+    </div>
+   </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">プログラム・トレーナーの問1</p>
+    <h3>プログラムを、<wbr><em>1行ずつ</em>実行する。</h3>
+    <p class="try-txt">アプリの問題のプログラムです。<wbr>値を予想してから<wbr>「1行実行」を押し、<wbr>変数表で確かめてください。</p>
+    <div class="qpaper" id="tracer">
+     <p>ある路線バスの運転手は，停留所ごとの乗客の数を次のプログラムで求めた。変数 kyaku はバスに乗っている乗客の数，変数 ori はその停留所で降りた乗客の数である。</p>
+     <ol class="tr-code" aria-label="プログラム">
+      <li><span>(01)</span>kyaku = 17</li>
+      <li><span>(02)</span>ori = 5</li>
+      <li><span>(03)</span>kyaku = kyaku − ori + 9</li>
+      <li><span>(04)</span>ori = kyaku − 14</li>
+      <li><span>(05)</span>kyaku = kyaku − ori + 6</li>
+     </ol>
+     <div class="tr-vars">
+      <p class="tr-head">変数表<small class="tr-step" aria-live="polite">ステップ 0 ／ まだ実行していない</small></p>
+      <table class="tr-tbl"><tr><th scope="col">変数</th><th scope="col">値</th></tr><tr><td>kyaku</td><td data-v="kyaku">—</td></tr><tr><td>ori</td><td data-v="ori">—</td></tr></table>
+     </div>
+     <div class="tr-btns"><button type="button" class="button tr-next">1行実行</button><button type="button" class="button soft tr-reset">最初から</button></div>
+     <p class="tr-msg" aria-live="polite"></p>
+     <p class="tr-note"><span class="todo">アプリではこのあと、<wbr>空欄ア・イウに当てはまる数字をマークする（空欄のある文と正解を確かめて足す）</span></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料と有料版</p>
+   <h2 class="sec-title">ほとんどの機能は<wbr>無料。</h2>
+   <p class="sec-lead">講義・演習・トレーナー・<wbr>成績と復習は無料。<wbr>模試を重ねたい人や<wbr>広告を消したい人には、<wbr>買い切りの<wbr>有料版があります。</p>
+  </div>
+  <div class="plans">
+   <div class="plan rv">
+    <p class="tag">無料</p>
+    <p class="price">0円</p>
+    <p class="desc">広告あり・登録不要</p>
+    <ul>
+     <li>講義と要点チェック<small>20単元</small></li>
+     <li>単元演習</li>
+     <li>プログラム・トレーナーと<wbr>データ分析トレーナー</li>
+     <li>大問型セット演習<small>すべてのセット</small></li>
+     <li>60分模試 1〜3回目</li>
+     <li>成績と復習</li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.1s">
+    <p class="tag">有料版</p>
+    <p class="price"><span class="todo">500円</span><small>買い切り</small></p>
+    <p class="desc">一度の購入で、<wbr>ずっと使える</p>
+    <ul>
+     <li>広告なし</li>
+     <li>60分模試 4〜6回目</li>
+     <li>すべての問題冊子の<wbr>PDF<small>保存・印刷・共有</small></li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">無料版では、<wbr>模試の1回目と<wbr>各大問の3本を除き、<wbr>解答中に広告が出ます。<wbr>価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/informatics-icon.png" alt="" width="112" height="112">
+  <div class="runrow will-draw" aria-hidden="true"><span class="hl"></span><p><span>(01)</span>kyaku = 17</p><p><span>(02)</span>ori = 5</p><p><span>(03)</span>kyaku = kyaku − ori + 9</p></div>
+  <h2><span class="nw">情報Ⅰを、</span><span class="nw">講義から模試まで。</span></h2>
+  <p class="sub">情報マスター<br>共通テスト 情報Ⅰ</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E6%83%85%E5%A0%B1%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6818530141" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・アプリ内課金あり</li>
+   <li>iPhone・iPad</li>
+   <li>iOS 18.0以降</li>
+   <li>v1.3.0</li>
+  </ul>
+  <div class="related">
+   <a href="../../joho-print/">情報Ⅰの学習プリント</a>
+   <a href="https://ottub.github.io/informatics/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/informatics/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../joho-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面は<wbr>実際のアプリのものです。アップデートで<wbr>表示や収録内容が<wbr>変わることがあります。情報マスターは<wbr>大学入試センターとは関係のない<wbr>非公式の教材です。Apple、App Store、iPhone、iPad は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ // 入手の帯が見えたら、プログラムの印を1行ずつ進める
+ if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
+ else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
+ // 届く人：押して選び、答え合わせで正誤と表1の形の答えを出す
+ const qr=document.getElementById('qreach');
+ if(qr){
+  const box=qr.parentElement,chk=box.querySelector('.q-check'),res=box.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qr.dataset.ans.split(','),ps=[...qr.querySelectorAll('.person')];
+  const picked=()=>ps.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.p);
+  ps.forEach(b=>b.addEventListener('click',()=>{
+   if(qr.classList.contains('done'))return;
+   b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');chk.disabled=picked().length===0;
+  }));
+  chk.addEventListener('click',()=>{
+   qr.classList.add('done');chk.hidden=true;const p=picked();
+   ps.forEach(b=>{if(ans.includes(b.dataset.p)!==p.includes(b.dataset.p))b.classList.add('miss')});
+   const ok=p.length===ans.length&&ans.every(a=>p.includes(a));
+   j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。届いたのは5人です。':'ちがいます。届くのは中田さん・西村さん・野口さん・原さん・東さんの5人です。';res.hidden=false;
+  });
+  res.querySelector('.q-again').addEventListener('click',()=>{qr.classList.remove('done');ps.forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.remove('miss')});chk.hidden=false;chk.disabled=true;res.hidden=true;ps[0].focus()});
+ }
+ // プログラムを1行ずつ実行：行の印を進め、変数表の変わった値に色を付ける（値はアプリの問題のプログラムから計算したもの）
+ const tr=document.getElementById('tracer');
+ if(tr){
+  const lines=[...tr.querySelectorAll('.tr-code li')],next=tr.querySelector('.tr-next'),step=tr.querySelector('.tr-step'),msg=tr.querySelector('.tr-msg'),cells={};
+  tr.querySelectorAll('[data-v]').forEach(td=>cells[td.dataset.v]=td);
+  const S=[
+   ['kyaku',17,'(01) kyaku に 17 を入れる。'],
+   ['ori',5,'(02) ori に 5 を入れる。'],
+   ['kyaku',21,'(03) kyaku − ori + 9 = 17 − 5 + 9 = 21。kyaku が 21 になる。'],
+   ['ori',7,'(04) kyaku − 14 = 21 − 14 = 7。ori が 7 になる。'],
+   ['kyaku',20,'(05) kyaku − ori + 6 = 21 − 7 + 6 = 20。kyaku が 20 になる。']
+  ];
+  let n=0;
+  const draw=()=>{
+   lines.forEach((li,k)=>li.classList.toggle('now',k===n-1));
+   const v={kyaku:'—',ori:'—'};for(let k=0;k<n;k++)v[S[k][0]]=S[k][1];
+   for(const key in cells){cells[key].textContent=v[key];cells[key].classList.toggle('chg',n>0&&S[n-1][0]===key)}
+   step.textContent=n?'ステップ '+n+' ／ ('+String(n).padStart(2,'0')+') 行を実行':'ステップ 0 ／ まだ実行していない';
+   msg.textContent=n?S[n-1][2]+(n===S.length?' 5行すべて実行しました。':''):'';
+   next.disabled=n===S.length;
+  };
+  next.addEventListener('click',()=>{if(n<S.length){n++;draw()}});
+  tr.querySelector('.tr-reset').addEventListener('click',()=>{n=0;draw();next.focus()});
+  draw();
+ }
+ // 流れる帯：単元を押すと帯が止まり、その章と中身を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
+   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
+ }
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

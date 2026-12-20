@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eceef1">
+<title>国語マスター — 本番の紙面で、解く。｜i want</title>
+<meta name="description" content="国語マスターは、共通テストの国語の形式で作った評論・小説・古文・実用文を、本番と同じ紙面の冊子で解けるiPhone・iPadアプリです。冊子にはApple Pencilか指で書き込めます。入試頻出現代語の単語帳と常用漢字表の書き取りも。無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/kokugo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="国語マスター — 本番の紙面で、解く。">
+<meta property="og:description" content="評論・小説・古文・実用文を、本番と同じ紙面の冊子で。入試頻出現代語と常用漢字表も。">
+<meta property="og:url" content="https://ottub.github.io/apps/kokugo/">
+<meta property="og:image" content="https://ottub.github.io/assets/kokugo-screen.png">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* 国語マスターの見た目（出どころは apps/README.md）。設計「素紙」の方眼の地、墨の黒、朱の線、明朝の見出し。主ボタンは「書けた」と同じ墨のカプセル */
+:root{
+  --bg:#eceef1;--bg-2:#e4e6ea;--surface:#ffffff;--ink:#1b1e24;--muted:#5c6068;--line:#dfe2e6;
+  --accent:#c8342a;--accent-ink:#b02a20;--accent-fill:#1b1e24;--on-accent:#ffffff;--accent-soft:#f6e3e0;
+  --accent-2:#9aa3b0;
+  --pro:#1b1e24;--pro-ink:#1b1e24;--pro-soft:#f6f7f8;
+  --grid:linear-gradient(#0000 calc(100% - 1px),#dfe2e6 0) 0 0/26px 26px,linear-gradient(90deg,#0000 calc(100% - 1px),#dfe2e6 0) 0 0/26px 26px;
+  --hero-bg:var(--grid),#eceef1;
+  --band-bg:var(--grid),#e4e6ea;
+  --scr:#eceef1;
+  --radius:14px;--radius-sm:12px;--radius-btn:999px;--radius-tile:10px;--radius-chip:14px;
+  --icon-shadow:0 0 0 1px #dfe2e6,0 10px 26px #1b1e2422;
+  --font-head:'Shippori Mincho B1','Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho','Noto Serif JP',serif;--head-weight:700;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
+.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
+/* 見出しは明朝（設計「素紙」の見出しの字） */
+.app-id strong,.download .sub,.chip b{font-family:var(--font-head)}
+.sec-title,.feature h3,.download h2{letter-spacing:.02em}
+/* はじめの画面：方眼の地に、薄い大きな「解」と朱の縦線（掲載用画像の背景の字と線） */
+.hero:before{content:'解';position:absolute;left:-2vw;top:-4vw;font:700 clamp(260px,34vw,460px)/1 var(--font-head);color:#dfe2e6;pointer-events:none}
+.hero-inner{position:relative}
+/* 見出しが1行7字あるので、化学（1行6字まで）より小さくして左の列に収める */
+.hero h1{font-size:clamp(36px,5vw,66px);letter-spacing:.02em}
+.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent)}
+.mono{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.3em;color:var(--muted);margin-top:24px}
+.mono:before{content:'';width:3px;height:28px;background:var(--accent)}
+.button.soft{color:var(--ink)}
+.chip b em{color:var(--accent)}
+.feature h3 em,.more h3 em{color:var(--accent-ink)}
+.download:before{content:none}
+/* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .p1{animation:bob 7s ease-in-out infinite}
+ .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
+}
+@keyframes bob{50%{translate:0 -12px}}
+/* ③ 背景の色のにじみ：上部の電話の裏の、朱と墨の光が、20秒ほどかけてゆっくり漂う */
+.hero-stage .glow{background:radial-gradient(closest-side,var(--accent),transparent);opacity:.22}
+.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,var(--ink),transparent);opacity:.14}
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
+ .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
+}
+@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
+@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
+/* 機能の続き（画面写真のないもの） */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
+.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
+.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
+.more h3 em{font-style:normal}
+.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1160px}
+@media(max-width:980px){.plans.three{grid-template-columns:minmax(0,1fr);max-width:620px}}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+/* ⑤ 線を描く：入手の帯が見えたとき、見出しの「解く」の下に朱のペンで線が引かれる（冊子への書き込み） */
+.pen{position:relative;display:inline-block}
+.pen svg{position:absolute;left:-6%;bottom:-.16em;width:112%;height:.34em;overflow:visible}
+.pen path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+ .js .will-draw .pen path{stroke-dashoffset:1}
+ .js .will-draw.is-seen .pen path{animation:draw .9s cubic-bezier(.4,.1,.3,1) .5s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 流れる帯：アプリの中のことばと、評論の冊子に出てくることばが横に流れ、押すと止まって説明が出る（英語のページと同じ作り） */
+.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:44px}
+.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 70s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1b1e24;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
+.mq-m{font-size:14px;line-height:1.7;margin:0}
+.mq-en{font:14px/1.8 var(--font-head);margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
+.mq-ja{font-size:12.5px;color:#5b616e;margin:0}
+.mq-en:empty,.mq-ja:empty{display:none}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:#5b616e;cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+.marquee .mq-pop{position:fixed}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+/* 試してみる：書き取りの3つの段階と、冊子への書き込みを、ページの上で指やマウスで試す */
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
+.try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
+.try-block h3 em{font-style:normal;color:var(--accent-ink)}
+.try-txt{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+.try-note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+.try-block [hidden]{display:none!important}
+canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+/* 書き取り（掲載用画像の書き取りの画面に合わせた作り） */
+.kaki{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.kk-top{display:flex;align-items:baseline;gap:10px;background:var(--surface);padding:12px 14px;border-bottom:1px solid var(--line)}
+.kk-top b{font-size:15px}
+.kk-top span{font-size:12px;color:var(--muted)}
+.kk-body{padding:14px}
+.kk-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kk-seg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 13px/42px var(--font);color:var(--ink)}
+.kk-seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.kk-seg button.done:after{content:' ✓';color:var(--accent)}
+.kk-seg button[aria-pressed=true].done:after{color:#fff}
+.kk-seg button:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.kk-word{text-align:center;margin:14px 0 10px;font-family:var(--font-head)}
+.kk-yomi{font-size:20px;letter-spacing:.3em;margin:0 0 2px}
+.kk-go{display:flex;justify-content:center;align-items:center;gap:4px;font-size:34px;line-height:1;margin:0}
+.kk-blank{display:grid;place-items:center;width:42px;height:42px;border:2px dashed var(--ink);border-radius:4px;font-size:30px;color:var(--ink)}
+.kk-blank.show{border-style:solid;border-color:var(--line)}
+.kk-blank.ans{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.kk-pad{position:relative;aspect-ratio:1;width:min(100%,280px);margin:0 auto;background:var(--surface);border-radius:12px;border:1px solid var(--line);background-image:linear-gradient(90deg,#0000 calc(50% - .5px),#c9cdd3 0 calc(50% + .5px),#0000 0),linear-gradient(#0000 calc(50% - .5px),#c9cdd3 0 calc(50% + .5px),#0000 0);background-size:100% 100%;overflow:hidden}
+.kk-ghost{position:absolute;inset:0;display:grid;place-items:center;font:500 min(200px,62cqw)/1 var(--font-head);color:#d9dde3;pointer-events:none;user-select:none}
+.kk-padwrap{container-type:inline-size}
+.kk-hint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 12px}
+.kk-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.kk-btns .button{min-height:48px;padding:0 16px;font-size:14px}
+.kk-msg{text-align:center;font:var(--head-weight) 16px/1.6 var(--font-head);margin:12px 0 0;min-height:1.6em}
+/* 冊子の紙面（縦書き。ページで組み直したもの） */
+.ss-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+.ss-bar .kind{font-size:12px;font-weight:700;color:var(--muted)}
+.ss-bar b{font:var(--head-weight) 17px/1.3 var(--font-head)}
+.ss-tools{display:flex;gap:6px;margin-left:auto}
+.ss-tools button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 13px/38px var(--font);color:var(--ink);text-align:center}
+.ss-tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ss-tools button:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.ss-tools .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+/* 縦書きは右から読むので、紙面は右に寄せ、はみ出したときは右端から横に送れるようにする（rtl の箱に入れる） */
+.ss-paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px -14px #1b1e2440;padding:18px 16px;overflow-x:auto;direction:rtl}
+.ss-inner{position:relative;display:inline-block;vertical-align:top;direction:ltr}
+.ss-text{writing-mode:vertical-rl;height:340px;font:clamp(13px,3.4vw,15px)/1.85 var(--font-head);color:var(--ink);letter-spacing:.04em;text-align:justify}
+.ss-text p{margin:0}
+.ss-text .lead{margin-left:1em}
+.ss-text .tcy{text-combine-upright:all}
+@media (max-width:480px){.try-block{padding:18px 12px}.ss-paper{padding:14px 10px}.ss-text{height:360px}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/kokugo-icon.png" alt="" width="26" height="26">国語マスター</a>
+ <nav aria-label="このページの中">
+  <a href="#cando">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料と購入</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/kokugo-icon.png" alt="国語マスターのアプリアイコン" width="72" height="72">
+    <div><strong>国語マスター</strong><span>共通テスト国語</span></div>
+   </div>
+   <h1><span class="l">本番の紙面で、</span><span class="l"><em>解く</em>。</span></h1>
+   <p class="lead">共通テストの国語の形式で作った<wbr>評論・小説・古文と<wbr>第3問の実用文を、<wbr>本番と同じ紙面の冊子で<wbr>解きます。<wbr>冊子にはApple Pencilか<wbr>指で書き込めます。<wbr>入試頻出現代語の単語帳と、<wbr>常用漢字表の書き取りも。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E5%9B%BD%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6832473283" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#try">書いてみる</a>
+   </div>
+   <p class="hero-note"><span>無料で始められる</span><span>登録不要</span><span>Apple Pencil・指で書き込み</span><span>iPhone・iPad</span></p>
+   <p class="mono" aria-hidden="true">KYOTSU KOKUGO</p>
+  </div>
+  <div class="hero-stage rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
+   <div class="phone p1"><div class="scr"><img src="img/home.jpg" alt="ホームの画面。国語マスターの冊子の表紙の下に、設問別演習・通し模試（準備中）・入試頻出現代語・常用漢字表が並ぶ" width="436" height="748"></div></div>
+   <div class="phone p2"><div class="scr" style="--scr:#ffffff"><img src="img/kanji.jpg" alt="常用漢字表の書き取りの画面。「アリュウ」の「亜」の字を、薄い字をなぞって書いている" width="436" height="748"></div></div>
+   <div class="chip c1" aria-hidden="true">常用漢字表<b><em>2,136</em>字</b></div>
+   <div class="chip c2" aria-hidden="true">書き取り<b>なぞる→白紙</b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b>17<small>冊</small></b><span>評論・<wbr>5つのジャンル</span></div>
+  <div><b><span class="todo">998</span><small>語</small></b><span>入試頻出<wbr>現代語</span></div>
+  <div><b>2,136<small>字</small></b><span>常用漢字表の<wbr>書き取り</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">解いて、書き込んで、<br>語と字をおさえる。</h2>
+   <p class="sec-lead">共通テストの国語を、<wbr>紙の冊子に近い形で。<wbr>読む力の土台になる<wbr>語と漢字も<wbr>ひとつのアプリで。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>設問別演習</h3><p>設問別に、<wbr>冊子の形で解く。</p><ul>
+    <li>評論 17冊<small>5つのジャンルの棚に並ぶ</small></li>
+    <li>小説<small><span class="todo">（冊数をアプリで確かめる）</span></small></li>
+    <li>古文<small><span class="todo">『増鏡』</span>と『蜻蛉日記』</small></li>
+    <li>第3問の実用文 6冊<small>資料や表・グラフを<wbr>読み比べる</small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>書き込む</h3><p>紙と同じように、<wbr>線を引いて考える。</p><ul>
+    <li>本番と同じ紙面の冊子<small>縦書きの冊子を<wbr>そのまま表示</small></li>
+    <li>Apple Pencil か指で<small>冊子に直接書き込める</small></li>
+    <li>解答・解説冊子<small>答えと考え方を<wbr>冊子の形で</small></li>
+    <li>問ごとの解説<small>実用文は、根拠の数値を<wbr>表で確かめる</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></i>語と漢字</h3><p>評論を読む土台を<wbr>少しずつ。</p><ul>
+    <li>入試頻出現代語<small>単語帳で<wbr><span class="todo">998</span>語</small></li>
+    <li>常用漢字表 2,136字<small>書き取りで覚える</small></li>
+    <li>なぞる・見て書く・白紙<small>3つの段階で<wbr>手に覚えさせる</small></li>
+    <li>共通テスト形式 146問<small>過去のセンター試験と<wbr>共通テストの漢字問題</small></li></ul></div>
+   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg></i>気軽に続ける</h3><p>開いてすぐ、<wbr>自分のペースで。</p><ul>
+    <li>アカウント登録なし<small>入れてすぐ使える</small></li>
+    <li>記録はこの端末に<small>書き込み・解答・成績を<wbr>サーバーへ送らない</small></li>
+    <li>広告は買い切りで消せる<small>「購入を復元」で<wbr>機種変更のあとも</small></li>
+    <li>ご意見・不具合を送る<small>設定から送れる</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-label="アプリの中のことばと、評論の冊子に出てくることば（押すと説明が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="評論・小説・古文と第3問の実用文を、設問別に、本番と同じ紙面の冊子で解く。" data-ex="冊子には Apple Pencil か指で書き込める。"><b>設問別演習</b><span>アプリ</span></button></li><li><button type="button" data-m="作品の外に置き、作品の位置を測るもの。作り手の人生、社会の動き、売れ行きやほかの作品との比較など。" data-ex="作品の外に「物差し」を置き、それを当てて作品の位置を測るのである。" data-exja="評論「作品の物差し」より"><b>物差し</b><span>評論</span></button></li><li><button type="button" data-m="第3問の実用文の6冊に付く解説。答えの根拠になる資料の数値を、表で確かめられる（v1.2）。"><b>問ごとの解説</b><span>アプリ</span></button></li><li><button type="button" data-m="「物差し」を、いちばん短く縮めた形。" data-ex="星の数は、そうした「物差し」をいちばん短く縮めた形だといえる。" data-exja="評論「作品の物差し」より"><b>星の数</b><span>評論</span></button></li><li><button type="button" data-m="答えと考え方を、冊子の形で読める。古文2冊の解答も、この形になった（v1.2）。"><b>解答・解説冊子</b><span>アプリ</span></button></li><li><button type="button" data-m="作品の内側にとどまって聴こうとする批評。" data-ex="これに対して、作品の内側にとどまって聴こうとする批評がある。ここでは、それを「内在的批評」と呼んでおこう。" data-exja="評論「作品の物差し」より"><b>内在的批評</b><span>評論</span></button></li><li><button type="button" data-m="入試によく出る現代語の単語帳。v1.1 で語を増やした。"><b>入試頻出現代語</b><span>アプリ</span></button></li><li><button type="button" data-m="ハンスリックが『音楽美論』（1854年）で述べた、音楽の内容。旋律や和声やリズムが組み合わさり、変化しながら一つの全体をなしていく動きそのもの。" data-exja="評論「作品の物差し」より"><b>鳴り響きつつ動く形式</b><span>評論</span></button></li><li><button type="button" data-m="常用漢字2,136字の書き取り。例の語の中で書く字を確かめてから書く。"><b>常用漢字表</b><span>アプリ</span></button></li><li><button type="button" data-m="ハンスリックが音楽の形式をなぞらえたもの。線が絡み合いながら形を生み、目の前でたえず自分を編み直していく。" data-exja="評論「作品の物差し」より"><b>唐草模様</b><span>評論</span></button></li><li><button type="button" data-m="書き取りの3つの段階。薄い字をなぞるところから、何も見ないで書くところまで進む。"><b>なぞる・見て書く・白紙</b><span>アプリ</span></button></li><li><button type="button" data-m="常用漢字表で、過去のセンター試験と共通テストの漢字問題146問を解ける（v1.1）。"><b>共通テスト形式</b><span>アプリ</span></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="評論・小説・古文と第3問の実用文を、設問別に、本番と同じ紙面の冊子で解く。" data-ex="冊子には Apple Pencil か指で書き込める。"><b>設問別演習</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="作品の外に置き、作品の位置を測るもの。作り手の人生、社会の動き、売れ行きやほかの作品との比較など。" data-ex="作品の外に「物差し」を置き、それを当てて作品の位置を測るのである。" data-exja="評論「作品の物差し」より"><b>物差し</b><span>評論</span></button></li><li><button type="button" tabindex="-1" data-m="第3問の実用文の6冊に付く解説。答えの根拠になる資料の数値を、表で確かめられる（v1.2）。"><b>問ごとの解説</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="「物差し」を、いちばん短く縮めた形。" data-ex="星の数は、そうした「物差し」をいちばん短く縮めた形だといえる。" data-exja="評論「作品の物差し」より"><b>星の数</b><span>評論</span></button></li><li><button type="button" tabindex="-1" data-m="答えと考え方を、冊子の形で読める。古文2冊の解答も、この形になった（v1.2）。"><b>解答・解説冊子</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="作品の内側にとどまって聴こうとする批評。" data-ex="これに対して、作品の内側にとどまって聴こうとする批評がある。ここでは、それを「内在的批評」と呼んでおこう。" data-exja="評論「作品の物差し」より"><b>内在的批評</b><span>評論</span></button></li><li><button type="button" tabindex="-1" data-m="入試によく出る現代語の単語帳。v1.1 で語を増やした。"><b>入試頻出現代語</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="ハンスリックが『音楽美論』（1854年）で述べた、音楽の内容。旋律や和声やリズムが組み合わさり、変化しながら一つの全体をなしていく動きそのもの。" data-exja="評論「作品の物差し」より"><b>鳴り響きつつ動く形式</b><span>評論</span></button></li><li><button type="button" tabindex="-1" data-m="常用漢字2,136字の書き取り。例の語の中で書く字を確かめてから書く。"><b>常用漢字表</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="ハンスリックが音楽の形式をなぞらえたもの。線が絡み合いながら形を生み、目の前でたえず自分を編み直していく。" data-exja="評論「作品の物差し」より"><b>唐草模様</b><span>評論</span></button></li><li><button type="button" tabindex="-1" data-m="書き取りの3つの段階。薄い字をなぞるところから、何も見ないで書くところまで進む。"><b>なぞる・見て書く・白紙</b><span>アプリ</span></button></li><li><button type="button" tabindex="-1" data-m="常用漢字表で、過去のセンター試験と共通テストの漢字問題146問を解ける（v1.1）。"><b>共通テスト形式</b><span>アプリ</span></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="ことばの説明" hidden><p class="mq-w"></p><p class="mq-m"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>国語マスター。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/home.jpg" alt="ホームの画面。方眼の地に冊子の表紙「国語マスター 本番の紙面で、解く。」があり、その下に 01 設問別演習、02 通し模試（準備中）、03 入試頻出現代語、04 常用漢字表 のカードが並ぶ。" width="436" height="748" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">ホーム</p>
+   <h3>本番の<wbr><em>紙面</em>で解く。</h3>
+   <p class="txt">ホームには<wbr>冊子の表紙と、<wbr>設問別演習・入試頻出現代語・<wbr>常用漢字表の入口が<wbr>並びます。<wbr>問題は、共通テストと<wbr>同じ紙面の<wbr>縦書きの冊子で<wbr>解きます。</p>
+   <ul class="points"><li>方眼の紙のような<wbr>落ち着いた画面</li><li><span class="todo">通し模試は準備中</span></li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr" style="--scr:#ffffff"><img src="img/kanji.jpg" alt="書き取りの画面。上に「1 / 10」、なぞる・見て書く・白紙の切り替え。「アリュウ（亜流）」の「亜」を、マスの中の薄い字をなぞって書き、下に「消す」「書けた」のボタンがある。" width="436" height="748" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">02</p>
+   <p class="label">常用漢字表</p>
+   <h3>なぞりから<wbr><em>白紙</em>まで書く。</h3>
+   <p class="txt">書き取りは、<wbr>例の語の中で<wbr>書く字を確かめてから、<wbr>薄い字をなぞる・<wbr>見て書く・白紙に書く、の<wbr>3つの段階で進みます。<wbr><span class="todo">まだ書けていない字から<wbr>練習できます。</span></p>
+   <ul class="points"><li>常用漢字表の2,136字</li><li>過去のセンター試験と<wbr>共通テストの漢字問題<wbr>146問を<wbr>「共通テスト形式」で</li></ul>
+  </div>
+ </article>
+  </div>
+  <div class="more">
+   <article class="rv">
+    <p class="label">設問別演習</p>
+    <h3>評論・小説・古文を、<wbr><em>冊子</em>で。</h3>
+    <p class="txt">共通テストの国語の<wbr>形式で作った問題を、<wbr>設問別に<wbr>冊子の形で解きます。<wbr>冊子には<wbr>Apple Pencilか指で<wbr>線を引いたり<wbr>メモしたりできます。</p>
+    <ul class="points"><li>評論は<wbr>5つのジャンルの棚に<wbr>17冊</li><li>古文の解答は<wbr>読みやすい<wbr>解答・解説冊子に</li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">実用文</p>
+    <h3>資料を<wbr><em>読み比べる</em>第3問。</h3>
+    <p class="txt">複数の資料や<wbr>表・グラフを<wbr>読み比べる<wbr>第3問の実用文を、<wbr>6冊収録しています。<wbr>「問ごとの解説」で、<wbr>答えの根拠になる<wbr>資料の数値を<wbr>表で確かめられます。</p>
+    <ul class="points"><li>6冊のうち3冊は無料</li><li><span class="todo">期間限定で<wbr>無料公開の冊子もある</span></li></ul>
+   </article>
+   <article class="rv">
+    <p class="label">入試頻出現代語</p>
+    <h3>入試の<wbr><em>ことば</em>を、<wbr>単語帳で。</h3>
+    <p class="txt">入試によく出る<wbr>現代語を、<wbr>単語帳で覚えます。<wbr>v1.1で<wbr><span class="todo">998</span>語に<wbr>増えました。</p>
+    <ul class="points"><li><span class="todo">覚えた語は<wbr>この端末に記録される</span></li><li><span class="todo">（単語帳の使い方をアプリで確かめて足す）</span></li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">記録</p>
+    <h3>記録は、<wbr><em>この端末</em>に。</h3>
+    <p class="txt">冊子への書き込み・<wbr>解答・成績は、<wbr>この端末の中に<wbr>保存されます。<wbr>アカウント登録はなく、<wbr>記録をサーバーへ<wbr>送ることもありません。</p>
+    <ul class="points"><li><span class="todo">解説の設問ごとの<wbr>「この問題を報告」から、<wbr>気になった点を送れる</span></li><li>設定の<wbr>「ご意見・不具合を送る」</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="try">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">試してみる</p>
+   <h2 class="sec-title">入れる前に、<wbr>少しだけ書く。</h2>
+   <p class="sec-lead">アプリの書き取りと<wbr>冊子への書き込みを、<wbr>このページの上で、<wbr>指やマウスで試せます。</p>
+  </div>
+  <div class="try-grid">
+   <div class="try-block rv">
+    <p class="try-label">常用漢字表の書き取り</p>
+    <h3>なぞって、見て、<wbr><em>白紙</em>で。</h3>
+    <p class="try-txt">「アリュウ」の<wbr>空いたところの字を、<wbr>マスに書きます。<wbr>書けたら<wbr>「書けた」で<wbr>次の段階へ。<wbr>アプリの書き取りの画面の<wbr>1字です。</p>
+    <div class="kaki" id="kaki">
+     <div class="kk-top"><b>書き取り</b><span>例の語から</span></div>
+     <div class="kk-body">
+      <div class="kk-seg" role="group" aria-label="書き取りの段階"><button type="button" data-m="0" aria-pressed="true">① なぞる</button><button type="button" data-m="1" aria-pressed="false">② 見て書く</button><button type="button" data-m="2" aria-pressed="false">③ 白紙</button></div>
+      <div class="kk-word"><p class="kk-yomi">アリュウ</p><p class="kk-go"><span class="kk-blank" aria-label="空いたところ"></span>流</p></div>
+      <div class="kk-padwrap"><div class="kk-pad"><span class="kk-ghost" aria-hidden="true">亜</span><canvas class="ink" role="img" aria-label="字を書くマス。指かマウスで書けます"></canvas></div></div>
+      <p class="kk-hint">薄い字をなぞる・指かマウスで</p>
+      <div class="kk-btns"><button type="button" class="button soft kk-clear">消す</button><button type="button" class="button kk-ok">書けた ›</button></div>
+      <p class="kk-msg" aria-live="polite"></p>
+     </div>
+    </div>
+    <p class="try-note">アプリでは、<wbr>Apple Pencilか指で書きます。<wbr>「見て書く」「白紙」の<wbr>見せ方は<wbr>このページの作りです。</p>
+   </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">冊子に書き込む</p>
+    <h3>紙面に、<wbr><em>線を引く</em>。</h3>
+    <p class="try-txt">評論の冊子の<wbr>はじめの一節です。<wbr>大事だと思うところに<wbr>線を引いたり、<wbr>印をつけたりしてみてください。<wbr>ペンは墨と朱の2色です。</p>
+    <div class="sasshi" id="sasshi">
+     <div class="ss-bar"><span class="kind">第1問 評論</span><b>作品の物差し</b>
+      <div class="ss-tools" role="group" aria-label="ペン"><button type="button" data-c="#1b1e24" aria-pressed="true"><span class="sw" style="background:#1b1e24"></span>墨</button><button type="button" data-c="#c8342a" aria-pressed="false"><span class="sw" style="background:#c8342a"></span>朱</button><button type="button" class="ss-clear">消す</button></div></div>
+     <div class="ss-paper"><div class="ss-inner"><div class="ss-text"><p class="lead">第１問　次の文章は、篠原律「作品の物差し」の一節である。これを読んで、後の問い（問１〜６）に答えよ。（配点　<span class="tcy">45</span>）</p><p>　新しいアルバムが出ると、私は再生ボタンを押す前にストリーミング配信のアプリに並ぶ星の数と短いレビューをいくつか眺めてしまう。星は四つ半。レビューには作り手が長いキュウヨウのあとにこの作品を仕上げたこと、前作よりも売れ行きが伸びていること、いまの若い世代の気分をよく映していることが書かれている。読み終えると、聴く前からもう「聴いたような気分」になる。だが、そこに書かれていたのは、ほとんどがアルバムの外側の事柄だった。</p></div><canvas class="ink" role="img" aria-label="紙面に書き込むところ。指かマウスで線を引けます"></canvas></div></div>
+    </div>
+    <p class="try-note">アプリの冊子（本番と同じ紙面のPDF）の文を、<wbr>このページで組み直したものです。<wbr>書き込みはこのページの中だけで、<wbr>どこにも送られません。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料と購入</p>
+   <h2 class="sec-title">はじめの13冊は、<wbr>無料で。</h2>
+   <p class="sec-lead">はじめから<wbr>収録している13冊と、<wbr>実用文の3冊は<wbr>無料で解けます。<wbr>画面の下には<wbr>広告が出ます。<wbr>広告は買い切りで消せて、<wbr>あとから加わった冊子は<wbr>アプリ内購入で<wbr>解けます。</p>
+  </div>
+  <div class="plans three">
+   <div class="plan rv">
+    <p class="tag">無料</p>
+    <p class="price">0円</p>
+    <p class="desc">画面の下に広告あり・登録不要</p>
+    <ul>
+     <li>設問別演習 はじめの13冊<small>評論・小説・古文</small></li>
+     <li>第3問の実用文 3冊<small><span class="todo">ほかに期間限定で無料の冊子</span></small></li>
+     <li><span class="todo">入試頻出現代語の単語帳</span></li>
+     <li><span class="todo">常用漢字表の書き取りと<wbr>共通テスト形式</span></li>
+     <li>冊子への書き込み</li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.08s">
+    <p class="tag">広告を消す</p>
+    <p class="price"><span class="todo">500円</span><small>買い切り</small></p>
+    <p class="desc">一度の購入で、<wbr>広告が出なくなります。</p>
+    <ul>
+     <li>広告なし<small>冊子の画面も</small></li>
+     <li>機種変更のときは<wbr>「購入を復元」<small>同じ Apple アカウントで</small></li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.16s">
+    <p class="tag">あとから加わった冊子</p>
+    <p class="price">アプリ内購入</p>
+    <p class="desc"><span class="todo">（価格と、1冊ごとかまとめてかを、アプリとストアで確かめる）</span></p>
+    <ul>
+     <li>評論の追加 10冊<small>5つのジャンルの棚に</small></li>
+     <li>古文『蜻蛉日記』</li>
+     <li><span class="todo">第3問の実用文の残りの冊子</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">期間限定の無料公開は、<wbr>時期によって変わります。<wbr>価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/kokugo-icon.png" alt="" width="112" height="112">
+  <h2 class="will-draw"><span class="nw">本番の紙面で、</span><span class="nw"><span class="pen">解く<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9C18 5 34 12 52 8S86 4 98 8"/></svg></span>。</span></h2>
+  <p class="sub">国語マスター<br>共通テスト国語</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E5%9B%BD%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6832473283" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・広告あり</li>
+   <li>アプリ内課金あり</li>
+   <li>iPhone・iPad</li>
+   <li>iOS 18.0以降</li>
+   <li>v1.2</li>
+  </ul>
+  <div class="related">
+   <a href="https://ottub.github.io/kokugo/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/kokugo/privacy-policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="https://ottub.github.io/kokugo/terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../sugoku-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面写真は<wbr>実際のアプリのものです。「試してみる」の紙面は<wbr>アプリの文を<wbr>このページで組み直したものです。アップデートで<wbr>表示や収録内容が<wbr>変わることがあります。Apple、App Store、Apple Pencil、iPhone、iPad は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ // 入手の帯が見えたら、見出しの「解く」の下に朱の線を引く
+ if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
+ else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
+ // 指・マウス・ペンで線を引ける面（書き取りのマスと、冊子の紙面で使う）。線は覚えておき、大きさが変わったら引き直す
+ const inkPad=(cv,opt)=>{
+  const ctx=cv.getContext('2d'),strokes=[];let cur=null;
+  const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw()};
+  const line=s=>{const p=s.pts;ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length;k++)ctx.lineTo(p[k][0],p[k][1]);ctx.stroke()};
+  const redraw=()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(line)};
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:opt.color(),w:opt.width(cv),pts:[pos(e)]};strokes.push(cur);redraw()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push(pos(e));redraw()});
+  const end=()=>{if(cur&&opt.onStroke)opt.onStroke();cur=null};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
+  fit();
+  return{clear:()=>{strokes.length=0;cur=null;redraw()},count:()=>strokes.length};
+ };
+ // 書き取り：① なぞる → ② 見て書く → ③ 白紙 の順に、「亜流」の「亜」を書く
+ const kk=document.getElementById('kaki');
+ if(kk){
+  const segs=[...kk.querySelectorAll('.kk-seg button')],ghost=kk.querySelector('.kk-ghost'),blank=kk.querySelector('.kk-blank'),hint=kk.querySelector('.kk-hint'),msg=kk.querySelector('.kk-msg'),ok=kk.querySelector('.kk-ok');
+  const hints=['薄い字をなぞる・指かマウスで','上の字を見て書く・指かマウスで','何も見ないで書く・指かマウスで'],names=['① なぞる','② 見て書く','③ 白紙'];
+  const pad=inkPad(kk.querySelector('canvas'),{color:()=>'#1b1e24',width:cv=>Math.max(6,cv.getBoundingClientRect().width*.045),onStroke:()=>{msg.textContent=''}});
+  let m=0,fin=false;
+  const setMode=n=>{m=n;fin=false;segs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));ghost.hidden=n!==0;blank.textContent=n===1?'亜':'';blank.className='kk-blank'+(n===1?' show':'');hint.textContent=hints[n];ok.textContent='書けた ›';pad.clear()};
+  segs.forEach((b,k)=>b.addEventListener('click',()=>{setMode(k);msg.textContent=''}));
+  kk.querySelector('.kk-clear').addEventListener('click',()=>pad.clear());
+  ok.addEventListener('click',()=>{
+   if(fin){segs.forEach(b=>b.classList.remove('done'));setMode(0);msg.textContent='';return}
+   if(!pad.count()){msg.textContent='マスに字を書いてから押してください。';return}
+   segs[m].classList.add('done');
+   if(m<2){const n=m+1;setMode(n);msg.textContent=names[n-1]+'ができました。次は「'+names[n]+'」。';return}
+   fin=true;ghost.hidden=false;blank.textContent='亜';blank.className='kk-blank ans';ok.textContent='もう一度';
+   msg.textContent='「亜流」の「亜」。薄い字と重ねて、見くらべてください。';
+  });
+  setMode(0);
+ }
+ // 冊子：紙面に墨か朱のペンで書き込む
+ const ss=document.getElementById('sasshi');
+ if(ss){
+  const pens=[...ss.querySelectorAll('.ss-tools [data-c]')];let col=pens[0].dataset.c;
+  pens.forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;pens.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+  const pad=inkPad(ss.querySelector('canvas'),{color:()=>col,width:()=>2.6});
+  ss.querySelector('.ss-clear').addEventListener('click',()=>pad.clear());
+ }
+ // 流れる帯：ことばを押すと帯が止まり、その説明を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
+   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
+ }
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

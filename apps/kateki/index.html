@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<title>カテキ — 指導の予定も、月謝の計算も。｜i want</title>
+<meta name="description" content="カテキは、家庭教師のための指導管理アプリです。指導日のカレンダー、指導の記録とレポート、受け取る金額と確定申告用の集計を、先生・生徒・保護者がひとつのアプリで使えます。先生は無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/kateki/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カテキ — 指導の予定も、月謝の計算も。">
+<meta property="og:description" content="家庭教師のための指導管理アプリ。生徒・指導日・成績・月謝を、まとめて管理。">
+<meta property="og:url" content="https://ottub.github.io/apps/kateki/">
+<meta property="og:image" content="https://ottub.github.io/assets/kateki-ad.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* カテキの見た目（出どころは apps/README.md）。iOS の灰色の地に白いカード、青のボタン、丸いカプセルのボタン。有料版の札はカレンダーの「テスト期間を登録」の橙 */
+:root{
+  --bg:#f2f2f7;--bg-2:#e9ecf3;--surface:#ffffff;--ink:#1c1c1e;--muted:#636366;--line:#e5e5ea;
+  --accent:#3878de;--accent-ink:#2a5bc0;--accent-fill:#2e64ca;--on-accent:#ffffff;--accent-soft:#dce3f4;
+  --accent-2:#4c96eb;
+  --pro:#ff8d28;--pro-ink:#b45309;--pro-soft:#fff1e6;
+  --hero-bg:radial-gradient(110% 80% at 88% 8%,#dce3f4 0%,#f2f2f7 62%);
+  --band-bg:linear-gradient(180deg,#1d5ebd,#0c3372);
+  --scr:#f2f2f7;
+  --radius:16px;--radius-sm:12px;--radius-btn:999px;--radius-tile:12px;--radius-chip:16px;
+  --icon-shadow:0 8px 24px #1d5ebd33;
+}
+/* 下書きの印：Macで本体と照らして確かめる値（仕上げで外す） */
+.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
+/* はじめの画面：写真が1枚なので電話は1台（写真が撮れたら .one を外して2台にする） */
+.hero-stage.one .p1{left:19%;top:3%;transform:rotate(-3deg)}
+.hero-stage.one .chip.c1{right:-4%;bottom:10%}
+/* ② 浮かぶ電話：上部の電話がゆっくり上下する（札は共通の作りで、もともと揺れている） */
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .p1{animation:bob 7s ease-in-out infinite}
+ .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
+}
+@keyframes bob{50%{translate:0 -12px}}
+/* ③ 背景の色のにじみ：上部の電話の裏の、アプリの青と墨の光が、20秒ほどかけてゆっくり漂う */
+.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,var(--ink),transparent);opacity:.14}
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
+ .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
+}
+@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
+@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
+/* 立場の札（先生・生徒・保護者） */
+.role{display:inline-block;font:700 11px/1 var(--font);letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:5px 9px;margin-left:auto}
+.group h3{flex-wrap:wrap}
+/* 見出しが1行7字あるので、化学（1行6字まで）より小さくして左の列に収める */
+.hero h1{font-size:clamp(34px,4.8vw,62px)}
+/* 機能の続き（画面写真のないもの） */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
+.more article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,3.5vw,40px)}
+.more h3{font:var(--head-weight) clamp(24px,2.8vw,32px)/1.3 var(--font-head);margin-top:10px}
+.more h3 em{font-style:normal;color:var(--accent-ink)}
+.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1160px}
+@media(max-width:980px){.plans.three{grid-template-columns:minmax(0,1fr);max-width:620px}}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+/* ⑤ 線を描く：入手の帯が見えたとき、カレンダーの「30」に青が入り、チェックの印が描かれる（アイコンのカレンダーとチェック） */
+.calrow{display:flex;justify-content:center;margin:6px 0 14px}
+.calrow svg{width:min(300px,100%);height:auto;overflow:visible}
+.cal-wk text{font:600 10px/1 var(--font);fill:var(--muted);text-anchor:middle}
+.cal-d text{font:600 15px/1 var(--font);fill:var(--ink);text-anchor:middle}
+.cal-sel{fill:var(--accent-fill)}
+.cal-chk{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.cal-n30{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .js .will-draw .cal-sel{transform-box:fill-box;transform-origin:center;scale:.2;opacity:0}
+ .js .will-draw .cal-chk{stroke-dashoffset:1}
+ .js .will-draw .cal-n30{opacity:1}
+ .js .will-draw.is-seen .cal-sel{animation:pop .5s cubic-bezier(.3,1.4,.5,1) .4s forwards}
+ .js .will-draw.is-seen .cal-n30{animation:fade .3s ease .4s forwards}
+ .js .will-draw.is-seen .cal-chk{animation:draw .6s cubic-bezier(.4,.1,.3,1) .85s forwards}
+}
+@keyframes pop{to{scale:1;opacity:1}}
+@keyframes fade{to{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 流れる帯：アプリの中のことばが横に流れ、押すと止まって説明が出る（英語のページと同じ作り） */
+.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-2);margin-left:44px}
+.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 70s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1c1c1e;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
+.mq-m{font-size:14px;line-height:1.7;margin:0}
+.mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
+.mq-ja{font-size:12.5px;color:#5b616e;margin:0}
+.mq-en:empty,.mq-ja:empty{display:none}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:#5b616e;cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+.marquee .mq-pop{position:fixed}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+/* 試してみる：つながるまでの3つの手順と、記録が生徒・保護者に届くまでの流れを、ページの上で順に見る */
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
+.try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
+.try-block h3 em{font-style:normal;color:var(--accent-ink)}
+.try-txt{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+.try-note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+.try-block [hidden]{display:none!important}
+/* つながるまで（手順を1つずつ送る） */
+.steps{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px}
+.st-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.st-n{font:700 12px/1 var(--font);background:var(--ink);color:var(--bg);border-radius:999px;padding:5px 10px}
+.st-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.st-bar i{display:block;height:100%;width:33.3%;background:var(--accent-fill);transition:width .3s}
+.st-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:178px}
+.st-who{display:inline-block;font:700 11px/1 var(--font);letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:5px 9px}
+.st-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--accent-fill);color:#fff;margin:12px 0 10px}
+.st-ico svg{width:26px;height:26px}
+.st-h{font:800 17px/1.45 var(--font);margin:0 0 4px}
+.st-t{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
+.st-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.st-btns button{min-height:48px;padding:0 16px;font-size:14px}
+.st-btns button[disabled]{opacity:.4;cursor:default;transform:none}
+/* 記録が届くまで（先生が書いた見本が、生徒と保護者の欄に届く） */
+.flow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.flow{grid-template-columns:minmax(0,1fr)}}
+.pane{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px}
+.pane-h{display:flex;align-items:center;gap:8px;font:800 14px/1.3 var(--font);margin:0 0 12px}
+.pane-h .st-who{margin-left:auto}
+.f-lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.f-row{margin:0 0 14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg-2);border-radius:999px;padding:3px}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:40px;border-radius:999px;font:700 13px/40px var(--font);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--accent-ink);box-shadow:0 1px 3px #0000001f}
+.seg button:focus-visible,.lv button:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px}
+.lv{display:flex;gap:6px}
+.lv button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line);font:700 15px/1 var(--font);color:var(--ink)}
+.lv button[aria-pressed=true]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+.f-txt{box-sizing:border-box;width:100%;min-height:76px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font:15px/1.6 var(--font);color:var(--ink)}
+.f-txt:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px;border-color:transparent}
+.f-err{font-size:13px;font-weight:700;color:#b3261e;margin:6px 0 0}
+.f-save{width:100%;min-height:50px;font-size:15px}
+.inbox{display:grid;gap:10px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:box-shadow .4s,border-color .4s}
+.box.got{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.box-h{display:flex;align-items:center;gap:8px;font:700 13px/1.3 var(--font);margin:0 0 8px}
+.box-h .st-who{margin-left:auto}
+.box-empty{font-size:13px;color:var(--muted);margin:0}
+.box-k{font-size:11.5px;font-weight:700;color:var(--muted);margin:6px 0 2px}
+.box-v{font-size:14.5px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.stars{color:var(--pro);letter-spacing:2px;font-size:16px}
+.stars i{font-style:normal;color:#c7c7cc}
+.again{min-height:44px;padding:0 22px;font-size:14px;margin-top:12px}
+@media (max-width:480px){.try-block{padding:18px 12px}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.st-bar i,.box{transition:none}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/kateki-icon.png" alt="" width="26" height="26">カテキ</a>
+ <nav aria-label="このページの中">
+  <a href="#cando">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料と有料版</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/kateki-icon.png" alt="カテキのアプリアイコン" width="72" height="72">
+    <div><strong>カテキ</strong><span>家庭教師の指導管理</span></div>
+   </div>
+   <h1><span class="l">指導の予定も、</span><span class="l"><em>月謝</em>の計算も。</span></h1>
+   <p class="lead">家庭教師のための<wbr>指導管理アプリ。<wbr>生徒・指導日・成績・月謝を<wbr>まとめて管理し、<wbr>先生が書いた記録や<wbr>指導レポートは、<wbr>生徒と保護者の<wbr>アプリに届きます。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E3%82%AB%E3%83%86%E3%82%AD/id6789912177" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#try">流れを見てみる</a>
+   </div>
+   <p class="hero-note"><span>先生は無料で始められる</span><span>生徒・保護者は無料</span><span>先生・生徒・保護者</span><span>iPhone</span></p>
+  </div>
+  <div class="hero-stage one rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
+   <div class="phone p1"><div class="scr"><img src="img/calendar.jpg" alt="カレンダーの画面。7月の表で指導のある日に時刻が出ていて、30日の数学の指導 17:00〜18:00 が下に並ぶ" width="488" height="936"></div></div>
+   <div class="chip c1" aria-hidden="true">次の指導・7月30日<b><em>17:00</em></b></div>
+   <div class="chip c2" aria-hidden="true">生徒・保護者と<b>QRでつながる</b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b>3<small>つの立場</small></b><span>先生・生徒・<wbr>保護者</span></div>
+  <div><b>0<small>円</small></b><span>生徒・保護者は<wbr>無料</span></div>
+  <div><b><span class="todo">12</span><small>桁</small></b><span>生徒コードで<wbr>つながる</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">先生が書いて、<br>生徒と保護者に届く。</h2>
+   <p class="sec-lead">ひとつのアプリの中で、<wbr>最初に立場を選んで使います。<wbr>先生は予定・記録・おかねを、<wbr>生徒と保護者は<wbr>届いたものを見ます。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10h16M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></svg></i>予定と記録<span class="role">先生</span></h3><p>授業の前後が<wbr>この画面で済む。</p><ul>
+    <li>指導日カレンダー<small><span class="todo">月・週の表示と、<wbr>生徒ごとの色の印</span></small></li>
+    <li>「やること」の画面<small>その日の授業の記録や、<wbr>返事が要る連絡へすぐ移れる</small></li>
+    <li>指導の記録<small>実施・欠席・振替と、<wbr>保護者に届く「今日の一言」</small></li>
+    <li>月次レポート<small>月末に自動で送れる。<wbr><span class="todo">文はAIでも作れる</span></small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5zM3 10h18M7 14.5h3"/></svg></i>生徒とおかね<span class="role">先生</span></h3><p>契約・コマ数・金額を<wbr>まとめて。</p><ul>
+    <li>生徒ごとの契約とコマ数<small>単価、割り当て・消費・残り</small></li>
+    <li>受け取る金額の自動計算<small>月ごとの受取・入金済み・未収</small></li>
+    <li>確定申告用の集計<small>所得・月別の収入・<wbr>CSVの書き出し</small></li>
+    <li>報告をGoogleドライブへ<small>記録を保存するたびに<wbr>報告のファイルを書き直す</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></i>見て、聞く<span class="role">生徒</span></h3><p>次の指導と、<wbr>やったことが分かる。</p><ul>
+    <li>カレンダー<small>次の指導がいつか<wbr>ひと目で分かる</small></li>
+    <li>指導レポートと成績<small>理解度の星と宿題、<wbr>成績の推移</small></li>
+    <li>先生への質問<small>写真をつけて送れる。<wbr>答える前の質問も<wbr>ノートに残る</small></li>
+    <li>生徒コードのQR<small>先生に読み取ってもらって<wbr>つながる</small></li></ul></div>
+   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></i>見守る<span class="role">保護者</span></h3><p>今月の授業と<wbr>子どもの様子。</p><ul>
+    <li>ホーム<small>最新の指導レポートと<wbr>今週の授業</small></li>
+    <li>欠席・振替の連絡<small>先生に届き、<wbr>通知でも知らせる</small></li>
+    <li>契約<small>いまの契約と<wbr>残りのコマ数</small></li>
+    <li>担当の先生<small>先生のプロフィール</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-label="アプリの中のことば（押すと説明が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="先生の画面。その日の授業の記録や、返事が要る連絡へすぐ移れる。" data-ex="v1.3.0 で、先生・生徒・保護者の画面を新しくしたときに加わった。"><b>やること</b><span>先生</span></button></li><li><button type="button" data-m="指導の記録に書く一言。保護者に届く。" data-ex="記録では、実施・欠席・振替の扱いと理解度もあわせて残す。"><b>今日の一言</b><span>先生</span></button></li><li><button type="button" data-m="指導の記録で選ぶ、その日の授業の扱い。"><b>実施・欠席・振替</b><span>先生</span></button></li><li><button type="button" data-m="指導の記録に残す、その日の理解の度合い。" data-ex="生徒の指導レポートでは星で表示される。"><b>理解度</b><span>先生</span></button></li><li><button type="button" data-m="指導報告の下書きを作るボタン。確認なしで置き換わり、「元に戻す」で元の文に戻せる。" data-ex="v1.2.7 から。"><b>下書きを作る</b><span>先生</span></button></li><li><button type="button" data-m="月ごとのレポート。月末に自動で送るスイッチと、「文章を作る」がある。" data-ex="AIで作る月次レポートには、生徒の名前を入れない（v1.2.7）。"><b>月次レポート</b><span>先生</span></button></li><li><button type="button" data-m="Googleドライブにつなぐと、指導記録を保存するたびに、マイドライブの「カテキ」フォルダにある報告のファイルを書き直す。" data-ex="会社ごとの「今すぐ保存」で、その場で保存することもできる（v1.2.8）。"><b>報告をAIに渡す</b><span>先生</span></button></li><li><button type="button" data-m="おかねの画面で、受け取る金額のうち、まだ入金されていないもの。" data-ex="月ごとに、受取・入金済み・未収を並べる。"><b>未収</b><span>先生</span></button></li><li><button type="button" data-m="1年の所得（収入−経費）と月別の収入をまとめる画面。CSVに書き出せる。"><b>確定申告</b><span>先生</span></button></li><li><button type="button" data-m="生徒のアプリに出るコード。先生がQRを読み取るか、手入力して、生徒とつながる。"><b>生徒コード</b><span>生徒</span></button></li><li><button type="button" data-m="カレンダーの画面にあるボタン。「予定を追加」と並ぶ。"><b>テスト期間を登録</b><span>生徒</span></button></li><li><button type="button" data-m="先生に質問を送る画面。写真をつけて送れる。" data-ex="先生が答える前の質問もノートに残り、テスト前に見返せる（v1.3.0）。"><b>しつもん</b><span>生徒</span></button></li><li><button type="button" data-m="保護者のアプリから先生へ送る連絡。先生に届き、通知でも知らせる（v1.3.0）。"><b>欠席・振替の連絡</b><span>保護者</span></button></li><li><button type="button" data-m="保護者のアプリの「契約」で見られる、いまの契約の残り。"><b>残りのコマ数</b><span>保護者</span></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="先生の画面。その日の授業の記録や、返事が要る連絡へすぐ移れる。" data-ex="v1.3.0 で、先生・生徒・保護者の画面を新しくしたときに加わった。"><b>やること</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="指導の記録に書く一言。保護者に届く。" data-ex="記録では、実施・欠席・振替の扱いと理解度もあわせて残す。"><b>今日の一言</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="指導の記録で選ぶ、その日の授業の扱い。"><b>実施・欠席・振替</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="指導の記録に残す、その日の理解の度合い。" data-ex="生徒の指導レポートでは星で表示される。"><b>理解度</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="指導報告の下書きを作るボタン。確認なしで置き換わり、「元に戻す」で元の文に戻せる。" data-ex="v1.2.7 から。"><b>下書きを作る</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="月ごとのレポート。月末に自動で送るスイッチと、「文章を作る」がある。" data-ex="AIで作る月次レポートには、生徒の名前を入れない（v1.2.7）。"><b>月次レポート</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="Googleドライブにつなぐと、指導記録を保存するたびに、マイドライブの「カテキ」フォルダにある報告のファイルを書き直す。" data-ex="会社ごとの「今すぐ保存」で、その場で保存することもできる（v1.2.8）。"><b>報告をAIに渡す</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="おかねの画面で、受け取る金額のうち、まだ入金されていないもの。" data-ex="月ごとに、受取・入金済み・未収を並べる。"><b>未収</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="1年の所得（収入−経費）と月別の収入をまとめる画面。CSVに書き出せる。"><b>確定申告</b><span>先生</span></button></li><li><button type="button" tabindex="-1" data-m="生徒のアプリに出るコード。先生がQRを読み取るか、手入力して、生徒とつながる。"><b>生徒コード</b><span>生徒</span></button></li><li><button type="button" tabindex="-1" data-m="カレンダーの画面にあるボタン。「予定を追加」と並ぶ。"><b>テスト期間を登録</b><span>生徒</span></button></li><li><button type="button" tabindex="-1" data-m="先生に質問を送る画面。写真をつけて送れる。" data-ex="先生が答える前の質問もノートに残り、テスト前に見返せる（v1.3.0）。"><b>しつもん</b><span>生徒</span></button></li><li><button type="button" tabindex="-1" data-m="保護者のアプリから先生へ送る連絡。先生に届き、通知でも知らせる（v1.3.0）。"><b>欠席・振替の連絡</b><span>保護者</span></button></li><li><button type="button" tabindex="-1" data-m="保護者のアプリの「契約」で見られる、いまの契約の残り。"><b>残りのコマ数</b><span>保護者</span></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="ことばの説明" hidden><p class="mq-w"></p><p class="mq-m"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>カテキ。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/calendar.jpg" alt="カレンダーの画面。2026年7月の表で、指導のある24日・27日・30日に17:00と出ている。30日を選ぶと、数学 17:00〜18:00 の指導と「予定を追加」「テスト期間を登録」のボタンが並ぶ。" width="488" height="936" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">カレンダー</p>
+   <h3>次の指導が、<wbr><em>ひと目で</em>。</h3>
+   <p class="txt">月の表で、<wbr>指導のある日に<wbr>時刻が出ます。<wbr>日を選ぶと<wbr>その日の指導が並び、<wbr>科目と時間が<wbr>すぐに分かります。<wbr>予定の追加や<wbr>テスト期間の登録も<wbr>ここから。</p>
+   <ul class="points"><li>指導のある日に<wbr>時刻を表示</li><li><span class="todo">テスト期間は<wbr>オレンジの印で表示</span></li></ul>
+  </div>
+ </article>
+  </div>
+  <div class="more">
+   <article class="rv">
+    <p class="label">指導の記録</p>
+    <h3>授業のあとは、<wbr><em>一言</em>から。</h3>
+    <p class="txt">「やること」の画面から、<wbr>その日の授業の記録へ<wbr>すぐ移れます。<wbr>実施・欠席・振替を選び、<wbr>保護者に届く<wbr>「今日の一言」と<wbr>理解度を残します。<wbr>書いた記録は、<wbr>生徒と保護者の<wbr>アプリに届きます。</p>
+    <ul class="points"><li>理解度は<span class="todo">1〜5</span>の5段階</li><li>報告の下書きは<wbr>「元に戻す」で<wbr>前の文に戻せる</li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">おかね</p>
+    <h3>受け取る金額と、<wbr><em>確定申告</em>。</h3>
+    <p class="txt">月ごとに、<wbr>受け取る金額・入金済み・未収を<wbr>生徒ごとに並べます。<wbr>確定申告の画面では<wbr>1年の所得（収入−経費）と<wbr>月別の収入を見て、<wbr>CSVに書き出せます。</p>
+    <ul class="points"><li>生徒ごとの受取と入金を<wbr>一覧で</li><li><span class="todo">青色申告の切り替え</span></li></ul>
+   </article>
+   <article class="rv">
+    <p class="label">つながる</p>
+    <h3>QRで、<wbr><em>生徒と保護者</em>へ。</h3>
+    <p class="txt">生徒のアプリに出る<wbr>生徒コードのQRを、<wbr>先生が読み取ってつながります。<wbr>コードの手入力もできます。<wbr>保護者からの<wbr>欠席・振替の連絡は<wbr>先生に届き、<wbr>通知でも知らせます。</p>
+    <ul class="points"><li>生徒の質問は<wbr>写真つきで届く</li><li>送れなかった写真は<wbr>自動で送り直す</li></ul>
+   </article>
+   <article class="rv" style="--d:.1s">
+    <p class="label">AIとGoogleドライブ</p>
+    <h3>報告づくりを、<wbr><em>AI</em>と。</h3>
+    <p class="txt">指導報告の<wbr>「下書きを作る」や、<wbr>月次レポートの<wbr>「文章を作る」が<wbr>あります。<wbr>「報告をAIに渡す」は<wbr>Googleドライブにつなぐと、<wbr>記録を保存するたびに<wbr>マイドライブの<wbr>「カテキ」フォルダの<wbr>ファイルを書き直します。</p>
+    <ul class="points"><li>AIに送る文章では<wbr>生徒の名前を伏せる</li><li>会社ごとの<wbr>「今すぐ保存」も<wbr>できる</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="try">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">試してみる</p>
+   <h2 class="sec-title">入れる前に、<wbr>流れだけ。</h2>
+   <p class="sec-lead">先生と生徒が<wbr>つながるまでと、<wbr>先生の記録が<wbr>生徒と保護者に<wbr>届くまでを、<wbr>このページの上で<wbr>順に見られます。</p>
+  </div>
+  <div class="try-grid">
+   <div class="try-block rv">
+    <p class="try-label">つながるまで</p>
+    <h3>QRを読んで、<wbr><em>つながる</em>。</h3>
+    <p class="try-txt">はじめに、<wbr>先生と生徒をつなぎます。<wbr>「次へ」で<wbr>3つの手順を<wbr>順に見られます。</p>
+    <div class="steps" id="steps">
+     <div class="st-top"><span class="st-n" aria-live="polite">1 / 3</span><span class="st-bar"><i></i></span></div>
+     <div class="st-card" data-i="0">
+      <span class="st-who">生徒</span>
+      <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></div>
+      <p class="st-h">アプリで「生徒」を選ぶ</p>
+      <p class="st-t">最初に立場を選びます。<wbr>生徒のアプリには、<wbr>その生徒の<wbr>生徒コードのQRが<wbr>出ます。</p>
+     </div>
+     <div class="st-card" data-i="1" hidden>
+      <span class="st-who">先生</span>
+      <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></div>
+      <p class="st-h">先生がQRを読み取る</p>
+      <p class="st-t">先生のアプリで<wbr>生徒を追加するときに、<wbr>生徒のQRを読み取ります。<wbr>生徒コード<span class="todo">12桁</span>の<wbr>手入力でも追加できます。</p>
+     </div>
+     <div class="st-card" data-i="2" hidden>
+      <span class="st-who">先生・生徒・保護者</span>
+      <div class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+      <p class="st-h">記録とレポートが届く</p>
+      <p class="st-t">つながると、<wbr>先生の指導の記録や<wbr>指導レポートが、<wbr>生徒<span class="todo">と保護者</span>の<wbr>アプリに届きます。<wbr>保護者からの<wbr>欠席・振替の連絡は<wbr>先生に届きます。</p>
+     </div>
+     <div class="st-btns"><button type="button" class="button soft st-prev" disabled>前へ</button><button type="button" class="button st-next">次へ</button></div>
+    </div>
+   </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">記録が届くまで</p>
+    <h3>先生が書くと、<wbr><em>届く</em>。</h3>
+    <p class="try-txt">授業のあとの<wbr>指導の記録を、<wbr>先生になったつもりで<wbr>つけてみてください。<wbr>「記録を保存」を押すと、<wbr>右の生徒と保護者の欄に<wbr>届きます。</p>
+    <div class="flow" id="flow">
+     <form class="pane" novalidate>
+      <p class="pane-h">指導の記録<span class="st-who">先生</span></p>
+      <div class="f-row"><span class="f-lbl" id="f-st">この日の授業</span><div class="seg" role="group" aria-labelledby="f-st"><button type="button" data-v="実施" aria-pressed="true">実施</button><button type="button" data-v="欠席" aria-pressed="false">欠席</button><button type="button" data-v="振替" aria-pressed="false">振替</button></div></div>
+      <div class="f-row"><span class="f-lbl" id="f-lv">理解度（<span class="todo">1〜5</span>）</span><div class="lv" role="group" aria-labelledby="f-lv"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div></div>
+      <div class="f-row"><label class="f-lbl" for="f-msg">今日の一言（保護者に届く・必ず書く）</label><textarea class="f-txt" id="f-msg" maxlength="80" placeholder="例：今日は文章題を中心に進めました。"></textarea><p class="f-err" hidden aria-live="polite">今日の一言を書いてください。保護者に届く一言です。</p></div>
+      <button type="submit" class="button f-save">記録を保存</button>
+     </form>
+     <div class="inbox" aria-live="polite">
+      <div class="box" data-to="student">
+       <p class="box-h">きろく<span class="st-who">生徒</span></p>
+       <p class="box-empty">まだ届いていません</p>
+       <div class="box-body" hidden><p class="box-k">この日の授業</p><p class="box-v b-st"></p><p class="box-k">理解度</p><p class="box-v b-lv"></p></div>
+      </div>
+      <div class="box" data-to="parent">
+       <p class="box-h">ホーム<span class="st-who">保護者</span></p>
+       <p class="box-empty">まだ届いていません</p>
+       <div class="box-body" hidden><p class="box-k">この日の授業</p><p class="box-v b-st"></p><p class="box-k">今日の一言</p><p class="box-v b-msg"></p></div>
+      </div>
+      <button type="button" class="button soft again" hidden>もう一度</button>
+     </div>
+    </div>
+    <p class="try-note">このページで作った見本の図です。<wbr>アプリの実際の画面や、<wbr>生徒と保護者に<wbr>届く中身の並びとは<wbr>違います。<wbr>書いた文はどこにも送られません。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料と有料版</p>
+   <h2 class="sec-title">先生は無料で、<wbr>生徒と保護者も<wbr>無料。</h2>
+   <p class="sec-lead">先生は無料で使えて、<wbr>無料のあいだは<wbr>先生の画面に<wbr>広告が出ます。<wbr>広告を消して<wbr><span class="todo">AIの文作りなどを</span><wbr>使いたい先生には、<wbr>有料版があります。</p>
+  </div>
+  <div class="plans three">
+   <div class="plan rv">
+    <p class="tag">先生・無料</p>
+    <p class="price">0円</p>
+    <p class="desc">先生の画面に広告<span class="todo">が1つ</span></p>
+    <ul>
+     <li>指導日カレンダーと<wbr>「やること」の画面</li>
+     <li>指導の記録<small>生徒と保護者のアプリに届く</small></li>
+     <li>生徒ごとの契約とコマ数</li>
+     <li>受け取る金額の計算と<wbr><span class="todo">確定申告用の集計</span></li>
+     <li>QRで生徒・保護者とつながる</li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.08s">
+    <p class="tag">先生・有料版</p>
+    <p class="price">1,980円<small>／月</small></p>
+    <p class="desc">年額 19,000円、<wbr>買い切り 3,000円もあります</p>
+    <ul>
+     <li>広告なし</li>
+     <li><span class="todo">AIで文を作る</span><small class="todo">指導報告の下書き・月次レポート</small></li>
+     <li><span class="todo">（買い切りで使える範囲と、ほかの中身をアプリで確かめて足す）</span></li>
+    </ul>
+   </div>
+   <div class="plan rv" style="--d:.16s">
+    <p class="tag">生徒・保護者</p>
+    <p class="price">0円</p>
+    <p class="desc"><span class="todo">広告なし。</span>先生とつながって使う</p>
+    <ul>
+     <li>生徒<small>カレンダー・指導レポートと成績・先生への質問</small></li>
+     <li>保護者<small>今週の授業・指導レポート・契約と残りのコマ数</small></li>
+     <li>保護者から先生へ<wbr>欠席・振替の連絡</li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">月額と年額は<wbr>自動で更新されます。<wbr>価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/kateki-icon.png" alt="" width="112" height="112">
+  <div class="calrow will-draw" aria-hidden="true"><svg viewBox="0 0 300 64"><g class="cal-wk"><text x="22" y="10">日</text><text x="64" y="10">月</text><text x="106" y="10">火</text><text x="148" y="10">水</text><text x="190" y="10">木</text><text x="232" y="10">金</text><text x="274" y="10">土</text></g><g class="cal-d"><text x="22" y="44">26</text><text x="64" y="44">27</text><text x="106" y="44">28</text><text x="148" y="44">29</text><rect class="cal-sel" x="171" y="20" width="38" height="40" rx="10"/><text class="cal-n30" x="190" y="44">30</text><text x="232" y="44">31</text></g><path class="cal-chk" pathLength="1" d="M180 40l7 7 13-15"/></svg></div>
+  <h2><span class="nw">指導の予定も、</span><span class="nw">月謝の計算も。</span></h2>
+  <p class="sub">カテキ<br>家庭教師のための指導管理アプリ</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E3%82%AB%E3%83%86%E3%82%AD/id6789912177" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・アプリ内課金あり</li>
+   <li>iPhone</li>
+   <li>iOS 17.0以降</li>
+   <li>v1.3.0</li>
+  </ul>
+  <div class="related">
+   <a href="https://ottub.github.io/kateki-site/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/kateki-site/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../sugoku-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面写真は<wbr>実際のアプリのものです。「試してみる」の図は<wbr>このページで作った見本です。アップデートで<wbr>表示や内容が<wbr>変わることがあります。Apple、App Store、iPhone は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ // 入手の帯が見えたら、カレンダーの「30」に印をつける
+ if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
+ else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
+ // つながるまで：3つの手順を「前へ」「次へ」で送る
+ const st=document.getElementById('steps');
+ if(st){
+  const cards=[...st.querySelectorAll('.st-card')],prev=st.querySelector('.st-prev'),next=st.querySelector('.st-next');let i=0;
+  const show=()=>{cards.forEach((c,k)=>{c.hidden=k!==i});st.querySelector('.st-n').textContent=(i+1)+' / '+cards.length;st.querySelector('.st-bar i').style.width=((i+1)/cards.length*100)+'%';prev.disabled=i===0;next.textContent=i===cards.length-1?'はじめから':'次へ'};
+  prev.addEventListener('click',()=>{if(i>0){i--;show();if(i===0)next.focus()}});
+  next.addEventListener('click',()=>{i=i<cards.length-1?i+1:0;show()});
+  show();
+ }
+ // 記録が届くまで：先生の欄で選んだ・書いたものを、生徒と保護者の欄に出す（どこにも送らない）
+ const fl=document.getElementById('flow');
+ if(fl){
+  const form=fl.querySelector('form'),msg=fl.querySelector('#f-msg'),err=fl.querySelector('.f-err'),again=fl.querySelector('.again'),boxes=[...fl.querySelectorAll('.box')];
+  const pick=g=>{const bs=[...fl.querySelectorAll(g+' button')];bs.forEach(b=>b.addEventListener('click',()=>bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))))};
+  pick('.seg');pick('.lv');
+  const val=g=>fl.querySelector(g+' button[aria-pressed=true]').dataset.v;
+  const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+  const clear=()=>{boxes.forEach(b=>{b.classList.remove('got');b.querySelector('.box-empty').hidden=false;b.querySelector('.box-body').hidden=true});again.hidden=true};
+  form.addEventListener('submit',e=>{e.preventDefault();
+   const m=msg.value.trim();
+   if(!m){err.hidden=false;msg.setAttribute('aria-invalid','true');msg.focus();return}
+   err.hidden=true;msg.removeAttribute('aria-invalid');
+   const s=val('.seg'),lv=+val('.lv');
+   boxes.forEach((b,k)=>{
+    b.querySelector('.b-st').textContent=s;
+    const l=b.querySelector('.b-lv');if(l){l.innerHTML='<span class="stars" aria-hidden="true">'+stars(lv)+'</span>';l.setAttribute('aria-label','5段階の'+lv)}
+    const t=b.querySelector('.b-msg');if(t)t.textContent=m;
+    setTimeout(()=>{b.querySelector('.box-empty').hidden=true;b.querySelector('.box-body').hidden=false;b.classList.add('got')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:250+k*350);
+   });
+   again.hidden=false;
+  });
+  msg.addEventListener('input',()=>{if(msg.value.trim()){err.hidden=true;msg.removeAttribute('aria-invalid')}});
+  again.addEventListener('click',()=>{form.reset();clear();msg.focus()});
+ }
+ // 流れる帯：ことばを押すと帯が止まり、その説明を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
+   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
+ }
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
