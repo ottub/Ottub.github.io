@@ -82,9 +82,10 @@
 .marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
 .marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
 .marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
 .mq-pop{position:fixed;z-index:5;width:min(340px,calc(100vw - 32px));background:#fff;color:#1b1e24;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
 .mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-pop.up:before{top:auto;bottom:-6px}
 .mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
 .mq-m{font-size:13px;line-height:1.7;margin:0;color:var(--accent-ink);font-weight:700}
 .mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
@@ -273,7 +274,7 @@
   </div>
  </article>
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/units.jpg" alt="単元20の演習の問1。7日目の幅±1日の移動平均を、小数第2位を四捨五入して求める空欄アに、11.3・11.7・14.2・15.7の4つから選び、「確認する」で確かめる。" width="480" height="828" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/units.jpg" alt="単元20の演習の問1。小数第2位を四捨五入して小数第1位まで求める空欄アに、11.3・11.7・14.2・15.7の4つから選び、「確認する」で確かめる。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">03</p>
    <p class="label">単元演習<span class="kick" aria-hidden="true">20 UNITS</span></p>
@@ -462,7 +463,7 @@
    qr.classList.add('done');chk.hidden=true;const p=picked();
    ps.forEach(b=>{if(ans.includes(b.dataset.p)!==p.includes(b.dataset.p))b.classList.add('miss')});
    const ok=p.length===ans.length&&ans.every(a=>p.includes(a));
-   j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。届いたのは5人です。':'ちがいます。届くのは中田さん・西村さん・野口さん・原さん・東さんの5人です。';res.hidden=false;
+   j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。届いたのは5人です。':'ちがいます。届くのは中田さん・西村さん・野口さん・原さん・東さんの5人です。';res.hidden=false;res.querySelector('.q-again').focus({preventScroll:true});
   });
   res.querySelector('.q-again').addEventListener('click',()=>{qr.classList.remove('done');ps.forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.remove('miss')});chk.hidden=false;chk.disabled=true;res.hidden=true;ps[0].focus()});
  }
@@ -489,7 +490,7 @@
    msg.textContent=n?S[n-1][2]+(n===S.length?' 5行すべて実行しました。':''):'';
    next.disabled=all.disabled=n===S.length;
   };
-  next.addEventListener('click',()=>{if(n<S.length){n++;draw()}});
+  next.addEventListener('click',()=>{if(n<S.length){n++;draw();if(n===S.length)tr.querySelector('.tr-reset').focus()}});
   all.addEventListener('click',()=>{n=S.length;draw();tr.querySelector('.tr-reset').focus()});
   tr.querySelector('.tr-reset').addEventListener('click',()=>{n=0;draw();next.focus()});
   draw();
@@ -500,7 +501,7 @@
   const pop=mq.querySelector('.mq-pop');let cur=null;
   // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
   const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+   const up=mr.bottom+10+pop.offsetHeight>innerHeight-8&&mr.top-10-pop.offsetHeight>8;pop.classList.toggle('up',up);pop.style.left=x+'px';pop.style.top=(up?mr.top-10-pop.offsetHeight:mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
   const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
   const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
   mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{

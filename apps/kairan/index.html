@@ -326,6 +326,7 @@ main{overflow-x:clip}
  .mk{transition:none}
  .k-band{overflow-x:auto}.k-band ul[aria-hidden]{display:none}
  .k-shiri .w,.k-shiri .mark,.k-sheet img,.k-more .k-card{transition:none}
+ .k-sheet img:hover,.k-more .k-card:hover{transform:none}
 }
 </style>
 </head>
@@ -524,11 +525,11 @@ main{overflow-x:clip}
 <section id="shiri" class="k-sec" style="padding-top:0">
  <div class="k-wrap k-row flip">
   <div class="k-media rv" style="display:block">
-   <div class="k-shiri" id="shiri">
-    <figure><div class="pp"><img src="img/e-ringo.jpg" alt="1人目の絵：りんご" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#efe2c9"><img src="img/st/star.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden>りん<em>ご</em></span></figcaption></figure>
-    <figure><div class="pp"><img src="img/e-gorira.jpg" alt="2人目の絵：ごりらの顔" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#e3daea"><img src="img/st/moon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ご</em>り<em>ら</em></span></figcaption></figure>
-    <figure><div class="pp"><img src="img/e-rappa.jpg" alt="3人目の絵：らっぱ" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#edd3ce"><img src="img/st/heart.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ら</em>っ<em>ぱ</em></span></figcaption></figure>
-    <figure><div class="pp"><img src="img/e-rousoku.jpg" alt="4人目の絵：火のついたろうそく" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#d9e2e6"><img src="img/st/ribbon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ろ</em>うそく</span></figcaption></figure>
+   <div class="k-shiri" id="shiri-board">
+    <figure><div class="pp"><img src="img/e-ringo.jpg" alt="1人目の絵" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#efe2c9"><img src="img/st/star.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden>りん<em>ご</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-gorira.jpg" alt="2人目の絵" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#e3daea"><img src="img/st/moon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ご</em>り<em>ら</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-rappa.jpg" alt="3人目の絵" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#edd3ce"><img src="img/st/heart.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ら</em>っ<em>ぱ</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-rousoku.jpg" alt="4人目の絵" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#d9e2e6"><img src="img/st/ribbon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ろ</em>うそく</span></figcaption></figure>
     <span class="mark ok m1" aria-hidden="true">○</span><span class="mark ok m2" aria-hidden="true">○</span><span class="mark ng m3" aria-hidden="true">×</span>
    </div>
    <div class="k-shiri-ctl"><button type="button" class="button" id="shiri-go">答え合わせ</button></div>
@@ -670,7 +671,7 @@ main{overflow-x:clip}
   else if(op.pen==='kasure'){const R=rnd(op.seed||7);ctx.fillStyle=op.c;for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i],d=Math.hypot(x1-x0,y1-y0),m=Math.max(1,Math.ceil(d/(1.6*k)));for(let j=0;j<m;j++){const t=j/m,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;for(let q=0;q<5;q++){ctx.globalAlpha=.35+R()*.5;const a=R()*Math.PI*2,rr=R()*5.5*k;ctx.fillRect(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1.4*k,1.4*k)}}}}
   ctx.restore();
  };
- const fit=(cv,draw)=>{const go=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);draw(c,r.width,r.height)};if('ResizeObserver' in window)new ResizeObserver(go).observe(cv);else addEventListener('resize',go);go()};
+ const fit=(cv,draw)=>{const go=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);draw(c,w,h)};if('ResizeObserver' in window)new ResizeObserver(go).observe(cv);else addEventListener('resize',go);go()};
  // ペンの見本：なみの線
  document.querySelectorAll('.k-penlist canvas').forEach(cv=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([.06+t*.88,.5+Math.sin(t*Math.PI*2.2)*.2])}
   fit(cv,(c,W,H)=>{c.clearRect(0,0,W,H);stroke(c,{pen:cv.dataset.pen,c:cv.dataset.c,pts,seed:11},W,H,undefined,.8)})});
@@ -695,21 +696,23 @@ main{overflow-x:clip}
   const mode=()=>{penBtns.forEach(b=>b.setAttribute('aria-pressed',String(!stamp&&b.dataset.p===pen)));stBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===stamp)));box.classList.toggle('stamp',!!stamp)};
   penBtns.forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.p;stamp=null;mode()}));
   colBtns.forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;colBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(pen==='erase')pen='pen';stamp=null;mode()}));
-  stBtns.forEach(b=>b.addEventListener('click',()=>{stamp=stamp===b.dataset.s?null:b.dataset.s;mode()}));
+  stBtns.forEach(b=>b.addEventListener('click',e=>{if(e.detail===0&&!playing){cleared=null;ops.push({t:'s',s:b.dataset.s,x:.25+Math.random()*.5,y:.25+Math.random()*.5,size:.24,r:(Math.random()-.5)*.5});stamp=null;mode();paint();sync();return}stamp=stamp===b.dataset.s?null:b.dataset.s;mode()}));
   const drawStamp=(c,op,s=1)=>{const i=imgs[op.s];if(!i||!i.complete||!i.naturalWidth)return;const w=op.size*W*s,h=w*(i.naturalHeight/i.naturalWidth);c.save();c.translate(op.x*W,op.y*H);c.rotate(op.r);c.drawImage(i,-w/2,-h/2,w,h);c.restore()};
   const paint=(list=ops)=>{if(!ctx)return;ctx.clearRect(0,0,W,H);list.forEach(op=>op.t==='s'?drawStamp(ctx,op):stroke(ctx,op,W,H))};
   fit(cv,(c,w,h)=>{ctx=c;W=w;H=h;paint()});
   Object.values(imgs).forEach(i=>i.addEventListener('load',()=>paint()));
-  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  const tilt=()=>{const m=getComputedStyle(cv.closest('.k-canvas')).rotate.match(/-?[\d.]+/);return m?parseFloat(m[0])*Math.PI/180:0};
+  const pos=e=>{const r=cv.getBoundingClientRect(),a=-tilt(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);return[(dx*Math.cos(a)-dy*Math.sin(a))/cv.clientWidth+.5,(dx*Math.sin(a)+dy*Math.cos(a))/cv.clientHeight+.5]};
   const [bReplay,bUndo,bClear]=['replay','undo','clear'].map(id=>document.getElementById(id));
-  const sync=()=>{[bReplay,bUndo,bClear].forEach(b=>b.disabled=playing||!ops.length);hint.style.opacity=ops.length?0:1};
-  cv.addEventListener('pointerdown',e=>{if(playing||e.button>0)return;e.preventDefault();const [x,y]=pos(e);
-   if(stamp){ops.push({t:'s',s:stamp,x,y,size:.24,r:(Math.random()-.5)*.5});paint();sync();return}
-   cv.setPointerCapture(e.pointerId);cur={t:'p',pen,c:col,pts:[[x,y]],seed:1+Math.floor(Math.random()*9999)};ops.push(cur);paint();sync()});
-  cv.addEventListener('pointermove',e=>{if(!cur)return;const q=pos(e),l=cur.pts[cur.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.004){cur.pts.push(q);paint()}});
-  const end=()=>{cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  bUndo.addEventListener('click',()=>{ops.pop();paint();sync()});
-  bClear.addEventListener('click',()=>{ops=[];paint();sync()});
+  let cleared=null;
+  const sync=()=>{[bReplay,bClear].forEach(b=>b.disabled=playing||!ops.length);bUndo.disabled=playing||(!ops.length&&!cleared);hint.style.opacity=ops.length?0:1};
+  cv.addEventListener('pointerdown',e=>{if(playing||e.button>0||cur)return;e.preventDefault();const [x,y]=pos(e);
+   if(stamp){cleared=null;ops.push({t:'s',s:stamp,x,y,size:.24,r:(Math.random()-.5)*.5});paint();sync();return}
+   cv.setPointerCapture(e.pointerId);cur={t:'p',pen,c:col,pts:[[x,y]],seed:1+Math.floor(Math.random()*9999),id:e.pointerId};cleared=null;ops.push(cur);paint();sync()});
+  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;const q=pos(e),l=cur.pts[cur.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.004){cur.pts.push(q);paint()}});
+  const end=e=>{if(cur&&e.pointerId===cur.id)cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  bUndo.addEventListener('click',()=>{if(!ops.length&&cleared){ops=cleared;cleared=null}else ops.pop();paint();sync()});
+  bClear.addEventListener('click',()=>{if(!ops.length)return;cleared=ops;ops=[];paint();sync()});
   // 描いた順に再生：線は描いた点の順に伸び、スタンプはぽんと出る。動きを減らす設定では1つずつ置くだけ
   bReplay.addEventListener('click',()=>{if(playing||!ops.length)return;playing=true;sync();bReplay.textContent='再生中…';
    const all=ops.slice(),done=[];let i=0,t0=0;
@@ -722,7 +725,7 @@ main{overflow-x:clip}
  }
 
  // 絵しりとりの答え合わせ：ことばを1枚ずつめくり、つながりに ○ と × を付ける
- const sh=document.getElementById('shiri'),go=document.getElementById('shiri-go'),msg=document.getElementById('shiri-msg');
+ const sh=document.getElementById('shiri-board'),go=document.getElementById('shiri-go'),msg=document.getElementById('shiri-msg');
  if(sh){
   const caps=[...sh.querySelectorAll('figcaption')],marks=[...sh.querySelectorAll('.mark')];let shown=false,timers=[];
   const reset=()=>{timers.forEach(clearTimeout);timers=[];caps.forEach(f=>{f.querySelector('.q').hidden=false;const w=f.querySelector('.w');w.hidden=true;w.classList.remove('on')});marks.forEach(m=>m.classList.remove('on'));msg.textContent=''};

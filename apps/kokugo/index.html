@@ -93,9 +93,10 @@
 .marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
 .marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
 .marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
 .mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1a1a1d;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
 .mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-pop.up:before{top:auto;bottom:-6px}
 .mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
 .mq-m{font-size:14px;line-height:1.7;margin:0}
 .mq-en{font:14px/1.8 var(--font-head);margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
@@ -117,6 +118,7 @@
 .try-note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.7}
 .try-block [hidden]{display:none!important}
 canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sasshi canvas.ink{touch-action:pan-x}
 /* 書き取り（掲載用画像の書き取りの画面に合わせた作り） */
 .kaki{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
 .kk-top{display:flex;align-items:baseline;gap:10px;background:var(--surface);padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -336,7 +338,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
       <p class="kk-msg" aria-live="polite"></p>
      </div>
     </div>
-    <p class="try-note">アプリでは、<wbr>Apple Pencilか指で書きます。<wbr>段階は「書けた」で進み、<wbr>上の切り替えは<wbr>このページだけの作りです。</p>
+    <p class="try-note">アプリでは、<wbr>Apple Pencilか指で書きます。<wbr>段階は「書けた」で進みます。<wbr>上の段階の表示を押して<wbr>切り替えられるのは、<wbr>このページだけです。</p>
    </div>
    <div class="try-block rv" style="--d:.08s">
     <p class="try-label">冊子に書き込む</p>
@@ -437,12 +439,12 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
  const inkPad=(cv,opt)=>{
   const ctx=cv.getContext('2d'),strokes=[];let cur=null;
   const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);redraw()};
-  const line=s=>{const p=s.pts;ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length;k++)ctx.lineTo(p[k][0],p[k][1]);ctx.stroke()};
+  const line=s=>{const p=s.pts;ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';const W=cv.clientWidth,H=cv.clientHeight;ctx.beginPath();ctx.moveTo(p[0][0]*W,p[0][1]*H);if(p.length===1)ctx.lineTo(p[0][0]*W+.1,p[0][1]*H);for(let k=1;k<p.length;k++)ctx.lineTo(p[k][0]*W,p[k][1]*H);ctx.stroke()};
   const redraw=()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(line)};
-  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:opt.color(),w:opt.width(cv),pts:[pos(e)]};strokes.push(cur);redraw()});
-  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push(pos(e));redraw()});
-  const end=()=>{if(cur&&opt.onStroke)opt.onStroke();cur=null};
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  cv.addEventListener('pointerdown',e=>{if(e.button>0||cur)return;e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:opt.color(),w:opt.width(cv),pts:[pos(e)],id:e.pointerId};strokes.push(cur);redraw()});
+  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;cur.pts.push(pos(e));redraw()});
+  const end=e=>{if(!cur||e.pointerId!==cur.id)return;if(opt.onStroke)opt.onStroke();cur=null};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
   fit();
@@ -458,7 +460,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
   let m=0,fin=false;
   const setMode=n=>{m=n;fin=false;yomi.textContent=words[n][0];rest.textContent=words[n][1];segs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));ghost.hidden=n!==0;blank.textContent=n===1?'亜':'';blank.className='kk-blank'+(n===1?' show':'');hint.textContent=hints[n];ok.textContent='書けた ›';pad.clear()};
   segs.forEach((b,k)=>b.addEventListener('click',()=>{setMode(k);msg.textContent=''}));
-  kk.querySelector('.kk-clear').addEventListener('click',()=>pad.clear());
+  kk.querySelector('.kk-clear').addEventListener('click',()=>{if(fin){setMode(2);msg.textContent=''}else pad.clear()});
   ok.addEventListener('click',()=>{
    if(fin){segs.forEach(b=>b.classList.remove('done'));setMode(0);msg.textContent='';return}
    if(!pad.count()){msg.textContent='マスに字を書いてから押してください。';return}
@@ -483,7 +485,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
   const pop=mq.querySelector('.mq-pop');let cur=null;
   // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
   const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+   const up=mr.bottom+10+pop.offsetHeight>innerHeight-8&&mr.top-10-pop.offsetHeight>8;pop.classList.toggle('up',up);pop.style.left=x+'px';pop.style.top=(up?mr.top-10-pop.offsetHeight:mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
   const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
   const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
   mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{

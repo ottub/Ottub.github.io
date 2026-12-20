@@ -96,9 +96,10 @@
 .marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
 .marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
 .marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
 .mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1c1c1e;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
 .mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-pop.up:before{top:auto;bottom:-6px}
 .mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
 .mq-m{font-size:14px;line-height:1.7;margin:0}
 .mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
@@ -344,11 +345,11 @@
    <div class="try-block rv" style="--d:.08s">
     <p class="try-label">記録が届くまで</p>
     <h3>先生が書くと、<wbr><em>届く</em>。</h3>
-    <p class="try-txt">授業のあとの<wbr>指導の記録を、<wbr>先生になったつもりで<wbr>つけてみてください。<wbr>完了のボタンを押すと、<wbr>右の生徒と保護者の欄に<wbr>届きます。</p>
+    <p class="try-txt">授業のあとの<wbr>指導の記録を、<wbr>先生になったつもりで<wbr>つけてみてください。<wbr>「記録して保護者へ送る」を<wbr>押すと、生徒と保護者の欄に<wbr>届きます。</p>
     <div class="flow" id="flow">
      <form class="pane" novalidate>
       <p class="pane-h">指導の記録<span class="st-who">先生</span></p>
-      <div class="f-row"><span class="f-lbl" id="f-st">この日の授業</span><div class="seg" role="group" aria-labelledby="f-st"><button type="button" data-v="実施" aria-pressed="true">実施</button><button type="button" data-v="欠席" aria-pressed="false">欠席</button><button type="button" data-v="振替" aria-pressed="false">振替</button></div></div>
+      <div class="f-row"><span class="f-lbl" id="f-st">この日の授業</span><div class="seg f-st" role="group" aria-labelledby="f-st"><button type="button" data-v="実施" aria-pressed="true">実施</button><button type="button" data-v="欠席" aria-pressed="false">欠席</button><button type="button" data-v="振替" aria-pressed="false">振替</button></div></div>
       <div class="f-row f-done"><span class="f-lbl" id="f-lv">理解度（★1〜5）</span><div class="lv" role="group" aria-labelledby="f-lv"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div></div>
       <div class="f-row f-done"><label class="f-lbl" for="f-msg">今日の一言（実施のときは必ず書く）</label><textarea class="f-txt" id="f-msg" maxlength="80" placeholder="例：今日は文章題を中心に進めました。"></textarea><p class="f-err" hidden aria-live="polite">今日の一言を書いてください。生徒と保護者に届く一言です。</p></div>
       <div class="f-row f-abs" hidden><label class="f-lbl" for="f-why">欠席の理由（任意）</label><input class="f-txt f-one" id="f-why" maxlength="40" placeholder="例：体調不良のため"></div>
@@ -484,22 +485,24 @@
  if(fl){
   const form=fl.querySelector('form'),msg=fl.querySelector('#f-msg'),why=fl.querySelector('#f-why'),err=fl.querySelector('.f-err'),again=fl.querySelector('.again'),boxes=[...fl.querySelectorAll('.box')],save=fl.querySelector('.f-save');
   const label={'実施':'記録して保護者へ送る','欠席':'欠席として記録','振替':'日時を変えて完了'};
-  const mode=()=>{const m=val('.seg');fl.querySelectorAll('.f-done').forEach(r=>r.hidden=m!=='実施');fl.querySelector('.f-abs').hidden=m!=='欠席';fl.querySelector('.f-alt').hidden=m!=='振替';save.textContent=label[m];err.hidden=true;msg.removeAttribute('aria-invalid')};
+  const mode=()=>{const m=val('.f-st');fl.querySelectorAll('.f-done').forEach(r=>r.hidden=m!=='実施');fl.querySelector('.f-abs').hidden=m!=='欠席';fl.querySelector('.f-alt').hidden=m!=='振替';save.textContent=label[m];err.hidden=true;msg.removeAttribute('aria-invalid')};
   const pick=(g,f)=>{const bs=[...fl.querySelectorAll(g+' button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(f)f()}))};
   const val=g=>fl.querySelector(g+' button[aria-pressed=true]').dataset.v;
-  pick('#flow form > .f-row:first-child .seg',mode);pick('.lv');pick('.f-alt .seg');
+  pick('#flow .f-st',mode);pick('.lv');pick('.f-alt .seg');
+  let timers=[];
   const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
-  const clear=()=>{boxes.forEach(b=>{b.classList.remove('got');b.querySelector('.box-empty').hidden=false;b.querySelector('.box-body').hidden=true});again.hidden=true};
+  const clear=()=>{timers.forEach(clearTimeout);timers=[];boxes.forEach(b=>{b.classList.remove('got');b.querySelector('.box-empty').hidden=false;b.querySelector('.box-body').hidden=true});again.hidden=true};
   form.addEventListener('submit',e=>{e.preventDefault();
-   const s=val('#flow form > .f-row:first-child .seg'),m=msg.value.trim();
+   const s=val('#flow .f-st'),m=msg.value.trim();
    if(s==='実施'&&!m){err.hidden=false;msg.setAttribute('aria-invalid','true');msg.focus();return}
    err.hidden=true;msg.removeAttribute('aria-invalid');
    const lv=+val('.lv'),st=s==='欠席'?'欠席'+(why.value.trim()?'（'+why.value.trim()+'）':''):s==='振替'?'振替（'+val('.f-alt .seg')+'へ）':'実施';
+   timers.forEach(clearTimeout);timers=[];
    boxes.forEach((b,k)=>{
     b.querySelector('.b-st').textContent=st;b.querySelector('.b-dn').hidden=s!=='実施';
     const l=b.querySelector('.b-lv');l.innerHTML='<span class="stars" aria-hidden="true">'+stars(lv)+'</span>';l.setAttribute('aria-label','5段階の'+lv);
     b.querySelector('.b-msg').textContent=m;
-    setTimeout(()=>{b.querySelector('.box-empty').hidden=true;b.querySelector('.box-body').hidden=false;b.classList.add('got')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:250+k*350);
+    timers.push(setTimeout(()=>{b.querySelector('.box-empty').hidden=true;b.querySelector('.box-body').hidden=false;b.classList.add('got')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:250+k*350));
    });
    again.hidden=false;
   });
@@ -514,7 +517,7 @@
   const pop=mq.querySelector('.mq-pop');let cur=null;
   // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
   const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+   const up=mr.bottom+10+pop.offsetHeight>innerHeight-8&&mr.top-10-pop.offsetHeight>8;pop.classList.toggle('up',up);pop.style.left=x+'px';pop.style.top=(up?mr.top-10-pop.offsetHeight:mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
   const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
   const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
   mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
