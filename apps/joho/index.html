@@ -19,20 +19,18 @@
 @font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
 /* 情報マスターの見た目（出どころは apps/README.md）。iOS の明るい灰色の地と白いカードに情報の青。紹介動画の斜めの青と黒の帯、掲載用画像の方眼 */
 :root{
-  --bg:#f2f2f7;--bg-2:#ececf0;--surface:#ffffff;--ink:#1c1c1e;--muted:#5b5b66;--line:#e1e4ec;
-  --accent:#2d63b5;--accent-ink:#2457a8;--accent-fill:#2457a8;--on-accent:#ffffff;--accent-soft:#e3ebf8;
+  --bg:#f2f2f7;--bg-2:#ececf0;--surface:#ffffff;--ink:#1c1c1e;--muted:#5b5b66;--line:#d9d9de;
+  --accent:#2d63b5;--accent-ink:#1f4e9a;--accent-fill:#2457a8;--on-accent:#ffffff;--accent-soft:#e4ecf9;
   --accent-2:#3a6fc4;
   --pro:#1c1c1e;--pro-ink:#1c1c1e;--pro-soft:#ececf0;
   --hero-bg:linear-gradient(#2457a80d 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#2457a80d 1px,transparent 1px) 0 0/28px 28px,#f8f9fd;
   --band-bg:linear-gradient(135deg,#2d63b5,#3a6fc4);
-  --scr:#f7f7fb;
-  --radius:16px;--radius-sm:12px;--radius-btn:12px;--radius-tile:12px;--radius-chip:14px;--radius-video:26px;
+  --scr:#f7f7fa;
+  --radius:12px;--radius-sm:12px;--radius-btn:12px;--radius-tile:12px;--radius-chip:8px;--radius-video:26px;
   --icon-shadow:0 10px 26px #2457a833;
   --phone:#111111;
   --mono:ui-monospace,'SF Mono',Menlo,monospace;
 }
-/* 下書きの印：Mac で本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
 /* はじめの画面の後ろに、紹介動画の斜めの青と黒の帯（PC幅だけ。字の下には敷かない） */
 .hero-inner{position:relative;z-index:1}
 @media(min-width:821px){
@@ -46,8 +44,6 @@
 .feature .num{color:var(--ink);-webkit-text-stroke:0;letter-spacing:-.06em}
 .kick{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin-left:6px}
 .download:before{background:radial-gradient(closest-side,#ffffff33,transparent)}
-/* まだ写真の無い画面：Mac で撮って入れる場所 */
-.shot-todo{display:grid;place-items:center;aspect-ratio:416/849;padding:18px;text-align:center;font-size:13px;line-height:1.7;color:var(--muted);background:repeating-linear-gradient(135deg,#0000000a 0 10px,transparent 10px 20px)}
 /* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
 @media (prefers-reduced-motion:no-preference){
  .hero-stage .p1{animation:bob 7s ease-in-out infinite}
@@ -149,6 +145,10 @@
 .tr-msg{font-size:13.5px;line-height:1.8;margin:12px 0 0!important;padding:10px 12px;border-radius:10px;background:var(--bg)}
 .tr-msg:empty{display:none}
 .tr-note{font-size:12px;color:var(--muted);margin:10px 0 0!important}
+.tr-q{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.tr-q p{font-size:14px;line-height:1.8;margin:0 0 10px}
+.bk{display:inline-block;min-width:1.8em;padding:0 4px;border:1.5px solid var(--ink);border-radius:3px;font:700 13px/1.5 var(--font);text-align:center}
+.tr-ans .bk.got{border-color:var(--accent-ink);background:var(--accent-soft);color:var(--accent-ink)}
 @media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.tr-code{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}}
 </style>
@@ -184,10 +184,10 @@
   </div>
   <div class="hero-stage rv" style="--d:.15s">
    <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
-   <div class="phone p1"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。路線バスの乗客の数を求めるプログラムを、1行ずつ実行している" width="416" height="849"></div></div>
-   <div class="phone p2"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。書店の売り場の面積と来店者数の散布図を読んで答える" width="470" height="932"></div></div>
+   <div class="phone p1"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。路線バスの乗客の数を求める5行のプログラムの問題" width="480" height="828"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。設問1/15で、書店の売り場の面積と来店者数の散布図を読んで答える" width="480" height="828"></div></div>
    <div class="chip c1" aria-hidden="true">60分模試<b><em>100</em>点満点</b></div>
-   <div class="chip c2" aria-hidden="true">変数表<b>ステップ 2</b></div>
+   <div class="chip c2" aria-hidden="true">プログラム<b>1行ずつ実行</b></div>
   </div>
  </div>
 </div>
@@ -224,7 +224,7 @@
     <li>推定の平均点と偏差値<small>問題ごとの正答率も</small></li></ul></div>
    <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></i>ふり返る</h3><p>つまずきの<wbr>原因まで分かる。</p><ul>
     <li>領域別・形式別の正答率<small>数値と色で</small></li>
-    <li>原因別の正答率<small>添字の開始・反復の境界・<wbr>条件漏れなど</small></li>
+    <li>ミスの傾向<small>添字の開始・反復の境界・<wbr>条件漏れなど</small></li>
     <li>復習キュー<small>誤答・未回答・保留の<wbr>問題が集まる</small></li>
     <li>ブックマーク<small>復習キューと<wbr>あわせて見直す</small></li></ul></div>
   </div>
@@ -253,7 +253,7 @@
   </div>
   <div class="features">
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。変数kyakuとoriを使うプログラムの2行目を実行したところで、下に解答・変数・出力の切り替えと変数表がある。" width="416" height="849" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの設問1/10。問1の空欄ア・イウに当てはまる数字をマークする問題で、変数kyakuとoriを使う5行のプログラム（01〜05行）が並び、下に「変数と配列の説明」と、前・保留・次・答え合わせのボタンがある。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">01</p>
    <p class="label">プログラム<span class="kick" aria-hidden="true">STEP BY STEP</span></p>
@@ -263,7 +263,7 @@
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。ある地域の14の書店の売り場の面積と1日の来店者数の散布図を見て、空欄に入るものを答える。" width="470" height="932" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。設問1/15の問1で、ある地域の14の書店の売り場の面積と1日の来店者数の散布図を見て、空欄ア・イに入るものを答える。下に前・保留・次・答え合わせのボタン。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">02</p>
    <p class="label">データ分析<span class="kick" aria-hidden="true">DATA ANALYSIS</span></p>
@@ -273,7 +273,7 @@
   </div>
  </article>
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/units.jpg" alt="単元20の演習の画面。7日目の幅±1日の移動平均を求める問題で、11.3・11.7・14.2・15.7の4つから選ぶ。" width="416" height="849" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/units.jpg" alt="単元20の演習の問1。7日目の幅±1日の移動平均を、小数第2位を四捨五入して求める空欄アに、11.3・11.7・14.2・15.7の4つから選び、「確認する」で確かめる。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">03</p>
    <p class="label">単元演習<span class="kick" aria-hidden="true">20 UNITS</span></p>
@@ -283,7 +283,7 @@
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/lecture.jpg" alt="講義「情報の公開とSNS」の画面。投稿がフォロワーの共有で広がっていく様子を図にし、下に説明の文と表1がある。" width="416" height="849" loading="lazy"></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/lecture.jpg" alt="講義「1 情報の公開とSNS」の4ページ目「共有範囲の広がり」。松本さんの投稿がフォロワーに届き、フォロワーの西村さんが共有すると、さらにそのフォロワーへ広がる様子を図にしている。下に「次へ 届いた人を数える」のボタン。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">04</p>
    <p class="label">講義<span class="kick" aria-hidden="true">LECTURES</span></p>
@@ -293,7 +293,7 @@
   </div>
  </article>
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">60分模試の画面（問題冊子と<br>マークシート、残り時間）を<br>撮って入れる</span></div></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/mock.jpg" alt="60分模試の画面。上に中断・書く・残り59:59・提出、中央に第1問の問題冊子、下に解答0/54のマークシートがあり、第1問・第2問A・第2問B・第3問・第4問の切り替えと、0〜4の数字のマークが並ぶ。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">05</p>
    <p class="label">60分模試</p>
@@ -303,7 +303,7 @@
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">成績の画面（領域別・<br>原因別の正答率）を<br>撮って入れる</span></div></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/progress.jpg" alt="成績の画面。学習のまとめ（解いた問題96問・連続学習5日・今週の学習31問）の下に、領域別・形式別・ミスの傾向・模試の切り替えがあり、形式別の正答率（知識選択82%、計算・符号量70%、条件照合66%、図表読解63%、コード穴埋め・挿入54%）が並ぶ。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">06</p>
    <p class="label">成績と復習</p>
@@ -336,8 +336,8 @@
      </div>
      <button type="button" class="button q-check" disabled>答え合わせ</button>
      <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p>
-      <div class="reach-wrap"><table class="reach"><caption class="tr-note" style="caption-side:bottom;text-align:left">○は届く人。講義の表1と同じ形です。</caption><tr><th scope="col"></th><th scope="col">中田</th><th scope="col">西村</th><th scope="col">野口</th><th scope="col">原</th><th scope="col">東</th></tr><tr><th scope="row">松本さんの投稿で届く</th><td>○</td><td>○</td><td>○</td><td>○</td><td></td></tr><tr><th scope="row">西村さんの共有で届く</th><td></td><td></td><td>○</td><td></td><td>○</td></tr></table></div>
-      <p class="q-exp">届いた人を数えるときは、<wbr>投稿した人と共有した人の<wbr>それぞれについて<wbr>フォロワーを書き出し、<wbr>一人ずつ確かめます。<wbr>野口さんは両方のフォロワーなので1人と数え、<wbr><span class="todo">西村さんのフォロワーの松本さんは<wbr>投稿した本人なので数えません</span>。<wbr>届いたのは5人です。</p>
+      <div class="reach-wrap"><table class="reach"><caption class="tr-note" style="caption-side:bottom;text-align:left">○は届く人。講義の表と同じ形です。</caption><tr><th scope="col"></th><th scope="col">松本さんの投稿</th><th scope="col">西村さんの共有</th></tr><tr><th scope="row">中田さん</th><td>○</td><td></td></tr><tr><th scope="row">西村さん</th><td>○</td><td></td></tr><tr><th scope="row">野口さん</th><td>○</td><td>○</td></tr><tr><th scope="row">原さん</th><td>○</td><td></td></tr><tr><th scope="row">東さん</th><td></td><td>○</td></tr></table></div>
+      <p class="q-exp">届いた人を数えるときは、<wbr>投稿した人と共有した人の<wbr>それぞれについて<wbr>フォロワーを書き出し、<wbr>一人ずつ確かめます。<wbr>野口さんは両方のフォロワーなので1人と数え、<wbr>西村さんのフォロワーの松本さんは<wbr>投稿した本人なので数えません。<wbr>届いたのは5人です。</p>
       <button type="button" class="button soft q-again">もう一度</button></div>
     </div>
    </div>
@@ -355,12 +355,16 @@
       <li><span>(05)</span>kyaku = kyaku − ori + 6</li>
      </ol>
      <div class="tr-vars">
-      <p class="tr-head">変数表<small class="tr-step" aria-live="polite">ステップ 0 ／ まだ実行していない</small></p>
-      <table class="tr-tbl"><tr><th scope="col">変数</th><th scope="col">値</th></tr><tr><td>kyaku</td><td data-v="kyaku">—</td></tr><tr><td>ori</td><td data-v="ori">—</td></tr></table>
+      <p class="tr-head">変数表<small class="tr-step" aria-live="polite">初期状態</small></p>
+      <table class="tr-tbl"><tr><th scope="col">名前</th><th scope="col">値</th><th scope="col">更新</th></tr><tr><td>kyaku</td><td data-v="kyaku">（未定義）</td><td data-u="kyaku">0</td></tr><tr><td>ori</td><td data-v="ori">（未定義）</td><td data-u="ori">0</td></tr></table>
      </div>
-     <div class="tr-btns"><button type="button" class="button tr-next">1行実行</button><button type="button" class="button soft tr-reset">最初から</button></div>
+     <div class="tr-btns"><button type="button" class="button soft tr-reset">初期状態</button><button type="button" class="button tr-next">1行実行</button><button type="button" class="button soft tr-all">最後まで</button></div>
      <p class="tr-msg" aria-live="polite"></p>
-     <p class="tr-note"><span class="todo">アプリではこのあと、<wbr>空欄ア・イウに当てはまる数字をマークする（空欄のある文と正解を確かめて足す）</span></p>
+     <div class="tr-q">
+      <p>アプリの問題は、続けてこう問います。<wbr>各行を実行した後の値の表で、<wbr>空欄<b class="bk">ア</b>・<b class="bk">イウ</b>に当てはまる数字をマークせよ。</p>
+      <div class="reach-wrap"><table class="reach tr-ans"><tr><th scope="col"></th><th scope="col">(01)の後</th><th scope="col">(02)の後</th><th scope="col">(03)の後</th><th scope="col">(04)の後</th><th scope="col">(05)の後</th></tr><tr><th scope="row">kyaku</th><td>17</td><td>17</td><td></td><td></td><td><b class="bk" data-k="5">イウ</b></td></tr><tr><th scope="row">ori</th><td></td><td>5</td><td></td><td><b class="bk" data-k="4">ア</b></td><td></td></tr></table></div>
+      <p class="tr-note">1行ずつ実行すると、空欄の答えが表に出ます。</p>
+     </div>
     </div>
    </div>
   </div>
@@ -390,7 +394,7 @@
    </div>
    <div class="plan is-pro rv" style="--d:.1s">
     <p class="tag">有料版</p>
-    <p class="price"><span class="todo">500円</span><small>買い切り</small></p>
+    <p class="price">500円<small>買い切り</small></p>
     <p class="desc">一度の購入で、<wbr>ずっと使える</p>
     <ul>
      <li>広告なし</li>
@@ -414,7 +418,7 @@
    <li>無料・アプリ内課金あり</li>
    <li>iPhone・iPad</li>
    <li>iOS 18.0以降</li>
-   <li>v1.3.0</li>
+   <li>v1.3.1</li>
   </ul>
   <div class="related">
    <a href="../../joho-print/">情報Ⅰの学習プリント</a>
@@ -462,28 +466,31 @@
   });
   res.querySelector('.q-again').addEventListener('click',()=>{qr.classList.remove('done');ps.forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.remove('miss')});chk.hidden=false;chk.disabled=true;res.hidden=true;ps[0].focus()});
  }
- // プログラムを1行ずつ実行：行の印を進め、変数表の変わった値に色を付ける（値はアプリの問題のプログラムから計算したもの）
+ // プログラムを1行ずつ実行：行の印を進め、変数表（名前・値・更新）の変わった値に色を付ける。値はアプリの問題のプログラムから計算したもの
  const tr=document.getElementById('tracer');
  if(tr){
-  const lines=[...tr.querySelectorAll('.tr-code li')],next=tr.querySelector('.tr-next'),step=tr.querySelector('.tr-step'),msg=tr.querySelector('.tr-msg'),cells={};
-  tr.querySelectorAll('[data-v]').forEach(td=>cells[td.dataset.v]=td);
+  const lines=[...tr.querySelectorAll('.tr-code li')],next=tr.querySelector('.tr-next'),all=tr.querySelector('.tr-all'),step=tr.querySelector('.tr-step'),msg=tr.querySelector('.tr-msg'),cells={},ups={},bks=[...tr.querySelectorAll('.tr-ans .bk')];
+  tr.querySelectorAll('[data-v]').forEach(td=>cells[td.dataset.v]=td);tr.querySelectorAll('[data-u]').forEach(td=>ups[td.dataset.u]=td);
   const S=[
    ['kyaku',17,'(01) kyaku に 17 を入れる。'],
    ['ori',5,'(02) ori に 5 を入れる。'],
    ['kyaku',21,'(03) kyaku − ori + 9 = 17 − 5 + 9 = 21。kyaku が 21 になる。'],
-   ['ori',7,'(04) kyaku − 14 = 21 − 14 = 7。ori が 7 になる。'],
-   ['kyaku',20,'(05) kyaku − ori + 6 = 21 − 7 + 6 = 20。kyaku が 20 になる。']
+   ['ori',7,'(04) kyaku − 14 = 21 − 14 = 7。ori が 7 になる。空欄アは 7。'],
+   ['kyaku',20,'(05) kyaku − ori + 6 = 21 − 7 + 6 = 20。kyaku が 20 になる。空欄イウは 20。']
   ];
+  const label={4:'ア　7',5:'イウ　20'},blank={4:'ア',5:'イウ'};
   let n=0;
   const draw=()=>{
    lines.forEach((li,k)=>li.classList.toggle('now',k===n-1));
-   const v={kyaku:'—',ori:'—'};for(let k=0;k<n;k++)v[S[k][0]]=S[k][1];
-   for(const key in cells){cells[key].textContent=v[key];cells[key].classList.toggle('chg',n>0&&S[n-1][0]===key)}
-   step.textContent=n?'ステップ '+n+' ／ ('+String(n).padStart(2,'0')+') 行を実行':'ステップ 0 ／ まだ実行していない';
+   const v={kyaku:'（未定義）',ori:'（未定義）'},u={kyaku:0,ori:0};for(let k=0;k<n;k++){v[S[k][0]]=S[k][1];u[S[k][0]]++}
+   for(const key in cells){cells[key].textContent=v[key];ups[key].textContent=u[key];cells[key].classList.toggle('chg',n>0&&S[n-1][0]===key)}
+   bks.forEach(b=>{const k=+b.dataset.k,got=n>=k;b.textContent=got?label[k]:blank[k];b.classList.toggle('got',got)});
+   step.textContent=n?'ステップ '+n+' ／ ('+String(n).padStart(2,'0')+') 行を実行':'初期状態';
    msg.textContent=n?S[n-1][2]+(n===S.length?' 5行すべて実行しました。':''):'';
-   next.disabled=n===S.length;
+   next.disabled=all.disabled=n===S.length;
   };
   next.addEventListener('click',()=>{if(n<S.length){n++;draw()}});
+  all.addEventListener('click',()=>{n=S.length;draw();tr.querySelector('.tr-reset').focus()});
   tr.querySelector('.tr-reset').addEventListener('click',()=>{n=0;draw();next.focus()});
   draw();
  }
