@@ -45,6 +45,8 @@
 .mono:before{content:'';width:3px;height:28px;background:var(--accent)}
 .button.soft{color:var(--ink)}
 .chip b em{color:var(--accent)}
+/* 常用漢字表の吹き出しは、手前の画面の「書けた」に重ねないよう左下へ */
+.chip.c1{right:auto;left:-4%;bottom:3%}
 .feature h3 em,.more h3 em{color:var(--accent-ink)}
 .download:before{content:none}
 /* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
@@ -154,8 +156,8 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
 .ss-tools button:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
 .ss-tools .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 /* 縦書きは右から読むので、紙面は右に寄せ、はみ出したときは右端から横に送れるようにする（rtl の箱に入れる） */
-.ss-paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px -14px #1a1a1d40;padding:18px 16px;overflow-x:auto;direction:rtl}
-.ss-inner{position:relative;display:inline-block;vertical-align:top;direction:ltr}
+.ss-paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px -14px #1a1a1d40;padding:18px 16px;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;width:100%;box-sizing:border-box}
+.ss-inner{position:relative;width:max-content}
 .ss-text{writing-mode:vertical-rl;height:340px;font:clamp(13px,3.4vw,15px)/1.85 var(--font-head);color:var(--ink);letter-spacing:.04em;text-align:justify}
 .ss-text p{margin:0}
 .ss-text .lead{margin-left:1em}
@@ -228,7 +230,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
     <li>第3問の実用文 6冊<small>資料や表・グラフを<wbr>読み比べる</small></li></ul></div>
    <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>書き込む</h3><p>紙と同じように、<wbr>線を引いて考える。</p><ul>
     <li>本番と同じ紙面の冊子<small>縦書きの冊子を<wbr>そのまま表示</small></li>
-    <li>Apple Pencil か指で<small>冊子に直接書き込める</small></li>
+    <li>Apple Pencilか指で<small>冊子に直接書き込める</small></li>
     <li>解答・解説冊子<small>答えと考え方を<wbr>冊子の形で</small></li>
     <li>問ごとの解説<small>実用文は、根拠の数値を<wbr>表で確かめる</small></li></ul></div>
    <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></i>語と漢字</h3><p>評論を読む土台を<wbr>少しずつ。</p><ul>
@@ -270,7 +272,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
    <p class="label">常用漢字表</p>
    <h3>なぞりから<wbr><em>白紙</em>まで書く。</h3>
    <p class="txt">書き取りは、<wbr>例の語の中で<wbr>書く字を確かめてから、<wbr>薄い字をなぞる・<wbr>見て書く・白紙に書く、の<wbr>3つの段階で進みます。<wbr>3つの段階を終えた字は外れ、<wbr>常用漢字表の順に<wbr>10字ずつ練習します。</p>
-   <ul class="points"><li>常用漢字表の2,136字</li><li>過去のセンター試験と<wbr>共通テストの漢字問題<wbr>146問を<wbr>「共通テスト形式」で</li></ul>
+   <ul class="points"><li>常用漢字表の2,136字</li><li>過去のセンター試験と<wbr>共通テストの漢字問題<wbr>146問を<wbr>「共通テスト形式」で解ける</li></ul>
   </div>
  </article>
  <article class="feature">
@@ -308,7 +310,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
    <article class="rv" style="--d:.1s">
     <p class="label">記録</p>
     <h3>記録は、<wbr><em>この端末</em>に。</h3>
-    <p class="txt">冊子への書き込み・<wbr>解答・成績は、<wbr>この端末の中に<wbr>保存されます。<wbr>アカウント登録はなく、<wbr>記録をサーバーへ<wbr>送ることもありません。</p>
+    <p class="txt">冊子への書き込み・<wbr>解答・成績は、<wbr>この端末の中に<wbr>保存されます。<wbr>アカウント登録はなく、<wbr>記録をサーバーへ<wbr>送ることもありません。<wbr>送るのは、<wbr>報告やご意見を<wbr>自分で送るときだけです。</p>
     <ul class="points"><li>解説の設問ごとの<wbr>「この問題を報告」から、<wbr>気になった点を送れる</li><li>設定の<wbr>「ご意見・不具合を送る」</li></ul>
    </article>
   </div>
@@ -359,7 +361,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
  <div class="wrap">
   <div class="head center rv">
    <p class="label">無料と購入</p>
-   <h2 class="sec-title">はじめの13冊は、<wbr>無料で。</h2>
+   <h2 class="sec-title">はじめの16冊は、<wbr>無料で。</h2>
    <p class="sec-lead">はじめから<wbr>収録している13冊と、<wbr>実用文の3冊は<wbr>無料で解けます。<wbr>画面の下には<wbr>広告が出ます。<wbr>買い切りの「広告を消す」で、<wbr>広告が消え、<wbr>あとから加わった冊子も<wbr>すべて解けます。</p>
   </div>
   <div class="plans">

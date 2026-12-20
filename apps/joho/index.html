@@ -116,7 +116,7 @@
 /* 届く人を選ぶ（講義「情報の公開とSNS」の例） */
 .people{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 .person{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
-.person:before{content:'';width:14px;height:14px;border-radius:50%;border:1.5px solid var(--accent-ink);flex-shrink:0}
+.person:before{content:'';width:14px;height:14px;border-radius:4px;border:1.5px solid var(--accent-ink);flex-shrink:0}
 .person[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-ink);color:var(--accent-ink)}
 .person[aria-pressed=true]:before{background:var(--accent-ink);box-shadow:inset 0 0 0 2px var(--accent-soft)}
 .person:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
@@ -187,7 +187,7 @@
    <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
    <div class="phone p1"><div class="scr"><img src="img/program.jpg" alt="プログラム・トレーナーの画面。路線バスの乗客の数を求める5行のプログラムの問題" width="480" height="828"></div></div>
    <div class="phone p2"><div class="scr"><img src="img/data.jpg" alt="データ分析トレーナーの画面。設問1/15で、書店の売り場の面積と来店者数の散布図を読んで答える" width="480" height="828"></div></div>
-   <div class="chip c1" aria-hidden="true">60分模試<b><em>100</em>点満点</b></div>
+   <div class="chip c1" aria-hidden="true">データ分析<b><em>散布図</em>を読む</b></div>
    <div class="chip c2" aria-hidden="true">プログラム<b>1行ずつ実行</b></div>
   </div>
  </div>
@@ -238,7 +238,7 @@
    <p class="label">紹介動画</p>
    <h2 class="sec-title">21秒で<br>ひととおり。</h2>
    <p class="sec-lead">アプリの実際の画面で、<wbr>情報マスターの<wbr>4つの使い方を<wbr>順に見られます。<wbr>音声つきです。</p>
-   <ol><li>プログラムを一行ずつ追える</li><li>グラフを動かしてデータを読む</li><li>全20単元の演習で定着</li><li>講義で、しくみから理解</li></ol>
+   <ol><li>プログラムを1行ずつ追える</li><li>グラフを動かしてデータを読む</li><li>全20単元の演習で定着</li><li>講義で、しくみから理解</li></ol>
   </div>
   <video class="rv" style="--d:.1s" src="../../assets/informatics-intro.mp4" poster="../../assets/informatics-intro-poster.jpg" controls playsinline preload="none" aria-label="情報マスターの紹介動画"></video>
  </div>
@@ -258,7 +258,7 @@
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">01</p>
    <p class="label">プログラム<span class="kick" aria-hidden="true">STEP BY STEP</span></p>
-   <h3>プログラムを、<wbr><em>一行ずつ</em>追う。</h3>
+   <h3>プログラムを、<wbr><em>1行ずつ</em>追う。</h3>
    <p class="txt">共通テスト用の<wbr>プログラムの表記を、<wbr>1行ずつ実行できます。<wbr>いま実行した行に印が付き、<wbr>変数と配列が<wbr>どう変わったかを<wbr>表で見ながら、<wbr>トレースの手順を<wbr>身につけます。</p>
    <ul class="points"><li>配列の添字が<wbr>何から始まるかを、<wbr>問題の上に表示</li><li>「保留」にして<wbr>あとで答えることもできる</li></ul>
   </div>
@@ -270,7 +270,7 @@
    <p class="label">データ分析<span class="kick" aria-hidden="true">DATA ANALYSIS</span></p>
    <h3>グラフを<wbr><em>動かして</em>、<wbr>データを読む。</h3>
    <p class="txt">表・グラフ・散布図から<wbr>読み取る練習です。<wbr>層別や移動平均の幅を<wbr>自分で変えて、<wbr>図がどう変わるかを<wbr>確かめられます。<wbr>図は拡大して<wbr>細かいところまで見られます。</p>
-   <ul class="points"><li>第4問型では、<wbr>総務省統計局などが公表した<wbr>統計の数値を使い、出典つき</li><li>問題はすべてこのアプリのための自作</li></ul>
+   <ul class="points"><li>大問型セットと模試の第4問型は、<wbr>総務省統計局などが公表した<wbr>統計の数値を使い、出典つき。<wbr>トレーナーは<wbr>架空のデータで練習</li><li>問題はすべてこのアプリのための自作</li></ul>
   </div>
  </article>
  <article class="feature">
@@ -297,20 +297,20 @@
   <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/mock.jpg" alt="60分模試の画面。上に中断・書く・残り59:59・提出、中央に第1問の問題冊子、下に解答0/54のマークシートがあり、第1問・第2問A・第2問B・第3問・第4問の切り替えと、0〜4の数字のマークが並ぶ。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">05</p>
-   <p class="label">60分模試</p>
+   <p class="label">60分模試<span class="kick" aria-hidden="true">MOCK EXAM</span></p>
    <h3>本番と同じ構成で、<wbr><em>60分模試</em>。</h3>
    <p class="txt">100点満点・60分の模試を<wbr>6回分収録しています。<wbr>大問ごとの配点は<wbr>20・15・15・25・25点。<wbr>問題冊子を拡大して読み、<wbr>残り時間を見ながら<wbr>マークシートに答え、<wbr>保留と未回答を確かめて<wbr>提出します。</p>
-   <ul class="points"><li>結果は大問別・形式別の得点表と、<wbr>推定の平均点・偏差値、<wbr>問題ごとの正答率</li><li>解説は「最初の一手」と、<wbr>選んだ選択肢ごとの原因から</li></ul>
+   <ul class="points"><li>結果は大問別・形式別の得点表と、<wbr>推定の平均点・偏差値、<wbr>問題ごとの正答率</li><li>解説は「最初の一手」と、<wbr>選んだ選択肢ごとの原因から</li><li>iPhoneでもiPadでも、<wbr>問題冊子にペンで書き込める</li></ul>
   </div>
  </article>
  <article class="feature flip">
   <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/progress.jpg" alt="成績の画面。学習のまとめ（解いた問題96問・連続学習5日・今週の学習31問）の下に、領域別・形式別・ミスの傾向・模試の切り替えがあり、形式別の正答率（知識選択82%、計算・符号量70%、条件照合66%、図表読解63%、コード穴埋め・挿入54%）が並ぶ。" width="480" height="828" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">06</p>
-   <p class="label">成績と復習</p>
+   <p class="label">成績と復習<span class="kick" aria-hidden="true">REVIEW</span></p>
    <h3>つまずきの<wbr><em>原因</em>から練習。</h3>
    <p class="txt">領域別・形式別の正答率を、<wbr>数値と色で確かめられます。<wbr>添字の開始や<wbr>反復の境界など、<wbr>間違えやすい原因ごとの<wbr>正答率も出るので、<wbr>苦手な原因を選んで<wbr>演習に戻れます。</p>
-   <ul class="points"><li>誤答・未回答・保留の問題は<wbr>復習キューに集まる</li><li>iPhoneでもiPadでも、<wbr>問題冊子にペンで書き込める</li></ul>
+   <ul class="points"><li>誤答・未回答・保留の問題は<wbr>復習キューに集まる</li></ul>
   </div>
  </article>
   </div>
@@ -404,7 +404,7 @@
     </ul>
    </div>
   </div>
-  <p class="plan-note">無料版では、<wbr>模試の1回目と<wbr>各大問の3本を除き、<wbr>解答中に広告が出ます。<wbr>価格は日本のApp Storeのものです。</p>
+  <p class="plan-note">無料版では、<wbr>模試の1回目と、<wbr>大問型セットの<wbr>各大問のはじめの3本を除き、<wbr>解答中に広告が出ます。<wbr>価格は日本のApp Storeのものです。</p>
  </div>
 </section>
 

@@ -341,7 +341,7 @@ v1.1.0 の掲載用画像から切った前の calendar.jpg は差し替えた�
 字は apps/kairan/fonts/ に、このページで使う字だけを hb-subset で切り出して置いた（本文と見出しはページの全文字、14書体は見本の「かわいすぎ」の5字）。許諾の文は fonts/OFL.txt にまとめた。字を足したら切り出し直す。
 
 画面と絵 apps/kairan/img/：
-- turn・home・album・pen・board・done・react・omekashi・invite（480×854）：ストアの画面写真（kairan 1.1 を実機 SE2 で撮ったもの。写真はアプリの見本の写真で、生成 AI で作った写真。実在の人物は写っていない）
+- turn・turn3・home・album・pen・done・react・omekashi・invite（480×854）：ストアの画面写真（kairan 1.1 を実機 SE2 で撮ったもの。写真はアプリの見本の写真で、生成 AI で作った写真。実在の人物は写っていない）
 - before・after（504×712）：見本のトーストの写真と、同じ写真に落書きした画面から写真の部分を切り出して位置を合わせたもの
 - e-ringo・e-gorira・e-rappa・e-rousoku（300×300）：絵しりとりの答え合わせの画面（見本のデータ）の4枚の絵
 - try-soda.jpg（600×800）：アプリの見本の写真（DebugFixtures の photo-soda）

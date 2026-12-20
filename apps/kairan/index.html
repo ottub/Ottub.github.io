@@ -177,7 +177,7 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .k-list li img{width:30px;height:30px;object-fit:contain;flex-shrink:0;margin-top:-1px}
 
 /* 道具 */
-.k-tools{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.k-tools{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
 .k-card{background:#fbf8f3;border-radius:var(--radius);box-shadow:var(--shadow-paper);padding:clamp(22px,2.6vw,32px)}
 .k-card h3{font:500 clamp(20px,2vw,24px)/1.5 var(--font-head);margin:0 0 6px;letter-spacing:.04em}
 .k-card p{margin:0}
@@ -308,19 +308,20 @@ main{overflow-x:clip}
 }
 @media (max-width:820px){
  .k-hero-in,.k-ba-grid,.k-try,.k-row,.k-safe{grid-template-columns:minmax(0,1fr)}
- .k-row.flip .k-media{order:0}
+ .k-row .k-media{order:2}
  .k-stage{max-width:420px}
  .k-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
  .k-safe-list{grid-template-columns:minmax(0,1fr)}
- .k-fontgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .k-fontgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .k-more{grid-template-columns:minmax(0,1fr)}
  .k-acts .button{flex:1 1 100%;justify-content:center}
  .k-pill{font-size:12px;padding:7px 12px 7px 8px}.k-pill b{font-size:15px}.k-pill i{width:28px;height:28px}
  .k-pill.p1{left:-2%}.k-pill.p2{right:-2%}
  .k-swg{grid-template-columns:minmax(0,1fr)}
  .k-end .st{width:48px}
+ .k-end .st.sb{display:none}
 }
 @media (prefers-reduced-motion:reduce){
  .mk{transition:none}
@@ -403,7 +404,7 @@ main{overflow-x:clip}
   </div>
   <ol class="k-steps">
    <li class="k-step rv"><span class="no"><img src="img/st/heart.webp" alt=""></span><div class="k-phone"><img src="img/pen.jpg" alt="落書きの画面。トーストとカフェオレの写真に「おいしすぎ」の文字、リボンとハートのスタンプ、白いペンのにこにこ顔。下に色とペン・スタンプ・文字・切り抜き・フィルター、「ゆい にまわす」のボタン。" width="480" height="854" loading="lazy"></div><span class="r">round one</span><h3>写真をえらんで、<wbr>落書き。</h3><p>写真をえらんで、<wbr>ペンやスタンプ、<wbr>文字で飾ります。</p></li>
-   <li class="k-step rv" style="--d:.08s"><span class="no"><img src="img/st/star.webp" alt=""></span><div class="k-phone"><img src="img/board.jpg" alt="反応の画面。「from minna」の紙に、王冠やハートのシールと「次はパフェ」「天才すぎない？」のひとこと。下にまわした順番。" width="480" height="854" loading="lazy"></div><span class="r">round two</span><h3>次の子に、<wbr>まわす。</h3><p>描き終えたら次の子へ。<wbr>止まっている子には<wbr>「つつく」で<wbr>そっと合図を。</p></li>
+   <li class="k-step rv" style="--d:.08s"><span class="no"><img src="img/st/star.webp" alt=""></span><div class="k-phone"><img src="img/turn3.jpg" alt="3人目の番の画面。上に「round three 3人目／4人 次は みお」と「あと42分」。夕焼けの写真に前の人の落書き「ねむ」が見え、下にスタンプの棚が開いている。" width="480" height="854" loading="lazy"></div><span class="r">round two</span><h3>次の子に、<wbr>まわす。</h3><p>描き終えたら次の子へ。<wbr>止まっている子には<wbr>「つつく」で<wbr>そっと合図を。</p></li>
    <li class="k-step rv" style="--d:.16s"><span class="no"><img src="img/st/moon.webp" alt=""></span><div class="k-phone"><img src="img/done.jpg" alt="完成のお知らせ。チューリップの写真のポラロイドが重なり、「ほうかご部 完成したよ」の文字。" width="480" height="854" loading="lazy"></div><span class="r">round three</span><h3>全員分が<wbr>重なって、完成。</h3><p>だれがどこを描いたかは、<wbr>描いた順に<wbr>再生して見返せます。</p></li>
    <li class="k-step rv" style="--d:.24s"><span class="no"><img src="img/st/crown.webp" alt=""></span><div class="k-phone"><img src="img/react.jpg" alt="反応を貼る画面。ハート・にこにこ・花・王冠などのシールと、「かわいすぎ」と入れたひとことの欄と「貼る」のボタン。" width="480" height="854" loading="lazy"></div><span class="r">finish!</span><h3>反応を、<wbr>ペタッと。</h3><p>完成した1枚に、<wbr>シールと15文字までの<wbr>ひとことを貼れます。</p></li>
   </ol>
@@ -550,10 +551,10 @@ main{overflow-x:clip}
 
 <section id="album" class="k-sec" style="padding-top:0">
  <div class="k-wrap k-row">
-  <div class="k-media rv"><div class="k-phone"><img src="img/album.jpg" alt="アルバムの画面。猫・チューリップ・トースト・クリームソーダなど、落書きの重なった写真が日付つきで並ぶ。" width="480" height="854" loading="lazy"></div><img class="st" src="img/st/dater.webp" alt="" style="right:4%;top:6%;width:72px;rotate:10deg"><img class="st" src="img/st/tape1.webp" alt="" style="left:6%;bottom:16%;width:80px;rotate:-12deg"></div>
+  <div class="k-media rv"><div class="k-phone"><img src="img/album.jpg" alt="アルバムの画面。猫・チューリップ・トースト・クリームソーダなど、落書きの重なった写真が日付つきで並ぶ。" width="480" height="854" loading="lazy"></div><img class="st" src="img/st/dater.webp" alt="" style="right:4%;top:6%;width:72px;rotate:10deg"><img class="st" src="img/st/tape1.webp" alt="" style="left:8%;top:2%;width:80px;rotate:-12deg"></div>
   <div class="rv" style="--d:.1s">
    <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>album &amp; widget</p>
-   <h2 class="k-h2">みんなで作った<br>1枚を、<span class="mk y">いつもそばに</span>。</h2>
+   <h2 class="k-h2">みんなで作った<br><span class="nw">1枚を、</span><span class="nw"><span class="mk y">いつもそばに</span>。</span></h2>
    <p class="k-lead">完成した写真は、<wbr>アルバムに並んでいきます。<wbr>ホーム画面や<wbr>ロック画面のウィジェットに飾れば、<wbr>スマホを開くたびに<wbr>眺められます。</p>
   </div>
  </div>
@@ -568,7 +569,7 @@ main{overflow-x:clip}
   <div class="k-more">
    <article class="k-card rv"><div class="ic"><img src="img/st/himekuri.webp" alt=""></div><h3>きょうのお題</h3><p>日付でかわる30のお題。<wbr>何を撮ろうか<wbr>迷ったときに。</p></article>
    <article class="k-card rv" style="--d:.06s"><div class="ic"><img src="img/st/arrow.webp" alt=""></div><h3>つつく</h3><p>止まっている子に、<wbr>そっと合図。<wbr>1時間の番は15分、<wbr>3時間の番は30分たつと<wbr>送れます。</p></article>
-   <article class="k-card rv" style="--d:.12s"><div class="ic"><img src="img/st/moon.webp" alt=""></div><h3>就寝時間</h3><p>寝ているあいだは<wbr>番が始まらず、<wbr>起きる時間から<wbr>持ち時間がはじまります。<wbr>長さは10時間まで。</p></article>
+   <article class="k-card rv" style="--d:.12s"><div class="ic"><img src="img/st/moon.webp" alt=""></div><h3>就寝時間</h3><p>寝ているあいだは<wbr>番が始まらず、<wbr>起きる時間から<wbr>持ち時間が始まります。<wbr>長さは10時間まで。</p></article>
    <article class="k-card rv" style="--d:.18s"><div class="ic"><img src="img/st/tbubble.webp" alt=""></div><h3>描いた順に再生</h3><p>だれがどこを描いたかを、<wbr>完成したあとに<wbr>順番に見返せます。</p></article>
    <article class="k-card rv"><div class="ic"><img src="img/st/kira.webp" alt=""></div><h3>ためし描き</h3><p>見本の写真で、<wbr>おめかしと落書きを<wbr>練習できます。<wbr>だれにも送られません。</p></article>
    <article class="k-card rv" style="--d:.06s"><div class="ic"><img src="img/st/gstar.webp" alt=""></div><h3>ひとりで描こう</h3><p>ひとりで描いて、<wbr>保存するモード。<wbr>グループがなくても<wbr>遊べます。</p></article>
@@ -582,7 +583,7 @@ main{overflow-x:clip}
  <div class="k-wrap">
   <div class="k-head c rv">
    <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>safe &amp; free</p>
-   <h2 class="k-h2">招待した友だちだけの、<br><span class="mk m">小さな場所</span>。</h2>
+   <h2 class="k-h2"><span class="nw">招待した</span><span class="nw">友だちだけの、</span><br><span class="mk m">小さな場所</span>。</h2>
    <p class="k-lead">無料で、<wbr>広告も課金もありません。<wbr>写真は、<wbr>招待した友だちのあいだだけで<wbr>まわります。</p>
   </div>
   <div class="k-safe">
@@ -591,7 +592,7 @@ main{overflow-x:clip}
     <article class="k-card rv"><h3><img src="img/st/heart.webp" alt="">招待した友だちだけ</h3><p>グループは招待制。<wbr>おすすめは8人で、<wbr>16人まで入れます。</p></article>
     <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/smile.webp" alt="">会員登録はいらない</h3><p>パスワードもいりません。<wbr>iPhone の iCloud を<wbr>そのまま使います。</p></article>
     <article class="k-card rv"><h3><img src="img/st/ribbon.webp" alt="">写真は暗号化して送る</h3><p>写真と落書きは、<wbr>スマホの中で暗号化してから<wbr>送ります。<wbr>開く鍵は、<wbr>グループのみんなの<wbr>スマホの中だけ。</p></article>
-    <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/cloud.webp" alt="">完成から7日で消す</h3><p>完成から7日たった写真と落書きは、<wbr>その回を作った人が<wbr>グループを開いたときに、<wbr>iCloud から消します。</p></article>
+    <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/cloud.webp" alt="">完成から7日で消す</h3><p>完成から7日たった写真と落書きは、<wbr>その回を作った人が<wbr>グループを開いたときに、<wbr>iCloud から消します。<wbr>スマホに保存した写真は<wbr>残ります。</p></article>
     <article class="k-card rv"><h3><img src="img/st/bubble.webp" alt="">通知に写真は出ない</h3><p>「写真が回ってきたよ」<wbr>のように、<wbr>通知には写真も<wbr>名前も出ません。</p></article>
     <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/star.webp" alt="">通報とブロック</h3><p>いやな写真や落書きは、<wbr>通報とブロックを。<wbr>通報した1枚だけは、<wbr>確かめるために<wbr>暗号化せずに届きます。</p></article>
    </div>
@@ -604,8 +605,8 @@ main{overflow-x:clip}
   <div class="k-end rv">
    <img class="st" src="img/st/heart.webp" alt="" style="left:7%;top:12%;rotate:-12deg">
    <img class="st" src="img/st/love.webp" alt="" style="right:8%;top:16%;rotate:10deg">
-   <img class="st" src="img/st/kira.webp" alt="" style="left:12%;bottom:12%;width:56px">
-   <img class="st" src="img/st/crown.webp" alt="" style="right:12%;bottom:14%;width:60px;rotate:-8deg">
+   <img class="st sb" src="img/st/kira.webp" alt="" style="left:12%;bottom:12%;width:56px">
+   <img class="st sb" src="img/st/crown.webp" alt="" style="right:12%;bottom:14%;width:60px;rotate:-8deg">
    <img class="icon" src="../../assets/kairan-icon.png" alt="kairanのアプリアイコン" width="112" height="112">
    <h2>落書きして、<br><span class="mk">まわそう</span>。</h2>
    <p class="sub">kairan（カイラン）<wbr>写真の回覧板</p>

@@ -202,8 +202,8 @@
    <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
    <div class="phone p1"><div class="scr"><img src="img/todo.jpg" alt="先生の「やること」の画面。返事が必要な連絡（佐藤太郎さんの欠席の連絡と、高橋健太さんの質問）と、記録待ちの今日の授業が並ぶ。" width="480" height="828"></div></div>
    <div class="phone p2"><div class="scr"><img src="img/parent.jpg" alt="保護者のホームの画面。今月の指導6回と残りのコマ3、次の授業の日時と「この授業の欠席・振替をお願いする」ボタン、最新の指導レポート。" width="480" height="828"></div></div>
-   <div class="chip c1" aria-hidden="true">今日の授業<b><em>記録して送る</em></b></div>
-   <div class="chip c2" aria-hidden="true">生徒・保護者と<b>QRでつながる</b></div>
+   <div class="chip c1" aria-hidden="true">保護者のアプリに<b><em>レポートが届く</em></b></div>
+   <div class="chip c2" aria-hidden="true">今日の授業を<b>記録して送る</b></div>
   </div>
  </div>
 </div>
@@ -224,7 +224,7 @@
   </div>
   <div class="groups">
    <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10h16M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></svg></i>予定と記録<span class="role">先生</span></h3><p>授業の前後が<wbr>この画面で済む。</p><ul>
-    <li>指導日カレンダー<small>月・週の表示と、<wbr>生徒ごとの色（12色）</small></li>
+    <li>指導日カレンダー<small>月・週・テストの表示と、<wbr>生徒ごとの色（12色）</small></li>
     <li>「やること」の画面<small>その日の授業の記録や、<wbr>返事が要る連絡へすぐ移れる</small></li>
     <li>指導の記録<small>実施・欠席・振替と、<wbr>保護者に届く「今日の一言」</small></li>
     <li>月次レポート<small>月末に自動で送れる。<wbr>文はAIでも作れる（月額・年額）</small></li></ul></div>
@@ -291,7 +291,7 @@
    <p class="num" aria-hidden="true">04</p>
    <p class="label">つながる</p>
    <h3>QRで、<wbr><em>生徒と保護者</em>へ。</h3>
-   <p class="txt">生徒のアプリに出る<wbr>生徒コードのQRを、<wbr>先生が読み取ってつながります。<wbr>コードの手入力もできます。<wbr>保護者からの<wbr>欠席・振替の連絡は<wbr>先生に届き、<wbr>通知でも知らせます。</p>
+   <p class="txt">生徒のアプリに出る<wbr>生徒コードのQRを、<wbr>先生が読み取ってつながります。<wbr>保護者は、<wbr>お子さまの生徒コードを<wbr>読み取ります。<wbr>コードの手入力もできます。<wbr>保護者からの<wbr>欠席・振替の連絡は<wbr>先生に届き、<wbr>通知でも知らせます。</p>
    <ul class="points"><li>生徒の質問は<wbr>写真つきで届く</li><li>送れなかった写真は<wbr>自動で送り直す</li></ul>
   </div>
  </article>
@@ -350,7 +350,7 @@
      <form class="pane" novalidate>
       <p class="pane-h">指導の記録<span class="st-who">先生</span></p>
       <div class="f-row"><span class="f-lbl" id="f-st">この日の授業</span><div class="seg f-st" role="group" aria-labelledby="f-st"><button type="button" data-v="実施" aria-pressed="true">実施</button><button type="button" data-v="欠席" aria-pressed="false">欠席</button><button type="button" data-v="振替" aria-pressed="false">振替</button></div></div>
-      <div class="f-row f-done"><span class="f-lbl" id="f-lv">理解度（★1〜5）</span><div class="lv" role="group" aria-labelledby="f-lv"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div></div>
+      <div class="f-row f-done"><span class="f-lbl" id="f-lv">理解度（1〜5）</span><div class="lv" role="group" aria-labelledby="f-lv"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div></div>
       <div class="f-row f-done"><label class="f-lbl" for="f-msg">今日の一言（実施のときは必ず書く）</label><textarea class="f-txt" id="f-msg" maxlength="80" placeholder="例：今日は文章題を中心に進めました。"></textarea><p class="f-err" hidden aria-live="polite">今日の一言を書いてください。生徒と保護者に届く一言です。</p></div>
       <div class="f-row f-abs" hidden><label class="f-lbl" for="f-why">欠席の理由（任意）</label><input class="f-txt f-one" id="f-why" maxlength="40" placeholder="例：体調不良のため"></div>
       <div class="f-row f-alt" hidden><span class="f-lbl" id="f-when">振替の日時</span><div class="seg" role="group" aria-labelledby="f-when"><button type="button" data-v="12月24日 17:00" aria-pressed="true">24日 17:00</button><button type="button" data-v="12月26日 18:00" aria-pressed="false">26日 18:00</button><button type="button" data-v="12月27日 10:00" aria-pressed="false">27日 10:00</button></div></div>
