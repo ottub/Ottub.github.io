@@ -20,22 +20,20 @@
 /* 数極 中学の見た目（出どころは apps/README.md）。高校版の数極と同じ、夜の紺の地にミントの線と四隅の鉤（かぎ）の枠。値は中学版の画面で測った */
 :root{
   color-scheme:dark;
-  --bg:#080d1f;--bg-2:#0c1834;--surface:#111933;--ink:#eef1f8;--muted:#a3aabf;--line:#232c4a;
-  --accent:#33e0c4;--accent-ink:#33e0c4;--accent-fill:#33e0c4;--on-accent:#03261f;--accent-soft:#11373a;
+  --bg:#080d1f;--bg-2:#0c1834;--surface:#111933;--ink:#f5f7ff;--muted:#8c9cc4;--line:#2a3a66;
+  --accent:#33e0c4;--accent-ink:#33e0c4;--accent-fill:#33e0c4;--on-accent:#05241f;--accent-soft:#11373a;
   --accent-2:#33c9b0;
-  --pro:#f0b4cf;--pro-ink:#f0b4cf;--pro-soft:#2a1d2c;
+  --pro:#f2c740;--pro-ink:#f2c740;--pro-soft:#2a2412;
   --hero-bg:radial-gradient(90% 70% at 80% 10%,#10283e 0%,#080d1f 60%);
   --band-bg:radial-gradient(80% 120% at 50% 0%,#10304a,#060914 70%);
   --scr:#080d1f;
   --radius:16px;--radius-sm:12px;--radius-btn:14px;--radius-tile:10px;--radius-chip:12px;--radius-video:26px;
   --icon-shadow:0 0 0 1px #33e0c433,0 10px 30px #33e0c433;--on-tile:#03261f;
-  --shadow:0 0 0 1px #232c4a,0 10px 30px #00000059;
+  --shadow:0 0 0 1px #2a3a66,0 10px 30px #00000059;
   --phone:#04060f;
   --mono:ui-monospace,'SF Mono',Menlo,monospace;
 }
 .brand{filter:brightness(1.15)}
-/* 下書きの印：Mac で本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
 /* 画面の四隅の鉤（掲載用画像とアイコンの枠） */
 .hero:before,.hero:after,.download .wrap:before,.download .wrap:after{content:'';position:absolute;width:44px;height:44px;border:2px solid var(--accent);opacity:.8;pointer-events:none}
 .hero:before{left:clamp(10px,2.4vw,28px);top:clamp(10px,2.4vw,28px);border-right:0;border-bottom:0}
@@ -57,8 +55,6 @@
 .button.soft{box-shadow:0 0 0 1px var(--line)}
 .download:before{background:radial-gradient(closest-side,#33e0c426,transparent)}
 .feature .num{-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 55%,var(--bg))}
-/* まだ写真の無い画面：Mac で撮って入れる場所 */
-.shot-todo{display:grid;place-items:center;aspect-ratio:480/833;padding:18px;text-align:center;font-size:13px;line-height:1.7;color:var(--muted);background:repeating-linear-gradient(135deg,#ffffff06 0 10px,transparent 10px 20px)}
 /* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
 @media (prefers-reduced-motion:no-preference){
  .hero-stage .p1{animation:bob 7s ease-in-out infinite}
@@ -162,17 +158,23 @@
 .hist-y span{position:absolute;right:0;translate:0 50%;line-height:1}
 .hist-cap{grid-column:2;font-size:11px;color:var(--muted);margin:0 0 4px!important}
 .hist-plot{position:relative;height:200px;display:flex;align-items:flex-end;border-left:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);background:repeating-linear-gradient(to top,transparent 0 calc(100%/6 - 1px),#ffffff14 calc(100%/6 - 1px) calc(100%/6))}
-.hbar{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:1;height:calc(var(--h)/12*100%);background:#33e0c41f;border:1.5px solid var(--accent);border-bottom:0;transition:background .25s}
+.hbar{box-sizing:border-box;position:relative;flex:1;height:calc(var(--h)/12*100%);background:#33e0c41f;border:1.5px solid var(--accent);border-bottom:0;transition:background .25s}
 .hbar+.hbar{border-left:0}
 .hbar b{position:absolute;left:50%;bottom:100%;translate:-50% -4px;font-size:12px;font-weight:600;color:var(--ink)}
-.hbar:hover{background:#33e0c440}
-.hbar:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:1}
 .hbar.picked{background:#33e0c473}
 .hbar.right{background:var(--accent)}
 .hbar.right b{color:var(--accent)}
-.hist-x{grid-column:2;display:flex;font-size:11px;color:var(--muted);text-align:center;margin-top:4px}
-.hist-x span{flex:1}
-.hist.done .hbar{cursor:default}
+.hist-x{grid-column:2;position:relative;height:14px;font-size:11px;color:var(--muted);margin-top:4px}
+.hist-x span{position:absolute;translate:-50% 0}
+.hist-x span:nth-child(1){left:0%}.hist-x span:nth-child(2){left:20%}.hist-x span:nth-child(3){left:40%}.hist-x span:nth-child(4){left:60%}.hist-x span:nth-child(5){left:80%}.hist-x span:nth-child(6){left:100%}
+.hopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.hopt{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-btn);padding:12px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.hopt:hover{border-color:var(--accent)}
+.hopt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hopt.picked{background:#33e0c42e;border-color:var(--accent)}
+.hopt.right{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.hopts.done .hopt{cursor:default}
+@media (max-width:380px){.hopts{grid-template-columns:1fr}}
 .hist-note{font-size:12px;color:var(--muted);margin:-6px 0 10px!important}
 @media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}.hist-y,.hist-plot{height:170px}}
 /* 数極 中学は暗い色のページなので、帯の地を墨（明るい色）ではなく面の色にして白い字を読めるようにする */
@@ -180,7 +182,7 @@
 .marquee .mq-pop{position:fixed}
 .marquee.kbd .marquee-track{animation:none}
 .marquee.kbd{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.wc-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.wc-bar i,.hbar,.hopt{transition:none}}
 </style>
 </head>
 <body>
@@ -251,12 +253,13 @@
     <li>解いた問題の確認<small>気になる問題は<wbr>ブックマークへ</small></li>
     <li>ミス傾向<small>よくある間違いと<wbr>苦手な単元</small></li>
     <li>学習記録<small>単元ごとの<wbr>正解と解答の数</small></li>
-    <li>極位戦<small>参加を選ぶと、<wbr>シーズンごとにレートに挑戦</small></li></ul></div>
+    <li>極位戦<small>参加を選ぶと、<wbr>シーズンごとにレートに挑戦</small></li>
+    <li>高校入試対策<small>都道府県の<wbr>数学の傾向と対策</small></li></ul></div>
    <div class="group is-pro rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>もっと <span class="pro">プレミアム</span></h3><p>買い切りで、<wbr>広告なしに。</p><ul>
     <li>広告なし</li>
     <li>解答タイマーと<wbr>時間分析</li>
-    <li>極位戦は1日3回<small>無料は1日1回</small></li>
-    <li>ブックマーク500件と桜テーマ<small>無料は20件まで</small></li></ul></div>
+    <li>極位戦は1日3回<small>無料は1日1回で、<wbr>動画広告を見て3回まで</small></li>
+    <li>ブックマーク500件と桜スキン<small>無料は20件まで</small></li></ul></div>
   </div>
  </div>
 </section>
@@ -291,7 +294,7 @@
   </div>
  </article>
  <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">振り返り（ミス傾向）の画面を<br>撮って入れる</span></div></div></div></figure>
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/review.jpg" alt="ミス傾向の画面。総解答数40・全体正答率55%・分類されたミス13の下に、よくある間違いとして符号のミス5回、式の立て方3回、対応する辺・角・頂点2回などが、直し方の一言とともに並ぶ。下に正答率の低い単元。" width="480" height="833" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">03</p>
    <p class="label">振り返り</p>
@@ -301,13 +304,23 @@
   </div>
  </article>
  <article class="feature flip">
-  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><div class="shot-todo"><span class="todo">極位戦（ランキング）の画面を<br>撮って入れる</span></div></div></div></figure>
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/ranking.jpg" alt="極位戦のランキングの画面。1位から5位まで、二つ名「数の芽生え」と名前、チャレンジャーの札、レートが並ぶ。下にランキングの安全設定。" width="480" height="833" loading="lazy"></div></div></figure>
   <div class="rv" style="--d:.1s">
    <p class="num" aria-hidden="true">04</p>
    <p class="label">極位戦</p>
    <h3>参加を選んで、<wbr><em>レート</em>に挑戦。</h3>
    <p class="txt">極位戦は、<wbr>参加を選んだ人が<wbr>シーズンごとにレートを<wbr>競う腕試しです。<wbr>出題範囲は<wbr>教科書で習う時期に<wbr>合わせています。<wbr>ランキングには、<wbr>用意された言葉から選んだ名前、<wbr>レート、シーズンの学年、<wbr>二つ名が出ます。</p>
-   <ul class="points"><li>挑戦は1日1回。<wbr><span class="todo">動画広告を最後まで見ると、<wbr>1日2回まで増やせる</span></li><li>公開される情報は、<wbr>保護者と一緒に<wbr>確かめてから参加する</li></ul>
+   <ul class="points"><li>挑戦は1日1回。<wbr>動画広告を最後まで見るたびに<wbr>1回ふえ、<wbr>1日3回まで</li><li>公開される情報は、<wbr>保護者と一緒に<wbr>確かめてから参加する</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/nyushi.jpg" alt="高校入試対策の画面。日本地図が数学の難しさの目安で色分けされ、北海道・東北、関東、中部、近畿、中国、四国、九州・沖縄の地方を選べる。" width="480" height="833" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">05</p>
+   <p class="label">高校入試対策</p>
+   <h3>自分の県の<wbr><em>入試</em>を知る。</h3>
+   <p class="txt">v1.2.0で加わりました。<wbr>地図から都道府県を選ぶと、<wbr>公立高校入試の数学の<wbr>傾向と対策が見られます。<wbr>よく出る単元や<wbr>大問の並びのほか、<wbr>数極で解いて測った<wbr>難しさの目安も出ます。</p>
+   <ul class="points"><li>県のページで<wbr>「わたしの県」に選べる</li><li>すべて無料</li></ul>
   </div>
  </article>
   </div>
@@ -341,23 +354,23 @@
    <div class="try-block rv" style="--d:.08s">
     <p class="try-label">データの活用の1問</p>
     <h3>ヒストグラムを、<wbr><em>読んで</em>選ぶ。</h3>
-    <p class="try-txt">アプリの紹介の画面に出ている問題です。<wbr>棒を押して、<wbr>階級を1つ選んでください。</p>
+    <p class="try-txt">アプリの紹介の画面に出ている問題です。<wbr>答えは、アプリと同じく<wbr>4つの階級から選びます。</p>
     <div class="qpaper">
      <p class="qp-stem">ヒストグラムは、2組31人のテストの得点（点）を表しています。横軸の単位は点で、縦軸は人数（人）です。中央値がふくまれる階級を1つ選びなさい。</p>
-     <div class="hist" id="qhist" data-ans="3">
-      <p class="hist-cap">度数</p>
+     <div class="hist" id="qhist" data-ans="3" role="img" aria-label="ヒストグラム。40点以上50点未満が3人、50点以上60点未満が12人、60点以上70点未満が11人、70点以上80点未満が3人、80点以上90点未満が2人。">
+      <p class="hist-cap" aria-hidden="true">度数</p>
       <div class="hist-y" aria-hidden="true"><span style="bottom:0">0</span><span style="bottom:33.3%">4</span><span style="bottom:66.7%">8</span><span style="bottom:100%">12</span></div>
-      <div class="hist-plot" role="group" aria-label="ヒストグラムの棒（左から順に）">
-       <button type="button" class="hbar" style="--h:3" data-v="1" aria-label="左から1番めの階級（3人）"><b>3</b></button>
-       <button type="button" class="hbar" style="--h:12" data-v="2" aria-label="左から2番めの階級（12人）"><b>12</b></button>
-       <button type="button" class="hbar" style="--h:11" data-v="3" aria-label="左から3番めの階級（11人）"><b>11</b></button>
-       <button type="button" class="hbar" style="--h:3" data-v="4" aria-label="左から4番めの階級（3人）"><b>3</b></button>
-       <button type="button" class="hbar" style="--h:2" data-v="5" aria-label="左から5番めの階級（2人）"><b>2</b></button>
-      </div>
-      <p class="hist-x" aria-hidden="true"><span>1番め</span><span>2番め</span><span>3番め</span><span>4番め</span><span>5番め</span></p>
+      <div class="hist-plot" aria-hidden="true"><span class="hbar" style="--h:3" data-v="1"><b>3</b></span><span class="hbar" style="--h:12" data-v="2"><b>12</b></span><span class="hbar" style="--h:11" data-v="3"><b>11</b></span><span class="hbar" style="--h:3" data-v="4"><b>3</b></span><span class="hbar" style="--h:2" data-v="5"><b>2</b></span></div>
+      <p class="hist-x" aria-hidden="true"><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span></p>
      </div>
-     <p class="hist-note"><span class="todo">アプリでは階級の範囲から選ぶ。範囲（◯点以上◯点未満）を棒の下に入れる</span></p>
-     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">31人の中央値は、<wbr>得点の低い順に並べて<wbr>16番めの人の得点です。<br>度数を左から足すと、<wbr>3人、15人、26人。<br>16番めの人は<wbr>左から3番めの階級に入ります。</p><button type="button" class="button soft q-again">もう一度</button></div>
+     <div class="hopts" role="group" aria-label="答えの選択肢">
+      <button type="button" class="hopt" data-v="2">50点以上60点未満</button>
+      <button type="button" class="hopt" data-v="3">60点以上70点未満</button>
+      <button type="button" class="hopt" data-v="5">80点以上90点未満</button>
+      <button type="button" class="hopt" data-v="4">70点以上80点未満</button>
+     </div>
+     <p class="hist-note">横軸の目盛りは、このページで付けた値です。</p>
+     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">31人の中央値は、<wbr>得点の低い順に並べて<wbr>16番めの人の得点です。<br>度数を左から足すと、<wbr>3人、15人、26人。<br>16番めの人は<wbr>60点以上70点未満の階級に入ります。</p><button type="button" class="button soft q-again">もう一度</button></div>
     </div>
    </div>
   </div>
@@ -381,19 +394,20 @@
      <li>解いた問題の振り返りと<wbr>ミス傾向</li>
      <li>学習記録</li>
      <li>ブックマーク<small>20件まで</small></li>
-     <li>極位戦<small>1日1回。<wbr><span class="todo">動画広告を最後まで見ると、<wbr>1日2回まで増やせる</span></small></li>
+     <li>極位戦<small>1日1回。<wbr>動画広告を見ると<wbr>1日3回までふやせる</small></li>
+     <li>高校入試対策<small>都道府県ごとの<wbr>傾向と対策</small></li>
     </ul>
    </div>
    <div class="plan is-pro rv" style="--d:.1s">
     <p class="tag">プレミアム</p>
-    <p class="price"><span class="todo">300円</span><small>買い切り</small></p>
+    <p class="price">300円<small>買い切り</small></p>
     <p class="desc">一度の購入で、<wbr>ずっと使える</p>
     <ul>
      <li>広告なし</li>
      <li>解答タイマーと時間分析</li>
      <li>極位戦の挑戦<small>1日3回まで</small></li>
      <li>ブックマーク<small>500件まで</small></li>
-     <li>桜テーマ</li>
+     <li>桜スキン</li>
     </ul>
    </div>
   </div>
@@ -412,7 +426,7 @@
    <li>無料・アプリ内課金あり</li>
    <li>iPhone・iPad</li>
    <li>iOS 17.0以降</li>
-   <li>v1.1.0</li>
+   <li>v1.2.0</li>
   </ul>
   <div class="related">
    <a href="../../jhs-math-print/">中学数学の学習プリント</a>
@@ -464,17 +478,19 @@
   $('.wc-again').addEventListener('click',()=>{i=0;known=0;part(false);show();wc.querySelector('.wc-flap').focus()});
   show();
  }
- // ヒストグラムの1問：棒を押すと塗り、正誤と解き方を出す
+ // ヒストグラムの1問：4つの階級から選ぶと、選んだ階級と正しい階級の棒を塗り、正誤と解き方を出す
  const qh=document.getElementById('qhist');
  if(qh){
-  const res=qh.parentElement.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qh.dataset.ans,bars=[...qh.querySelectorAll('.hbar')];
-  bars.forEach(b=>b.addEventListener('click',()=>{
-   if(qh.classList.contains('done'))return;qh.classList.add('done');b.classList.add('picked');b.setAttribute('aria-pressed','true');
-   qh.querySelector(`[data-v="${ans}"]`).classList.add('right');
-   const ok=b.dataset.v===ans;j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解は左から'+ans+'番めの階級です。';
+  const box=qh.parentElement,res=box.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qh.dataset.ans,
+   wrap=box.querySelector('.hopts'),opts=[...wrap.querySelectorAll('.hopt')],bar=v=>qh.querySelector(`.hbar[data-v="${v}"]`);
+  opts.forEach(o=>o.addEventListener('click',()=>{
+   if(wrap.classList.contains('done'))return;wrap.classList.add('done');o.classList.add('picked');o.setAttribute('aria-pressed','true');
+   bar(o.dataset.v).classList.add('picked');bar(ans).classList.add('right');wrap.querySelector(`[data-v="${ans}"]`).classList.add('right');
+   const ok=o.dataset.v===ans;j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解は60点以上70点未満の階級です。';
    res.hidden=false;
   }));
-  res.querySelector('.q-again').addEventListener('click',()=>{qh.classList.remove('done');bars.forEach(b=>{b.classList.remove('picked','right');b.removeAttribute('aria-pressed')});res.hidden=true;bars[0].focus()});
+  res.querySelector('.q-again').addEventListener('click',()=>{wrap.classList.remove('done');opts.forEach(o=>{o.classList.remove('picked','right');o.removeAttribute('aria-pressed')});
+   qh.querySelectorAll('.hbar').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;opts[0].focus()});
  }
  // 流れる帯：単元を押すと帯が止まり、その学年と中身を出す
  const mq=document.querySelector('.marquee');
