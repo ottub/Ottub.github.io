@@ -57,7 +57,7 @@ function select(index,focus=false,animate=true){const previous=selected;selected
  const video=$('#product-video');video.pause();video.hidden=!p.video;if(p.video&&video.getAttribute('src')!==p.video){video.poster=p.videoPoster;video.src=p.video;video.setAttribute('aria-label',p.videoLabel)}
  $('#screen-open').hidden=!p.screen||!!p.video;$('#dev-visual').hidden=!!p.screen;$('.project-art').classList.toggle('is-dev',!p.screen);$('#screen-note').textContent=p.video?p.videoNote:p.screenNote;
  if(p.screen){$('#product-screen').src=p.screen;$('#product-screen').alt=p.screenAlt;$('#screen-open').setAttribute('aria-label',p.name+'の画像を拡大')}
- $('#store-link').hidden=!p.url;$('#support-link').hidden=!p.support;$('#development-state').hidden=!!p.url;
+ $('#store-link').hidden=!p.url;$('#support-link').hidden=!p.support;$('#page-link').hidden=!p.page;if(p.page)$('#page-link').href=p.page;else $('#page-link').removeAttribute('href');$('#development-state').hidden=!!p.url;
  if(p.url)$('#store-link').href=p.url;else $('#store-link').removeAttribute('href');if(p.support)$('#support-link').href=p.support;else $('#support-link').removeAttribute('href');
  document.dispatchEvent(new CustomEvent('iwant:select',{detail:{index}}));
  if(animate&&previous!==index&&motion()){const direction=index>previous?1:-1;const image=p.screen?$('.screen-display'):$('.dev-visual');image.animate([{opacity:0,translate:`${direction*45}px 0`,scale:'.96'},{opacity:1,translate:'0 0',scale:'1'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});$('.project-info').animate([{opacity:0,transform:`translateX(${direction*18}px)`},{opacity:1,transform:'translateX(0)'}],{duration:330,easing:'ease-out'})}

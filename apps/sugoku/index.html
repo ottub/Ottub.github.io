@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1129">
+<title>数極 — 解く。競う。数学を、極める。｜i want</title>
+<meta name="description" content="数極（すうごく）は、高校数学を講義・単元演習・共通テスト対策・学年別ランキング「極位戦」で学べるiPhone・iPadアプリです。分数や√も教科書どおりの形で入力できます。無料で始められます。">
+<link rel="canonical" href="https://ottub.github.io/apps/sugoku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="数極 — 解く。競う。数学を、極める。">
+<meta property="og:description" content="高校数学を、講義・単元演習・共通テスト対策と、学年別ランキング「極位戦」で。">
+<meta property="og:url" content="https://ottub.github.io/apps/sugoku/">
+<meta property="og:image" content="https://ottub.github.io/assets/sugoku-intro-poster.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../app-page.css">
+<style>
+@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+/* 数極の見た目（出どころは apps/README.md）。夜の紺の地にミントの線、四隅の鉤（かぎ）の枠 */
+:root{
+  color-scheme:dark;
+  --bg:#080d1f;--bg-2:#060a19;--surface:#16203f;--ink:#f5f7ff;--muted:#8c9cc4;--line:#2a3a66;
+  --accent:#33e0c4;--accent-ink:#33e0c4;--accent-fill:#33c9b0;--on-accent:#05241f;--accent-soft:#12383a;
+  --accent-2:#33c9b0;
+  --pro:#f2c740;--pro-ink:#f2c740;--pro-soft:#2a2414;
+  --hero-bg:radial-gradient(90% 70% at 80% 10%,#12284a 0%,#080d1f 60%);
+  --band-bg:radial-gradient(80% 120% at 50% 0%,#11344a,#060c1e 70%);
+  --scr:#050a1e;
+  --radius:14px;--radius-sm:12px;--radius-btn:14px;--radius-tile:10px;--radius-chip:12px;--radius-video:26px;
+  --icon-shadow:0 0 0 1px #32e2c633,0 10px 30px #32e2c633;--on-tile:#04201c;
+  --shadow:0 0 0 1px #2a3a66,0 10px 30px #00000059;
+  --phone:#04060f;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+.brand{filter:brightness(1.15)}
+/* 画面の四隅の鉤（アプリと紹介動画の枠） */
+.hero:before,.hero:after,.download .wrap:before,.download .wrap:after{content:'';position:absolute;width:44px;height:44px;border:2px solid var(--accent);opacity:.8;pointer-events:none}
+.hero:before{left:clamp(10px,2.4vw,28px);top:clamp(10px,2.4vw,28px);border-right:0;border-bottom:0}
+.hero:after{right:clamp(10px,2.4vw,28px);bottom:clamp(10px,2.4vw,28px);border-left:0;border-top:0}
+.download .wrap:before{left:14px;top:14px;border-right:0;border-bottom:0;width:30px;height:30px}
+.download .wrap:after{right:14px;bottom:14px;border-left:0;border-top:0;width:30px;height:30px}
+.mono{font:600 11px/1 var(--mono);letter-spacing:.32em;color:var(--muted);margin-top:22px}
+.mono b{color:var(--accent);font-weight:600}
+.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent);text-shadow:0 0 24px #32e2c659}
+.phone{box-shadow:0 0 0 1.5px #32e2c680,0 0 26px #32e2c626,0 30px 60px -12px #000000a6}
+.group h3 i{box-shadow:0 0 16px #32e2c640}
+.pro{color:#1f1606}
+.group.is-pro h3 i{background:var(--pro)}
+.button{box-shadow:0 0 0 1px #32e2c6,0 8px 24px #32e2c640}
+.button.soft{box-shadow:0 0 0 1px var(--line)}
+.download:before{background:radial-gradient(closest-side,#32e2c626,transparent)}
+.feature .num{-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 55%,var(--bg))}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1160px}
+@media(max-width:980px){.plans.three{grid-template-columns:minmax(0,1fr);max-width:620px}}
+/* ② 浮かぶ電話：上部の電話2台が別々の速さでゆっくり上下する（札は共通の作りで、もともと揺れている） */
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .p1{animation:bob 7s ease-in-out infinite}
+ .hero-stage .p2{animation:bob 8.5s ease-in-out -3s infinite}
+}
+@keyframes bob{50%{translate:0 -12px}}
+/* ③ 背景の色のにじみ：上部の電話の裏の、アプリの色と墨の光が、20秒ほどかけてゆっくり漂う */
+.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,var(--ink),transparent);opacity:.18}
+@media (prefers-reduced-motion:no-preference){
+ .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
+ .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
+}
+@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
+@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
+/* ⑤ 線を描く：入手の帯が見えたとき、マーク欄の「1」が鉛筆で塗られていく */
+.markrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px;color:var(--muted);font-size:12px;font-weight:700}
+.markrow b{display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--accent);border-radius:4px;color:var(--accent-ink);font-size:13px}
+.markrow svg{width:180px;height:auto;overflow:visible}
+.mk-ov ellipse{fill:#fff;stroke:var(--accent);stroke-width:1.5}
+.mk-ov text{font:700 13px/1 var(--font);fill:var(--accent);text-anchor:middle}
+.mk-fill{fill:none;stroke:#1b1e24;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+ .js .will-draw .mk-fill{stroke-dashoffset:1}
+ .js .will-draw.is-seen .mk-fill{animation:draw 1.1s cubic-bezier(.4,.1,.3,1) .5s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 流れる帯：アプリに入っていることばが横に流れ、押すと止まって説明が出る（英語のページと同じ作り） */
+.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
+.marquee-track{display:flex;width:max-content}
+.marquee ul{display:flex;margin:0;padding:0;list-style:none}
+.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
+.marquee li:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-fill);margin-left:44px}
+.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
+.marquee span{font-size:12px;color:#ffffffb3;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 70s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:8px;padding:6px 10px;margin:-6px -10px;transition:background .2s}
+.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
+.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.mq-pop{position:absolute;z-index:5;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:#fff;color:#1b1e24;border-radius:14px;box-shadow:0 18px 40px -12px #0006;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
+.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#fff;rotate:45deg;translate:-50% 0}
+.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
+.mq-m{font-size:14px;line-height:1.7;margin:0}
+.mq-en{font-size:14px;line-height:1.7;margin:8px 0 2px;padding-top:8px;border-top:1px solid #0000001a}
+.mq-ja{font-size:12.5px;color:#5b616e;margin:0}
+.mq-en:empty,.mq-ja:empty{display:none}
+.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:#5b616e;cursor:pointer}
+.marquee .mq-pop[hidden]{display:none}
+/* 試してみる：アプリに入っている用語と問題を、ページの上でめくり・解ける */
+.try-grid{margin-top:clamp(36px,5vw,56px)!important;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;max-width:1160px;margin:0 auto}
+@media (min-width:900px){.try-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.try-block{min-width:0;word-break:normal;line-break:strict;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px)}
+.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
+.try-block h3{font:var(--head-weight) clamp(21px,2.4vw,25px)/1.4 var(--font-head);margin:6px 0 8px}
+.try-block h3 em{font-style:normal;color:var(--accent-ink)}
+.try-txt{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+.wcard [hidden]{display:none!important}
+.wcard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;container-type:inline-size}
+.wc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wc-n{font:700 12px/1 var(--font);background:var(--ink);color:var(--bg);border-radius:999px;padding:5px 10px}
+.wc-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.wc-bar i{display:block;height:100%;width:20%;background:var(--accent-fill);transition:width .3s}
+.wc-body{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wc-tags{display:flex;gap:6px;margin:0 0 6px}
+.wc-tags span{font-size:11px;font-weight:700;background:var(--bg-2);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.wc-tags span:empty{display:none}
+.wc-word{font:var(--head-weight) min(32px,9cqw)/1.3 var(--font-head);margin:2px 0 12px;padding-bottom:6px;background:linear-gradient(var(--accent-fill),var(--accent-fill)) left bottom/44px 3px no-repeat}
+.wc-flap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 85%,#fff) 0 6px,var(--accent-soft) 6px 12px);border-left:4px solid var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:13px}
+.wc-flap .wc-v{min-width:0;display:none;color:var(--ink);font-size:14.5px;font-weight:500;line-height:1.7}
+.wc-flap .wc-hint{margin-left:auto;font-size:12px}
+.wc-flap.open{background:var(--bg-2);border-left-color:transparent;cursor:default;flex-direction:column;align-items:flex-start;gap:2px}
+.wc-flap.open .wc-k{font-size:11px;color:var(--muted)}
+.wc-flap.open .wc-v{display:block}
+.wc-flap.open .wc-hint{display:none}
+.wc-flap:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.wc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wc-btns button{min-height:56px;border-radius:12px;font:700 12px/1.3 var(--font);cursor:pointer;border:1.5px solid}
+.wc-btns [data-a=no]{background:#fbe6e4;border-color:#d26b62;color:#9b241e}
+.wc-btns [data-a=maybe]{background:#fbf0dc;border-color:#c79a45;color:#7a5410}
+.wc-btns [data-a=yes]{background:#e6f2e8;border-color:#5d9b6a;color:#245f33}
+.wc-end{text-align:center;padding:18px 6px 6px}
+.wc-score{font:var(--head-weight) 21px/1.5 var(--font-head);margin:0 0 8px}
+.wc-score b{color:var(--accent-ink);font-size:32px}
+.wc-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.wc-again,.q-again{min-height:44px;padding:0 22px;font-size:14px}
+.qpaper{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;color:var(--ink)}
+.qpaper p{margin:0 0 10px}
+.qp-box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px;background:var(--bg)}
+.qp-stem{font-weight:600}
+.q-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.q-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 8px;border-radius:8px;font-size:14.5px;line-height:1.6}
+.q-opt:hover{background:var(--bg)}
+.q-opt:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px}
+.q-ov{flex-shrink:0;display:grid;place-items:center;width:22px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:700 13px/1 var(--font);transition:background .25s,color .25s}
+.q-opt.picked .q-ov{background:var(--ink);border-color:var(--ink);color:var(--ink)}
+.q-opt.right .q-tx{background:#e6f2e8;color:#1b1e24;box-shadow:0 0 0 4px #e6f2e8;border-radius:2px}
+.q-opts.done .q-opt{cursor:default}
+.q-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg-2)}
+.q-judge{font:var(--head-weight) 18px/1.4 var(--font-head)!important;margin:0 0 6px!important}
+.q-judge.ok{color:#2e7d44}.q-judge.ng{color:var(--accent-ink)}
+.q-exp{font-size:13.5px;line-height:1.8;margin:0 0 12px!important}
+.qpaper [hidden]{display:none!important}
+@media (max-width:480px){.try-block{padding:18px 12px}.qpaper{padding:12px 10px}}
+/* 数値マーク：ア・イの欄の数字を塗って答え合わせする（アプリの共通テスト形式の数値の問） */
+.mq-eq{text-align:center;font-size:16px;margin:8px 0 0!important}
+.bx{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1.5px solid var(--accent);border-radius:4px;color:var(--accent);font-weight:700;font-size:13px;margin:0 2px;vertical-align:1px}
+.mk-sheet{display:grid;gap:8px;margin:4px 0 14px;overflow-x:auto}
+.mk-row{display:flex;align-items:center;gap:5px}
+.mk-k{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border:1.5px solid var(--accent);border-radius:4px;color:var(--accent);font-weight:700;font-size:13px;margin-right:4px}
+.mk-row .q-ov{cursor:pointer;padding:0;background:var(--surface);flex-shrink:0;width:20px;height:30px;font-size:12px}
+.mk-row .q-ov.picked{background:var(--ink);border-color:var(--ink);color:var(--ink)}
+.mk-row .q-ov.right{box-shadow:0 0 0 3px #2e7d44}
+.mk-row .q-ov:focus-visible{outline:3px solid var(--accent-ink);outline-offset:1px}
+.q-check{min-height:44px;padding:0 22px;font-size:14px}
+.q-check:disabled{opacity:.45;cursor:default}
+@media (max-width:480px){.mk-row{gap:3px}.mk-row .q-ov{width:17px;height:27px;font-size:11px}.mk-k{width:22px;height:22px;margin-right:2px}}
+/* 数極は暗い色のページなので、帯の地を墨（明るい色）ではなく面の色にして白い字を読めるようにする */
+.marquee{background:var(--surface);border-block:1px solid var(--line)}
+.marquee .mq-pop{position:fixed}
+.marquee.kbd .marquee-track{animation:none}
+.marquee.kbd{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.wc-bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+ <a class="app-mini" href="#top"><img src="../../assets/sugoku-icon.png" alt="" width="26" height="26">数極</a>
+ <nav aria-label="このページの中">
+  <a href="#cando" data-secs="#cando,#film">できること</a>
+  <a href="#features">機能</a>
+  <a href="#plans">無料とプラン</a>
+ </nav>
+ <a class="button get" href="#download">入手</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="hero-inner">
+  <div class="rv">
+   <div class="app-id">
+    <img src="../../assets/sugoku-icon.png" alt="数極のアプリアイコン" width="72" height="72">
+    <div><strong>数極<small style="font-size:13px;font-weight:600;color:var(--muted);margin-left:8px">すうごく</small></strong><span>高校数学 / 数学I・A・II・B・C・III</span></div>
+   </div>
+   <h1><span class="l">解く。競う。</span><span class="l">数学を、<em>極める</em>。</span></h1>
+   <p class="lead">高校数学を、<wbr>講義と単元演習と<wbr>共通テスト対策で。<wbr>分数も√もΣも、<wbr>教科書どおりの形で<wbr>答えを入れます。<wbr>毎日の腕試しは、<wbr>学年別ランキング<wbr>「極位戦」で。</p>
+   <div class="hero-actions">
+    <a class="button" href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+    <a class="button soft" href="#film">21秒の紹介動画</a>
+   </div>
+   <p class="hero-note"><span>無料で始められる</span><span>数学I〜III・A〜C</span><span>iPhone・iPad</span></p>
+   <p class="mono" aria-hidden="true">SUGOKU <b>//</b> MATH MASTERY</p>
+  </div>
+  <div class="hero-stage rv" style="--d:.15s">
+   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
+   <div class="phone p1"><div class="scr"><img src="img/figure.jpg" alt="図形の問題の画面。三角形ABCの図を見て辺bの長さを答える" width="427" height="834"></div></div>
+   <div class="phone p2"><div class="scr"><img src="img/kyokuisen.jpg" alt="極位戦の画面。残り時間とレートが表示され、等比数列の問題を解いている" width="427" height="834"></div></div>
+   <div class="chip c1" aria-hidden="true">極位戦・レート<b><em>1,487</em></b></div>
+   <div class="chip c2" aria-hidden="true">図形の問題<b>辺 <em>b</em> を求める</b></div>
+  </div>
+ </div>
+</div>
+<div class="stats-wrap">
+ <div class="stats rv">
+  <div><b>115<small>講</small></b><span>代数・幾何・<wbr>解析・統計</span></div>
+  <div><b>3<small>段階</small></b><span>易しい・普通・<wbr>難しい</span></div>
+  <div><b>135<small>冊</small></b><span>共通テストの<wbr>冊子と模試</span></div>
+ </div>
+</div>
+
+<section id="cando">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">できること</p>
+   <h2 class="sec-title">学んで、解いて、<br>競って、ふり返る。</h2>
+   <p class="sec-lead">定期テストから<wbr>共通テストまで、<wbr>高校数学の<wbr>毎日の勉強を<wbr>ひとつのアプリで。</p>
+  </div>
+  <div class="groups">
+   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i>学ぶ</h3><p>最初から順に、<wbr>図を動かして分かる。</p><ul>
+    <li>講義 115講<small>代数・幾何・解析・統計の4分野</small></li>
+    <li>動く図と立体の図<small>線や点が順に現れ、<wbr>立体は指で回せる</small></li>
+    <li>例題と理解度チェック<small>読み終えたら<wbr>その単元の問題へ</small></li>
+    <li>学習プリントのQRコード<small>カメラで読むと<wbr>対応する講義が開く</small></li></ul></div>
+   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>解く</h3><p>基礎から<wbr>入試レベルまで。</p><ul>
+    <li>単元演習<small>数学I・A・II・B・C・IIIの<wbr>幅広い単元</small></li>
+    <li>3段階の難しさ<small>易しい・普通・難しい</small></li>
+    <li>見たままの形で入力<small>分数・√・Σも<wbr>教科書どおり</small></li>
+    <li>図形の条件は図に明記<small>頂点・角・辺の長さを<wbr>図に書き込み</small></li></ul></div>
+   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></i>共通テスト対策</h3><p>本番と同じ紙面で。</p><ul>
+    <li>単元別の冊子<small>数学15分野。<wbr>各分野の1冊目は無料</small></li>
+    <li>通し模試 第1〜7回<small>数学I・A／数学II・B・C。<wbr>第1回は無料</small></li>
+    <li>冊子にペンで書き込み<small>マークで答えて採点</small></li>
+    <li>答案の自動保存<small>開き直しても<wbr>続きから解ける</small></li></ul></div>
+   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></i>競う・続ける</h3><p>毎日の腕試しと<wbr>苦手の克服。</p><ul>
+    <li>極位戦<small>1日1回・1問60秒の<wbr>10問</small></li>
+    <li>学年別ランキング<small>3年生は文系・理系別</small></li>
+    <li>今日の復習と克服中の単元<small>間違えた問題を<wbr>日をあけて出し直す</small></li>
+    <li>スキンと極みパス<small>画面と曲を着せ替える</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="film" class="film">
+ <div class="film-inner">
+  <div class="rv">
+   <p class="label">紹介動画</p>
+   <h2 class="sec-title">21秒で<br>ひととおり。</h2>
+   <p class="sec-lead">アプリの実際の画面で、<wbr>数極の4つの<wbr>特長を順に見られます。<wbr>音声つきです。</p>
+   <ol><li>数式は、教科書どおり</li><li>図形は、図で解く</li><li>ランキングは学年別</li><li>毎日、極位戦で腕試し</li></ol>
+  </div>
+  <video class="rv" style="--d:.1s" src="../../assets/sugoku-intro.mp4" poster="../../assets/sugoku-intro-poster.jpg" controls playsinline preload="none" aria-label="数極の紹介動画"></video>
+ </div>
+</section>
+
+<div class="marquee" aria-label="アプリの「公式を確認」に入っている公式（押すと式と説明が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="nʳ" data-ex="異なる n 種類のものから、重複を許して r 個取り出して1列に並べる方法の数。r 個の位置のそれぞれに n 通りずつ選べるので、積の法則で n を r 回掛ける。"><b>重複順列</b></button></li><li><button type="button" data-m="P(A ∪ B) = P(A) + P(B)" data-ex="A と B は互いに排反（A ∩ B = ∅）。A と B に共通する場合がないので、場合の数をそのまま足せる。"><b>確率の加法定理</b></button></li><li><button type="button" data-m="ₙCᵣ pʳ(1 − p)ⁿ⁻ʳ" data-ex="1回の試行で事象 A が起こる確率が p。この試行を n 回くり返すとき、A がちょうど r 回起こる確率（r = 0, 1, 2, …, n）。A が起こる r 回がどの回かの選び方が ₙCᵣ 通りあり、そのどの場合も確率は pʳ(1 − p)ⁿ⁻ʳ である。"><b>反復試行の確率</b></button></li><li><button type="button" data-m="(期待値) = x₁p₁ + x₂p₂ + ⋯ + xₙpₙ" data-ex="X のとる値が x₁, x₂, …, xₙ で、それぞれの値をとる確率が p₁, p₂, …, pₙ。各値にその確率を重みとして掛けて足したもので、試行を多数回くり返したときの1回あたりの平均の値を表す。"><b>期待値</b></button></li><li><button type="button" data-m="v − e + f = 2" data-ex="v は頂点、e は辺、f は面の数。へこみのない多面体（凸多面体）。頂点・辺・面の数は多面体によって変わるが、凸多面体ならこの組合せの値は常に 2 である（立方体では 8 − 12 + 6 = 2）。"><b>オイラーの多面体定理</b></button></li><li><button type="button" data-m="∠BAT = ∠ACB" data-ex="直線 AT は点 A における円の接線、C は円周上の点。∠ACB は ∠BAT の内部にある弧 AB に対する円周角。A を通る直径 AA′ を引くと、∠BAT と ∠AA′B（= ∠ACB）はどちらも 90° − ∠BAA′ に等しい（∠BAT が鋭角の場合）。"><b>接弦定理</b></button></li><li><button type="button" data-m="PA · PB = PT²" data-ex="P は円の外部の点。直線 PT は点 T で円に接し、P を通る直線が円と A, B で交わる。接弦定理から △PTA と △PBT が相似になり、PA : PT = PT : PB が成り立つ。"><b>方べきの定理（接線）</b></button></li><li><button type="button" data-m="(a と b の最大公約数) = (b と r の最大公約数)" data-ex="a, b は自然数。a を b で割った商が q、余りが r（a = bq + r）。a と b の公約数は r = a − bq も割り切り、b と r の公約数は a = bq + r も割り切るので、2組の公約数は一致する。"><b>ユークリッドの互除法</b></button></li><li><button type="button" data-m="p ⟹ q と q ⟹ p がともに真のとき p ⟺ q" data-ex="p は q であるための必要十分条件（p と q は同値）。両方向が真なら、p, q を満たすもの全体の集合が一致し（P = Q）、p と q は同じ内容の条件になる。"><b>必要十分条件</b></button></li><li><button type="button" data-m="p ⟹ q の対偶は q̅ ⟹ p̅" data-ex="p̅ は p の否定。対偶は逆の裏（裏の逆）にあたり、集合では Q̅ ⊂ P̅ を表す（P, Q は p, q を満たすもの全体の集合）。"><b>対偶</b></button></li><li><button type="button" data-m="(a ± b)² = a² ± 2ab + b²" data-ex="複号同順。(a ± b)(a ± b) を分配法則で展開すると ±ab が2つ現れ、まとめて ±2ab となる。"><b>乗法公式（和・差の平方）</b></button></li><li><button type="button" data-m="P(x) を x − a で割った余りは P(a)" data-ex="P(x) は多項式。P(x) = (x − a)Q(x) + R に x = a を代入すると、R = P(a) となる。"><b>剰余の定理</b></button></li><li><button type="button" data-m="i² = −1" data-ex="i は虚数単位。a + bi（a, b は実数）の形の数を複素数といい、a を実部、b を虚部という。2乗して −1 になる数を i と定めると、実数だけでは解けない方程式も扱える。"><b>虚数単位</b></button></li><li><button type="button" data-m="(x − a)² + (y − b)² = r²" data-ex="中心 (a, b)、半径 r（r &gt; 0）。円周上の点 (x, y) と中心 (a, b) の距離が r であることを、2点間の距離の公式を2乗して表した式である。"><b>円の方程式（標準形）</b></button></li><li><button type="button" data-m="180° = π（ラジアン）" data-ex="弧度法では単位のラジアンを省略して書くことが多い。半径 r の円で長さ r の弧に対する中心角を 1 ラジアンとする。半円の弧の長さは πr なので、180° が π ラジアンになる。"><b>弧度法</b></button></li><li><button type="button" data-m="cos(α ± β) = cos α cos β ∓ sin α sin β" data-ex="複号同順。単位円上の2点 (cos α, sin α), (cos β, sin β) の距離の2乗を、2点間の距離の公式と余弦定理の2通りで表すと cos(α − β) の式が得られる。"><b>cos の加法定理</b></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="nʳ" data-ex="異なる n 種類のものから、重複を許して r 個取り出して1列に並べる方法の数。r 個の位置のそれぞれに n 通りずつ選べるので、積の法則で n を r 回掛ける。"><b>重複順列</b></button></li><li><button type="button" tabindex="-1" data-m="P(A ∪ B) = P(A) + P(B)" data-ex="A と B は互いに排反（A ∩ B = ∅）。A と B に共通する場合がないので、場合の数をそのまま足せる。"><b>確率の加法定理</b></button></li><li><button type="button" tabindex="-1" data-m="ₙCᵣ pʳ(1 − p)ⁿ⁻ʳ" data-ex="1回の試行で事象 A が起こる確率が p。この試行を n 回くり返すとき、A がちょうど r 回起こる確率（r = 0, 1, 2, …, n）。A が起こる r 回がどの回かの選び方が ₙCᵣ 通りあり、そのどの場合も確率は pʳ(1 − p)ⁿ⁻ʳ である。"><b>反復試行の確率</b></button></li><li><button type="button" tabindex="-1" data-m="(期待値) = x₁p₁ + x₂p₂ + ⋯ + xₙpₙ" data-ex="X のとる値が x₁, x₂, …, xₙ で、それぞれの値をとる確率が p₁, p₂, …, pₙ。各値にその確率を重みとして掛けて足したもので、試行を多数回くり返したときの1回あたりの平均の値を表す。"><b>期待値</b></button></li><li><button type="button" tabindex="-1" data-m="v − e + f = 2" data-ex="v は頂点、e は辺、f は面の数。へこみのない多面体（凸多面体）。頂点・辺・面の数は多面体によって変わるが、凸多面体ならこの組合せの値は常に 2 である（立方体では 8 − 12 + 6 = 2）。"><b>オイラーの多面体定理</b></button></li><li><button type="button" tabindex="-1" data-m="∠BAT = ∠ACB" data-ex="直線 AT は点 A における円の接線、C は円周上の点。∠ACB は ∠BAT の内部にある弧 AB に対する円周角。A を通る直径 AA′ を引くと、∠BAT と ∠AA′B（= ∠ACB）はどちらも 90° − ∠BAA′ に等しい（∠BAT が鋭角の場合）。"><b>接弦定理</b></button></li><li><button type="button" tabindex="-1" data-m="PA · PB = PT²" data-ex="P は円の外部の点。直線 PT は点 T で円に接し、P を通る直線が円と A, B で交わる。接弦定理から △PTA と △PBT が相似になり、PA : PT = PT : PB が成り立つ。"><b>方べきの定理（接線）</b></button></li><li><button type="button" tabindex="-1" data-m="(a と b の最大公約数) = (b と r の最大公約数)" data-ex="a, b は自然数。a を b で割った商が q、余りが r（a = bq + r）。a と b の公約数は r = a − bq も割り切り、b と r の公約数は a = bq + r も割り切るので、2組の公約数は一致する。"><b>ユークリッドの互除法</b></button></li><li><button type="button" tabindex="-1" data-m="p ⟹ q と q ⟹ p がともに真のとき p ⟺ q" data-ex="p は q であるための必要十分条件（p と q は同値）。両方向が真なら、p, q を満たすもの全体の集合が一致し（P = Q）、p と q は同じ内容の条件になる。"><b>必要十分条件</b></button></li><li><button type="button" tabindex="-1" data-m="p ⟹ q の対偶は q̅ ⟹ p̅" data-ex="p̅ は p の否定。対偶は逆の裏（裏の逆）にあたり、集合では Q̅ ⊂ P̅ を表す（P, Q は p, q を満たすもの全体の集合）。"><b>対偶</b></button></li><li><button type="button" tabindex="-1" data-m="(a ± b)² = a² ± 2ab + b²" data-ex="複号同順。(a ± b)(a ± b) を分配法則で展開すると ±ab が2つ現れ、まとめて ±2ab となる。"><b>乗法公式（和・差の平方）</b></button></li><li><button type="button" tabindex="-1" data-m="P(x) を x − a で割った余りは P(a)" data-ex="P(x) は多項式。P(x) = (x − a)Q(x) + R に x = a を代入すると、R = P(a) となる。"><b>剰余の定理</b></button></li><li><button type="button" tabindex="-1" data-m="i² = −1" data-ex="i は虚数単位。a + bi（a, b は実数）の形の数を複素数といい、a を実部、b を虚部という。2乗して −1 になる数を i と定めると、実数だけでは解けない方程式も扱える。"><b>虚数単位</b></button></li><li><button type="button" tabindex="-1" data-m="(x − a)² + (y − b)² = r²" data-ex="中心 (a, b)、半径 r（r &gt; 0）。円周上の点 (x, y) と中心 (a, b) の距離が r であることを、2点間の距離の公式を2乗して表した式である。"><b>円の方程式（標準形）</b></button></li><li><button type="button" tabindex="-1" data-m="180° = π（ラジアン）" data-ex="弧度法では単位のラジアンを省略して書くことが多い。半径 r の円で長さ r の弧に対する中心角を 1 ラジアンとする。半円の弧の長さは πr なので、180° が π ラジアンになる。"><b>弧度法</b></button></li><li><button type="button" tabindex="-1" data-m="cos(α ± β) = cos α cos β ∓ sin α sin β" data-ex="複号同順。単位円上の2点 (cos α, sin α), (cos β, sin β) の距離の2乗を、2点間の距離の公式と余弦定理の2通りで表すと cos(α − β) の式が得られる。"><b>cos の加法定理</b></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="ことばの説明" hidden><p class="mq-w"></p><p class="mq-m"></p><p class="mq-en"></p><p class="mq-ja"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
+<section id="features" style="padding-top:0">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">機能</p>
+   <h2 class="sec-title">画面で見る<wbr>数極。</h2>
+  </div>
+  <div class="features">
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/input.jpg" alt="Σを使った和の問題の画面。分数の形の解答マスに、符号と数字を入れて答える。下にテンキーがある。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">01</p>
+   <p class="label">入力</p>
+   <h3>数式は、<wbr><em>教科書どおり</em>。</h3>
+   <p class="txt">答えは整数だけでなく、<wbr>分数や√、符号も<wbr>そのままの形で入れます。<wbr>解答マスが答えの形を<wbr>示すので、<wbr>式の書き方も<wbr>自然に身につきます。</p>
+   <ul class="points"><li>分数・√・Σも<wbr>見たままの形で</li><li>テンキーは<wbr>隠して問題を広く見られる</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/figure.jpg" alt="三角形の問題の画面。A=30°、B=90°、a=5の三角形ABCの図があり、辺bの長さを答える。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">02</p>
+   <p class="label">図形</p>
+   <h3>図形は、<wbr><em>図</em>で解く。</h3>
+   <p class="txt">図形の問題には、<wbr>頂点・角・辺の長さを<wbr>書き込んだ図が付きます。<wbr>関数の問題では、<wbr>切片や頂点などの<wbr>代表の点も図に示します。</p>
+   <ul class="points"><li>角度と辺の長さを<wbr>図に明記</li><li>易しい・普通・難しいの<wbr>3段階から選べる</li></ul>
+  </div>
+ </article>
+ <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/ranking.jpg" alt="極位戦ランキングの画面。高校1年生のタブで、自分のレートと順位、上位の人のレートが並んでいる。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">03</p>
+   <p class="label">ランキング</p>
+   <h3>ランキングは<wbr><em>学年別</em>。</h3>
+   <p class="txt">極位戦の成績は<wbr>学年ごとのランキングに<wbr>なります。<wbr>3年生は文系と理系に<wbr>分かれるので、<wbr>同じ範囲を学ぶ人と<wbr>競えます。</p>
+   <ul class="points"><li>レートと称号で<wbr>力の伸びが見える</li><li>ランキングには<wbr>ニックネームで載る</li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/kyokuisen.jpg" alt="極位戦の画面。残り55秒のタイマーとレート1,487が表示され、等比数列の和を答える問題を解いている。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">04</p>
+   <p class="label">極位戦</p>
+   <h3>毎日、<wbr><em>極位戦</em>で腕試し。</h3>
+   <p class="txt">極位戦は<wbr>1日1回の挑戦です。<wbr>1問60秒の制限時間で<wbr>10問を解き、<wbr>結果でレートが<wbr>上がり下がりします。<wbr>短い時間で、<wbr>毎日の習慣にできます。</p>
+   <ul class="points"><li>動画広告を見ると<wbr>1日3回まで挑戦できる</li><li>出題は自分の学年の範囲から</li></ul>
+  </div>
+ </article>
+   <article class="feature">
+  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr" style="--scr:#fcfbf8;--ink:#1c1c1e"><img src="img/lecture.jpg" alt="講義の画面。空間図形の「2直線の位置関係」の頁で、立方体の図を指で回しながら読み進める。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">05</p>
+   <p class="label">講義</p>
+   <h3>最初から順に、<wbr><em>講義</em>で学ぶ。</h3>
+   <p class="txt">代数・幾何・解析・統計の<wbr>115の講義で、<wbr>高校数学を最初から<wbr>学べます。<wbr>ボタンを押すと<wbr>線や点が現れる図や、<wbr>指で回せる立体の図を見ながら、<wbr>例題と理解度チェックで<wbr>確かめて進みます。<wbr>多くの講義は、<wbr>読み終えたら<wbr>そのまま単元の問題へ。</p>
+   <ul class="points"><li>講義はキーワードで探せて、<wbr>文字の大きさも変えられる</li><li>もとになった教科書4冊のPDFも<wbr>読める <span class="pro">有料</span></li></ul>
+  </div>
+ </article>
+ <article class="feature flip">
+  <figure class="stage rv"><span class="glow b" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/kyotsu.jpg" alt="共通テスト対策の通し模試の画面。必答の第1〜3問に加え、選択の第4〜7問から3問を選んで始める。" width="427" height="834" loading="lazy"></div></div></figure>
+  <div class="rv" style="--d:.1s">
+   <p class="num" aria-hidden="true">06</p>
+   <p class="label">共通テスト対策</p>
+   <h3>本番の紙面で、<wbr><em>通し模試</em>まで。</h3>
+   <p class="txt">単元別の冊子と<wbr>通し模試を、<wbr>本番に近い紙面で解きます。<wbr>冊子にはペンで書き込めて、<wbr>答えはマークして採点。<wbr>成績からは<wbr>大問・小問ごとの得点や<wbr>点数の推移が見られます。</p>
+   <ul class="points"><li>通し模試は第1〜7回<wbr>（数学I・A／数学II・B・C）。<wbr>第1回は無料</li><li>共通テストで落とした小問を<wbr>一覧で見直せる</li></ul>
+  </div>
+ </article>
+  </div>
+ </div>
+</section>
+
+<section id="try">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">試してみる</p>
+   <h2 class="sec-title">入れる前に、<wbr>少しだけ。</h2>
+   <p class="sec-lead">アプリに入っている公式と問題を、<wbr>このページの上で試せます。</p>
+  </div>
+  <div class="try-grid">
+   <div class="try-block rv">
+    <p class="try-label">公式カード</p>
+    <h3>名前から、<wbr><em>式</em>を思い出す。</h3>
+    <p class="try-txt">公式の名前を見て式を思い浮かべてから<wbr>「公式」を押してめくり、<wbr>覚えていたかを選びます。<wbr>アプリの「公式を確認」から5つです。</p>
+    <div class="wcard" id="wcard" data-cards="[{&quot;w&quot;: &quot;階乗&quot;, &quot;tag&quot;: &quot;公式&quot;, &quot;m&quot;: &quot;n! = n(n − 1)(n − 2)⋯3 · 2 · 1&quot;, &quot;sub&quot;: &quot;n 個すべてを1列に並べる方法の数 ₙPₙ に等しい。&quot;}, {&quot;w&quot;: &quot;円順列&quot;, &quot;tag&quot;: &quot;公式&quot;, &quot;m&quot;: &quot;(n − 1)!&quot;, &quot;sub&quot;: &quot;1つを固定して回転の違いをなくし、残りの n − 1 個をその隣から順に1列に並べると考える。&quot;}, {&quot;w&quot;: &quot;判別式&quot;, &quot;tag&quot;: &quot;公式&quot;, &quot;m&quot;: &quot;D = b² − 4ac&quot;, &quot;sub&quot;: &quot;解の公式の √ の中の式であり、その符号によって実数解の個数が決まる。&quot;}, {&quot;w&quot;: &quot;余弦定理&quot;, &quot;tag&quot;: &quot;公式&quot;, &quot;m&quot;: &quot;a² = b² + c² − 2bc cos A&quot;, &quot;sub&quot;: &quot;C から直線 AB に垂線を下ろし、できた2つの直角三角形で三平方の定理を使うと得られる。A = 90° のときは三平方の定理そのものである。&quot;}, {&quot;w&quot;: &quot;因数定理&quot;, &quot;tag&quot;: &quot;公式&quot;, &quot;m&quot;: &quot;P(a) = 0 ⟺ P(x) は x − a を因数にもつ&quot;, &quot;sub&quot;: &quot;剰余の定理より x − a で割った余りは P(a) なので、P(a) = 0 のとき割り切れる。&quot;}]">
+     <div class="wc-top"><span class="wc-n">1 / 5</span><span class="wc-bar"><i></i></span></div>
+     <div class="wc-body">
+      <p class="wc-tags"><span class="wc-pos"></span></p>
+      <p class="wc-word" aria-live="polite"></p>
+      <button type="button" class="wc-flap" data-k="m"><span class="wc-k">公式</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
+      <button type="button" class="wc-flap" data-k="sub"><span class="wc-k">なぜそうなるか</span><span class="wc-v"></span><span class="wc-hint">タップでめくる</span></button>
+     </div>
+     <div class="wc-btns"><button type="button" data-a="no">×<br>知らない</button><button type="button" data-a="maybe">△<br>迷った</button><button type="button" data-a="yes">○<br>知ってる</button></div>
+     <div class="wc-end" hidden><p class="wc-score"></p><p class="wc-sub">アプリでは、<wbr>解いている問題に使う公式を<wbr>「公式を確認」からその場で開けます。</p><button type="button" class="button soft wc-again">もう一度</button></div>
+    </div>
+   </div>
+   <div class="try-block rv" style="--d:.08s">
+    <p class="try-label">共通テスト形式の1問</p>
+    <h3>数字を、<wbr><em>マーク</em>する。</h3>
+    <p class="try-txt">「式と証明・複素数と方程式」の問題です。<wbr>ア・イに入る数字を塗ってください。</p>
+    <div class="qpaper">
+     
+     <div class="qp-box"><p>i を虚数単位とする。実数 t に対して、x の2次式 fₜ(x) を次のように定める。</p><p class="mq-eq">fₜ(x) = x² − 2x + t　　①</p></div>
+     <p class="qp-stem">t = 2 のとき、f₂(i) = <span class="bx">ア</span> − <span class="bx">イ</span>i である。</p>
+     <div class="mk-sheet" id="qmarks" data-ans="1,2"><div class="mk-row" role="group" aria-label="アの欄"><span class="mk-k">ア</span><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="−" aria-label="アに−">−</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="0" aria-label="アに0">0</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="1" aria-label="アに1">1</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="2" aria-label="アに2">2</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="3" aria-label="アに3">3</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="4" aria-label="アに4">4</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="5" aria-label="アに5">5</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="6" aria-label="アに6">6</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="7" aria-label="アに7">7</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="8" aria-label="アに8">8</button><button type="button" class="q-ov" aria-pressed="false" data-b="ア" data-v="9" aria-label="アに9">9</button></div><div class="mk-row" role="group" aria-label="イの欄"><span class="mk-k">イ</span><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="−" aria-label="イに−">−</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="0" aria-label="イに0">0</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="1" aria-label="イに1">1</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="2" aria-label="イに2">2</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="3" aria-label="イに3">3</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="4" aria-label="イに4">4</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="5" aria-label="イに5">5</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="6" aria-label="イに6">6</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="7" aria-label="イに7">7</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="8" aria-label="イに8">8</button><button type="button" class="q-ov" aria-pressed="false" data-b="イ" data-v="9" aria-label="イに9">9</button></div></div>
+     <button type="button" class="button q-check" disabled>答え合わせ</button>
+     <div class="q-res" hidden aria-live="polite"><p class="q-judge"></p><p class="q-exp">i² = −1 を使って、実数の項と i を含む項にまとめる。<br>f₂(i) = i² − 2i + 2<br>= −1 − 2i + 2<br>= 1 − 2i<br>虚部は −2 である。イの前に負号があるので、イには 2 を入れる。</p><button type="button" class="button soft q-again">もう一度</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="plans">
+ <div class="wrap">
+  <div class="head center rv">
+   <p class="label">無料とプラン</p>
+   <h2 class="sec-title">講義と演習は、<wbr>無料で。</h2>
+   <p class="sec-lead">講義・単元演習・極位戦は<wbr>無料で使えます。<wbr>広告を消したい人には<wbr>買い切りのプレミアム、<wbr>共通テストの冊子を<wbr>すべて解きたい人には<wbr>共通テスト対策プランがあります。</p>
+  </div>
+  <div class="plans three">
+   <div class="plan rv">
+    <p class="tag">無料</p>
+    <p class="price">0円</p>
+    <p class="desc">広告あり</p>
+    <ul>
+     <li>講義 115講</li>
+     <li>単元演習<small>易しい・普通・難しいの3段階</small></li>
+     <li>極位戦と学年別ランキング<small>1日1回。動画広告を見ると<wbr>あと2回</small></li>
+     <li>復習<small>最近間違えた問題・<wbr>今日の復習・<wbr>克服中の単元</small></li>
+     <li>共通テストの冊子<small>各分野の1冊目と<wbr>通し模試の第1回。<wbr>各分野の2冊目・3冊目は<wbr>動画広告を見ると<wbr>7日間読める</small></li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.08s">
+    <p class="tag">プレミアム</p>
+    <p class="price">300円<small>買い切り</small></p>
+    <p class="desc">一度の購入で、<wbr>ずっと使える</p>
+    <ul>
+     <li>広告なし</li>
+     <li>教科書4冊のPDF<small>代数・幾何・解析・統計。<wbr>共有もできる</small></li>
+     <li>極位戦を1日3回</li>
+     <li>ブックマークと<wbr>最近間違えた問題<small>500問まで<wbr>（無料は20問）</small></li>
+     <li>桜スキン<small>解答タイマーと<wbr>時間の分析も</small></li>
+    </ul>
+   </div>
+   <div class="plan is-pro rv" style="--d:.16s">
+    <p class="tag">共通テスト対策プラン</p>
+    <p class="price">480円<small>／月</small></p>
+    <p class="desc">年額は3,800円。<wbr>はじめての購読は<wbr>1週間の無料お試しつき</p>
+    <ul>
+     <li>共通テストの冊子すべて<small>単元別121冊と<wbr>通し模試14冊</small></li>
+     <li>通し模試 第1〜7回<small>数学I・A／数学II・B・C</small></li>
+     <li>教科書4冊のPDF</li>
+    </ul>
+   </div>
+  </div>
+  <p class="plan-note">共通テスト対策プランは<wbr>自動で更新されます。<wbr>プレミアムとは別のプランで、<wbr>広告は消えません。<wbr>価格は日本のApp Storeのものです。</p>
+ </div>
+</section>
+
+<section id="download" class="download">
+ <div class="wrap rv">
+  <img src="../../assets/sugoku-icon.png" alt="" width="112" height="112">
+  <div class="markrow will-draw" aria-hidden="true"><span>解答記号</span><b>ア</b><svg viewBox="0 0 170 44"><defs><clipPath id="mk3"><ellipse cx="102" cy="22" rx="10" ry="16"/></clipPath></defs><g class="mk-ov"><ellipse cx="34" cy="22" rx="10" ry="16"/><text x="34" y="27">−</text><ellipse cx="68" cy="22" rx="10" ry="16"/><text x="68" y="27">0</text><ellipse cx="102" cy="22" rx="10" ry="16"/><text x="102" y="27">1</text><ellipse cx="136" cy="22" rx="10" ry="16"/><text x="136" y="27">2</text></g><path class="mk-fill" clip-path="url(#mk3)" pathLength="1" d="M92 8l20 4-20 4 20 4-20 4 20 4-20 4 20 4-20 4"/></svg></div>
+  <h2><span class="nw">解く。競う。</span><span class="nw">数学を、極める。</span></h2>
+  <p class="sub">数極（すうごく）<br>高校数学 / 数学I・A・II・B・C・III</p>
+  <a class="button" href="https://apps.apple.com/jp/app/%E6%95%B0%E6%A5%B5/id6788627418" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+  <ul class="spec">
+   <li>無料・アプリ内課金あり</li>
+   <li>iPhone・iPad</li>
+   <li>iOS 26以降</li>
+   <li>v2.6.0</li>
+  </ul>
+  <div class="related">
+   <a href="../../sugoku-print/">数学の学習プリント</a>
+   <a href="https://ottub.github.io/sugoku/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
+   <a href="https://ottub.github.io/sugoku/privacy-policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+   <a href="../../#works">ほかのアプリ</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
+  <nav aria-label="フッター">
+   <a href="../../#works">作品</a>
+   <a href="../../#updates">更新情報</a>
+   <a href="../../#support">サポート</a>
+   <a href="../../sugoku-print/">学習プリント</a>
+  </nav>
+  <small>© 2026 i want</small>
+  <p class="note">画面は<wbr>実際のアプリのものです。アップデートで<wbr>表示や収録内容が<wbr>変わることがあります。Apple、App Store、iPhone、iPad は Apple Inc. の商標です。</p>
+ </div>
+</footer>
+<script>
+{
+ const root=document.documentElement;root.classList.add('js');
+ // 入手の帯が見えたら、マーク欄を塗る
+ if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
+ else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
+ // 用語カード：5語をめくって「知らない・迷った・知ってる」で進め、最後に「知ってる」の数を出す
+ const wc=document.getElementById('wcard');
+ if(wc){
+  const cards=JSON.parse(wc.dataset.cards);let i=0,known=0;
+  const $=q=>wc.querySelector(q);
+  const show=()=>{const c=cards[i];
+   $('.wc-n').textContent=(i+1)+' / '+cards.length;$('.wc-bar i').style.width=((i+1)/cards.length*100)+'%';
+   $('.wc-pos').textContent=c.tag||'';$('.wc-word').textContent=c.w;
+   wc.querySelectorAll('.wc-flap').forEach(b=>{const v=c[b.dataset.k];b.hidden=!v;b.classList.remove('open');b.querySelector('.wc-v').textContent=v||'';b.setAttribute('aria-expanded','false')});
+  };
+  wc.querySelectorAll('.wc-flap').forEach(b=>b.addEventListener('click',()=>{b.classList.add('open');b.setAttribute('aria-expanded','true')}));
+  const part=h=>{$('.wc-body').hidden=h;$('.wc-btns').hidden=h;$('.wc-top').hidden=h;$('.wc-end').hidden=!h};
+  wc.querySelectorAll('.wc-btns button').forEach(b=>b.addEventListener('click',()=>{
+   if(b.dataset.a==='yes')known++;i++;
+   if(i<cards.length){show();return}
+   $('.wc-score').innerHTML=cards.length+'つのうち、<wbr>「知ってる」は<b>'+known+'</b>つ';part(true);$('.wc-again').focus();
+  }));
+  $('.wc-again').addEventListener('click',()=>{i=0;known=0;part(false);show();wc.querySelector('.wc-flap').focus()});
+  show();
+ }
+ // 1問：番号を押すとマークを塗り、正誤と、アプリの解説を出す
+ const qo=document.getElementById('qopts');
+ if(qo){
+  const res=qo.parentElement.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qo.dataset.ans,nums='①②③④⑤⑥⑦⑧';
+  qo.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
+   if(qo.classList.contains('done'))return;qo.classList.add('done');b.classList.add('picked');
+   qo.querySelector(`[data-v="${ans}"]`).classList.add('right');
+   const ok=b.dataset.v===ans;j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解は'+nums[ans-1]+'です。';
+   res.hidden=false;
+  }));
+  res.querySelector('.q-again').addEventListener('click',()=>{qo.classList.remove('done');qo.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('picked','right'));res.hidden=true;qo.querySelector('.q-opt').focus()});
+ }
+ // 流れる帯：ことばを押すと帯が止まり、その説明を出す
+ const mq=document.querySelector('.marquee');
+ if(mq){
+  const pop=mq.querySelector('.mq-pop');let cur=null;
+  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
+  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
+   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
+  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
+  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
+  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
+   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
+   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
+   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.querySelector('.mq-en').textContent=b.dataset.ex||'';pop.querySelector('.mq-ja').textContent=b.dataset.exja||'';pop.hidden=false;
+   place();pop.querySelector('.mq-x').focus({preventScroll:true});
+  }));
+  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
+  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
+  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
+  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
+ }
+ // 数値マーク：ア・イに1つずつ塗り、答え合わせでアプリの解説を出す
+ const qm=document.getElementById('qmarks');
+ if(qm){
+  const box=qm.parentElement,chk=box.querySelector('.q-check'),res=box.querySelector('.q-res'),j=res.querySelector('.q-judge'),ans=qm.dataset.ans.split(','),keys=['ア','イ'];
+  const pick={};
+  qm.querySelectorAll('.q-ov').forEach(b=>b.addEventListener('click',()=>{
+   if(qm.classList.contains('done'))return;
+   qm.querySelectorAll(`[data-b="${b.dataset.b}"]`).forEach(x=>{x.classList.remove('picked');x.setAttribute('aria-pressed','false')});
+   b.classList.add('picked');b.setAttribute('aria-pressed','true');pick[b.dataset.b]=b.dataset.v;chk.disabled=Object.keys(pick).length<2;
+  }));
+  chk.addEventListener('click',()=>{
+   qm.classList.add('done');chk.hidden=true;
+   keys.forEach((k,n)=>qm.querySelector(`[data-b="${k}"][data-v="${ans[n]}"]`).classList.add('right'));
+   const ok=keys.every((k,n)=>pick[k]===ans[n]);j.className='q-judge '+(ok?'ok':'ng');j.textContent=ok?'正解です。':'ちがいます。正解はア＝1、イ＝2です。';res.hidden=false;
+  });
+  res.querySelector('.q-again').addEventListener('click',()=>{qm.classList.remove('done');qm.querySelectorAll('.q-ov').forEach(x=>{x.classList.remove('picked','right');x.setAttribute('aria-pressed','false')});for(const k in pick)delete pick[k];chk.hidden=false;chk.disabled=true;res.hidden=true;qm.querySelector('.q-ov').focus()});
+ }
+ const els=[...document.querySelectorAll('.rv')];
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+ }else els.forEach(el=>el.classList.add('in'));
+ // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+ const links=[...document.querySelectorAll('.header nav a')];
+ // 紹介動画の節は「できること」の続きとして扱う（data-secs）
+ const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
+ const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
+ const hd=document.querySelector('.header');
+ const onScroll=()=>{hd.classList.toggle('is-scrolled',scrollY>8);spy()};addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
