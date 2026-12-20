@@ -3,146 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbf7f2">
-<title>kairan — 写真をまわして、落書きを重ねる。｜i want</title>
-<meta name="description" content="kairan（かいらん）は、招待した友だちだけのグループで1枚の写真を順番にまわし、落書きを重ねて仕上げるiPhoneアプリです。無料で、広告も購入もありません。会員登録はいらず、iCloudにサインインして使います。">
+<meta name="theme-color" content="#ece3da">
+<title>kairan — 1枚の写真に、みんなの落書きを。｜i want</title>
+<meta name="description" content="kairan（カイラン）は、招待した友だちだけのグループで、1枚の写真を順番にまわして落書きを重ねる、写真の回覧板アプリです。無料で、広告も課金もありません。">
 <link rel="canonical" href="https://ottub.github.io/apps/kairan/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="kairan — 写真をまわして、落書きを重ねる。">
-<meta property="og:description" content="招待した友だちだけのグループで、1枚の写真を順番にまわす。落書きを重ねて、1枚を仕上げる。">
+<meta property="og:title" content="kairan — 1枚の写真に、みんなの落書きを。">
+<meta property="og:description" content="写真をえらんで落書きしたら、次の子へ。全員の落書きが重なると、1枚が完成します。">
 <meta property="og:url" content="https://ottub.github.io/apps/kairan/">
 <meta property="og:image" content="https://ottub.github.io/assets/kairan-ad.jpg">
 <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="preload" href="fonts/kiwi.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/zen-m.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../app-page.css">
 <style>
-@font-face{font-family:Poppins;src:url('../../assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-/* kairan の見た目（出どころは apps/README.md）。生成りの地、こげ茶の字と枠、くすんだピンク、丸い字、マスキングテープ、線画のハート・星・王冠 */
+/* 字：アプリに入っている字（SIL Open Font License）。このページで使う字だけを切り出した。許諾の文は fonts/ に置いた */
+@font-face{font-family:KiwiMaru;src:url('fonts/kiwi.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:ZenMaru;src:url('fonts/zen-m.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:ZenMaru;src:url('fonts/zen-b.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url('fonts/caveat.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:f02;src:url('fonts/f02.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f03;src:url('fonts/f03.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f04;src:url('fonts/f04.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f05;src:url('fonts/f05.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f06;src:url('fonts/f06.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f07;src:url('fonts/f07.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f08;src:url('fonts/f08.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f09;src:url('fonts/f09.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f10;src:url('fonts/f10.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f11;src:url('fonts/f11.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f12;src:url('fonts/f12.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f13;src:url('fonts/f13.ttf') format('truetype');font-display:swap}
+@font-face{font-family:f14;src:url('fonts/f14.ttf') format('truetype');font-display:swap}
+/* kairan の見た目（出どころは apps/README.md）。アプリの Views/Design の色と字。にじんだ地に紙のざらつき、紙のカード、こげ茶の字とボタン */
 :root{
-  --bg:#fbf7f2;--bg-2:#f3ebe4;--surface:#fffdfa;--ink:#4a3a36;--muted:#7a6560;--line:#ecdfd8;
-  --accent:#c2708a;--accent-ink:#9e4a66;--accent-fill:#493c37;--on-accent:#ffffff;--accent-soft:#f6e4ea;
-  --accent-2:#b8a4d8;
-  --pro:#c2708a;--pro-ink:#9e4a66;--pro-soft:#f6e9ec;
-  --hero-bg:radial-gradient(90% 70% at 82% 12%,#f6e4ea 0%,#fbf7f2 60%);
-  --band-bg:linear-gradient(135deg,#f6e9ec,#efe6f2 50%,#e6efea);
-  --scr:#efe7e1;
-  --phone:#4a3a36;
-  --radius:20px;--radius-sm:14px;--radius-btn:999px;--radius-tile:14px;--radius-chip:18px;--radius-video:26px;
-  --icon-shadow:0 10px 26px #b9756e40;
-  --shadow:0 1px 2px #4a3a360d,0 6px 20px #4a3a360f;
-  --tape:#ead7dc;
-  --o1:#ead1cc;--o2:#ebdec5;--o3:#d9d0df;--o4:#d2dbdd;
-  --font-head:'Hiragino Maru Gothic ProN','Zen Maru Gothic','M PLUS Rounded 1c',-apple-system,'Hiragino Sans',sans-serif;--head-weight:700;
+  --bg:#ece3da;--bg-2:#f6f0e9;--surface:#fbf8f3;--ink:#4a3d38;--muted:#5a4943;--line:#cdbeb3;
+  --accent:#b9756e;--accent-ink:#4a3d38;--accent-fill:#6a4e48;--on-accent:#fbf3ee;--accent-soft:#f6d6dc;
+  --accent-2:#b9a7c9;
+  --shadow-paper:0 1px 2px #5a3e3424,0 12px 26px #5a3e3421;
+  --radius:22px;--radius-sm:16px;--radius-btn:999px;
+  --font:ZenMaru,'Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif;
+  --font-head:KiwiMaru,ZenMaru,'Hiragino Maru Gothic ProN',sans-serif;--head-weight:500;
+  --hand:Caveat,'Bradley Hand','Segoe Print',cursive;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
-/* 下書きの印：Mac で本体と照らして確かめる値（仕上げで外す） */
-.todo{background:#ffd84a2e;outline:1px dashed #ffd84a;outline-offset:1px;border-radius:3px}
-.app-id strong,.download .sub,.chip b,.group h3,.feature .num,.stats b{font-family:var(--font-head)}
-.app-id strong small{font:600 13px/1 var(--font);color:var(--muted);margin-left:8px}
-.hero h1{letter-spacing:0}
-.hero h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent-ink)}
-.sec-title,.feature h3,.download h2{letter-spacing:0}
-.button.soft{color:var(--ink)}
-/* はじめの画面：写真が1枚なので電話は1台。マスキングテープの見出しと、線画の飾り（掲載用画像の飾り） */
-.hero-stage.one .p1{left:19%;top:7%;transform:rotate(-3deg)}
-.hero-stage.one .chip.c1{right:-4%;bottom:14%}
-.hero-stage.one .chip.c2{left:-6%;bottom:4%;top:auto}
-.tape{position:absolute;z-index:4;background:var(--tape);color:var(--ink);font:700 15px/1 var(--font-head);letter-spacing:.06em;padding:11px 20px;clip-path:polygon(2% 0,98% 6%,100% 50%,97% 100%,0 94%,3% 50%)}
-.hero-stage .tape{left:6%;top:0;transform:rotate(-4deg)}
-.doodle{position:absolute;z-index:0;color:var(--accent);opacity:.75;width:26px;height:26px}
-.doodle.d1{right:4%;top:14%}.doodle.d2{left:2%;top:42%;color:#c9b36a}.doodle.d3{right:10%;bottom:2%;color:var(--accent-2)}
-/* 順番の札（掲載用画像の、丸い印と矢印の並び） */
-.ord{display:flex!important;align-items:center;gap:4px;margin-top:4px}
-.ord i,.kv-turn i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--ink)}
-.ord i svg,.kv-turn i svg{width:15px;height:15px}
-.ord .t1,.kv-turn.t1 i{background:var(--o1)}.ord .t2,.kv-turn.t2 i{background:var(--o2)}.ord .t3,.kv-turn.t3 i{background:var(--o3)}.ord .t4,.kv-turn.t4 i{background:var(--o4)}
-.ord span{font-size:11px;color:var(--muted)}
-/* ② 浮かぶ電話：上部の電話がゆっくり上下する（札は共通の作りで、もともと揺れている） */
+html{background:#ece3da}
+body{background:transparent;font-family:var(--font);font-weight:500;color:var(--ink)}
+/* にじみの地（アプリの背景の、桃・すみれ・ミント・クリームのにじみ）と紙のざらつき（アプリの grain.png を乗算で30%） */
+body:before{content:'';position:fixed;inset:-10vh -10vw;z-index:-2;pointer-events:none;
+ background:radial-gradient(38% 34% at 88% 8%,#dcb1aecc,transparent 70%),radial-gradient(34% 40% at 4% 46%,#dcd3e6d9,transparent 70%),radial-gradient(40% 36% at 10% 96%,#c1d2cfcc,transparent 70%),radial-gradient(36% 34% at 96% 78%,#f3e3c3b3,transparent 70%),radial-gradient(50% 40% at 50% 30%,#f5ece6,transparent 80%),#ece3da}
+body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('img/grain.png') 0 0/128px 128px;mix-blend-mode:multiply;opacity:.3}
+.header{background:color-mix(in srgb,#ece3da 72%,transparent)}
+.header nav a:hover,.header nav a.is-here{background:#fbf8f3;color:var(--ink)}
+.button{background:var(--accent-fill);color:var(--on-accent);font-family:var(--font);font-weight:700;border-radius:999px;box-shadow:0 10px 24px -10px #5a3e3480}
+.button.soft{background:#fbf8f3;color:var(--ink);box-shadow:inset 0 0 0 1.5px #6a4e48}
+.button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #4a3d38;outline-offset:3px}
+
+/* 共通の小物 */
+.k-wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.k-sec{padding:var(--space) 0;position:relative}
+.k-kick{display:inline-flex;align-items:center;gap:8px;font:500 clamp(22px,2.4vw,28px)/1 var(--hand);color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
+.k-kick svg{width:16px;height:16px;color:var(--accent)}
+.k-h2{font:500 clamp(30px,4.4vw,54px)/1.4 var(--font-head);letter-spacing:.04em;margin:0}
+.k-lead{font-size:clamp(15px,1.6vw,17px);line-height:2;color:var(--muted);margin:22px 0 0;max-width:36em}
+.k-head{margin-bottom:clamp(40px,6vw,72px)}
+.k-head.c{text-align:center}.k-head.c .k-lead{margin-left:auto;margin-right:auto}
+/* 蛍光ペンの線（アプリのミルク系の色）。見えたら左から引かれる */
+.mk{background:linear-gradient(transparent 60%,var(--mkc,#f6d6dc) 60%,var(--mkc,#f6d6dc) 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1.1s var(--ease) .25s;padding:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk.on{background-size:100% 100%}
+.mk.y{--mkc:#f3e3c3}.mk.l{--mkc:#e4d5f0}.mk.m{--mkc:#d8e8d2}.mk.b{--mkc:#d3ddf0}
+/* 紙（アプリの紙の色と影） */
+.polaroid{background:#fbf8f3;padding:12px 12px 44px;border-radius:4px;box-shadow:var(--shadow-paper);position:relative}
+.polaroid img{border-radius:2px;width:100%}
+.polaroid .sig{position:absolute;right:16px;bottom:10px;font:500 22px/1 var(--hand);color:var(--muted)}
+.tape{position:absolute;width:86px;height:26px;background:#edd3cee6;box-shadow:0 1px 2px #5a3e3414;z-index:2}
+/* 電話（アプリの墨の色の枠） */
+.k-phone{position:relative;border-radius:44px;padding:9px;background:#4a3d38;box-shadow:0 2px 3px #5a3e3433,0 30px 60px -18px #5a3e3466;width:100%}
+.k-phone img{border-radius:35px;width:100%;aspect-ratio:480/854;object-fit:cover;background:#efe6e0;display:block}
+
+/* はじめの画面 */
+.k-hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(60px,8vw,110px)}
+.k-hero-in{max-width:1160px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.k-logo{width:clamp(130px,14vw,176px);height:auto;display:block;margin:0 0 18px -6px}
+.k-logo.ready path{transition:stroke-dashoffset 1.1s var(--ease) var(--pd,0s),opacity .5s ease var(--pd,0s)}
+.k-logo.ready:not(.drawn) path.fill{opacity:0}
+.k-hero h1{font:500 clamp(32px,4.5vw,56px)/1.42 var(--font-head);letter-spacing:.05em;margin:0}
+.k-hero .k-lead{max-width:30em}
+.k-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.k-acts .button{min-height:56px;padding:0 28px;font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.k-acts .button svg{width:20px;height:20px}
+.k-notes{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.k-notes li{display:flex;align-items:center;gap:6px}
+.k-notes li:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.k-stage{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:center;width:100%}
+.k-stage .k-phone{position:absolute;width:47%}
+.k-stage .ph1{left:4%;top:9%;rotate:-7deg;z-index:1}
+.k-stage .ph2{right:5%;top:2%;rotate:5deg;z-index:2}
+.k-stage .st{position:absolute;z-index:3;filter:drop-shadow(0 6px 8px #5a3e3426);pointer-events:none}
+.k-stage .s1{width:15%;left:-2%;top:2%;rotate:-14deg}
+.k-stage .s2{width:13%;right:-2%;top:40%;rotate:12deg}
+.k-stage .s3{width:12%;left:40%;top:-4%;rotate:8deg}
+.k-stage .s4{width:16%;left:-3%;bottom:14%;rotate:-6deg}
+.k-stage .s5{width:12%;right:8%;bottom:4%;rotate:-10deg}
+.k-pill{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;margin:0;background:#fbf8f3;border-radius:999px;padding:9px 16px 9px 10px;box-shadow:var(--shadow-paper);font-size:13px;line-height:1.3;white-space:nowrap}
+.k-pill b{font:500 18px/1 var(--font-head)}
+.k-pill i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e3daea;font-style:normal}
+.k-pill i img{width:22px}
+.k-pill.p1{left:-4%;top:60%}
+.k-pill.p2{right:-3%;top:24%}
+.k-pill.p2 i{background:#efe2c9}
+.k-badge{position:absolute;right:-1%;bottom:-2%;width:clamp(104px,11vw,132px);aspect-ratio:1;z-index:5}
+.k-badge svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px #5a3e3426)}
+.k-badge .ring{transform-origin:60px 60px}
+.k-badge text{font:500 11.5px var(--font-head);letter-spacing:.3em;fill:#4a3d38}
 @media (prefers-reduced-motion:no-preference){
- .hero-stage .p1{animation:bob 7.5s ease-in-out infinite}
+ .k-stage .ph1{animation:bob 7.5s ease-in-out infinite}
+ .k-stage .ph2{animation:bob 9s ease-in-out -3s infinite}
+ .k-stage .st{animation:float 6s ease-in-out infinite}
+ .k-stage .s2{animation-delay:-2s}.k-stage .s3{animation-delay:-4s}.k-stage .s4{animation-delay:-1s}.k-stage .s5{animation-delay:-3s}
+ .k-pill{animation:bob 7s ease-in-out -1.5s infinite}
+ .k-badge .ring{animation:spin 22s linear infinite}
 }
 @keyframes bob{50%{translate:0 -12px}}
-/* ③ 背景の色のにじみ：上部の電話の裏の、くすんだピンクと藤色の光が、20秒ほどかけてゆっくり漂う */
-.hero-stage .glow.drift2{inset:30% -20% -6% 20%;background:radial-gradient(closest-side,var(--accent-2),transparent);opacity:.4}
-@media (prefers-reduced-motion:no-preference){
- .hero-stage .glow{animation:drift 19s ease-in-out infinite alternate}
- .hero-stage .glow.drift2{animation:drift2 23s ease-in-out infinite alternate}
-}
-@keyframes drift{to{translate:-9% 7%;scale:1.18;rotate:10deg}}
-@keyframes drift2{to{translate:-26% -16%;scale:1.25}}
-/* ⑤ 線を描く：入手の帯が見えたとき、アイコンの「矢印」とハートがペンで描かれていく */
-.drawrow{display:flex;justify-content:center;margin:6px 0 4px}
-.drawrow svg{width:200px;height:auto;overflow:visible}
-.dw{fill:none;stroke:var(--accent-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.dw.h{stroke:var(--accent)}
-@media (prefers-reduced-motion:no-preference){
- .js .will-draw .dw{stroke-dashoffset:1}
- .js .will-draw.is-seen .dw.a{animation:draw 1.2s cubic-bezier(.4,.1,.3,1) .4s forwards}
- .js .will-draw.is-seen .dw.h{animation:draw .9s cubic-bezier(.4,.1,.3,1) 1.5s forwards}
-}
-@keyframes draw{to{stroke-dashoffset:0}}
-/* 流れる帯：アプリに出てくることばが横に流れ、押すと止まって説明が出る（古文蔵・英語のページと同じ作り） */
-.marquee{position:relative;background:var(--ink);color:#fff;padding:16px 0;margin:0 0 clamp(64px,9vw,104px);overflow-x:clip;overflow-y:visible}
-.marquee-track{display:flex;width:max-content}
-.marquee ul{display:flex;margin:0;padding:0;list-style:none}
-.marquee li{display:flex;align-items:center;padding:0 22px;white-space:nowrap}
-.marquee li:after{content:'♡';color:var(--o1);font-size:14px;margin-left:44px}
-.marquee b{font:700 clamp(17px,2vw,21px)/1.2 var(--font-head);letter-spacing:.02em}
-@media (prefers-reduced-motion:no-preference){.marquee-track{animation:marquee 70s linear infinite}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 数のならび */
+.k-stats{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.k-stats div{background:#fbf8f3;border-radius:var(--radius-sm);box-shadow:var(--shadow-paper);padding:20px 12px 18px;text-align:center}
+.k-stats b{display:block;font:500 clamp(28px,3.4vw,40px)/1.1 var(--font-head)}
+.k-stats b small{font-size:.45em;margin-left:2px}
+.k-stats span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+/* 流れる帯：画面に出てくることばとスタンプ */
+.k-band{margin:clamp(60px,8vw,100px) -2vw 0;background:#4a3d38;color:#fbf3ee;rotate:-1.2deg;padding:18px 0;overflow:hidden}
+.k-band-track{display:flex;width:max-content}
+.k-band ul{display:flex;align-items:center;gap:34px;margin:0;padding:0 17px;list-style:none;flex-shrink:0}
+.k-band li{display:flex;align-items:center;white-space:nowrap;font:500 clamp(20px,2.2vw,26px)/1 var(--font-head);letter-spacing:.08em}
+.k-band li.h{font:500 clamp(26px,2.8vw,34px)/1 var(--hand);letter-spacing:.02em}
+.k-band img{width:34px;height:34px;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){.k-band-track{animation:marquee 46s linear infinite}.k-band:hover .k-band-track{animation-play-state:paused}}
 @keyframes marquee{to{transform:translateX(-50%)}}
-.marquee-track button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;border-radius:999px;padding:6px 12px;margin:-6px -12px;transition:background .2s}
-.marquee-track button:hover,.marquee-track button.on{background:#ffffff1f}
-.marquee-track button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.marquee:hover .marquee-track,.marquee.paused .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
-.mq-pop{position:fixed;z-index:5;width:min(340px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:0 18px 40px -12px #4a3a3666;padding:14px 40px 14px 16px;translate:-50% 0;word-break:normal;line-break:strict}
-.mq-pop:before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:var(--surface);rotate:45deg;translate:-50% 0}
-.mq-w{font:700 17px/1.3 var(--font-head);margin:0 0 6px}
-.mq-m{font-size:14px;line-height:1.7;margin:0}
-.mq-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:18px;color:var(--muted);cursor:pointer}
-.marquee .mq-pop[hidden]{display:none}
-.marquee.kbd .marquee-track{animation:none}
-.marquee.kbd{overflow-x:auto}
-/* 機能の続き（画面写真のないもの）：紙のカードにマスキングテープ */
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1040px;margin:clamp(64px,9vw,120px) auto 0}
-.more article{position:relative;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(30px,3.5vw,42px) clamp(24px,3.5vw,40px) clamp(26px,3.5vw,38px)}
-.more article .tape{top:-12px;left:24px;font-size:13px;padding:8px 16px;transform:rotate(-2deg)}
-.more article:nth-child(even) .tape{transform:rotate(2deg);background:var(--o3)}
-.more article:nth-child(4n+3) .tape{background:var(--o2)}
-.more h3{font:var(--head-weight) clamp(23px,2.6vw,30px)/1.4 var(--font-head);margin-top:8px}
-.more h3 em{font-style:normal;color:var(--accent-ink)}
-.more .txt{font-size:15px;color:var(--muted);margin-top:14px}
-/* 試してみる：1枚の紙を、4人分の番で順に描いて重ね、最後に重ねた順に見返す */
-.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:980px;margin:clamp(36px,5vw,56px) auto 0;background:var(--surface);border-radius:calc(var(--radius) + 8px);box-shadow:var(--shadow);padding:clamp(20px,4vw,48px);word-break:normal;line-break:strict}
-.kv [hidden]{display:none!important}
-.try-label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);margin:0}
-.kv-order{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0;margin:10px 0 0}
-.kv-turn{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:14px;transition:background .25s,color .25s;min-width:58px}
-.kv-turn i{width:40px;height:40px;transition:box-shadow .25s}
-.kv-turn i svg{width:20px;height:20px}
-.kv-order .arr{color:#b3a19b;font-size:13px}
-.kv-turn.is-now{background:var(--accent-soft);color:var(--accent-ink)}
-.kv-turn.is-now i{box-shadow:0 0 0 2px var(--accent-ink)}
-.kv-turn.is-done i:after{content:'✓';position:absolute;font-size:11px;translate:13px -13px;background:var(--accent-fill);color:#fff;border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
-.kv-turn i{position:relative}
-.kv-status{font:var(--head-weight) clamp(18px,2vw,21px)/1.5 var(--font-head);margin:18px 0 6px;min-height:3em}
-.kv-sub{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.75}
-.kv-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.kv-tools button,.kv-again,.kv-play{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px/1 var(--font);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.kv-tools button:hover{border-color:var(--accent)}
-.kv-tools button[disabled]{opacity:.45;cursor:default}
-.kv-tools svg{width:18px;height:18px}
-.kv-next{min-height:48px;font-size:15px}
-.kv-end p{margin:0 0 14px;font-size:14.5px;color:var(--muted);line-height:1.75}
-.kv-end .row{display:flex;flex-wrap:wrap;gap:8px}
-.kv-play{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
-.kv-note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.7}
-.kv-paper{position:relative;justify-self:center;width:min(100%,380px);background:#fff;padding:14px 14px 46px;box-shadow:0 1px 2px #4a3a361a,0 18px 40px -16px #4a3a3640;transform:rotate(1.5deg)}
-.kv-paper .tape{left:50%;top:-14px;translate:-50% 0;transform:rotate(-3deg);font-size:13px;padding:8px 18px}
-.kv-paper canvas{display:block;width:100%;height:auto;aspect-ratio:400/480;background:#fffdfa;touch-action:none;cursor:crosshair;border-radius:2px}
-.kv-hint{position:absolute;left:14px;right:14px;top:45%;text-align:center;font:700 14px/1.5 var(--font-head);color:var(--muted);pointer-events:none}
-.kv-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 14px/1 var(--font-head);color:var(--muted)}
-@media (max-width:820px){.kv{grid-template-columns:minmax(0,1fr)}.kv-paper{order:-1;transform:none}.more{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.hero-stage .tape{font-size:13px;left:2%}.hero-stage.one .chip.c2{left:-2%}.kv-turn{min-width:52px}}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}.kv-turn,.kv-turn i{transition:none}}
+
+/* 遊び方 */
+.k-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);position:relative;list-style:none;margin:0;padding:0}
+.k-step{position:relative}
+.k-step .k-phone{width:min(100%,230px);margin:0 auto;border-radius:34px;padding:7px}
+.k-step .k-phone img{border-radius:28px}
+.k-step .r{display:block;font:500 28px/1 var(--hand);color:var(--muted);margin:22px 0 8px}
+.k-step h3{font:500 clamp(19px,1.9vw,22px)/1.5 var(--font-head);margin:0 0 8px;letter-spacing:.04em}
+.k-step p{font-size:14.5px;line-height:1.9;color:var(--muted);margin:0}
+.k-step .no{position:absolute;left:50%;top:-16px;translate:-50% 0;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fbf8f3;box-shadow:var(--shadow-paper)}
+.k-step .no img{width:26px}
+
+/* 前と後 */
+.k-ba-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.k-ba{position:relative;rotate:-2deg;max-width:430px;justify-self:center;width:100%}
+.k-ba .tape{top:-12px;left:50%;translate:-50% 0;rotate:3deg;background:#e3daeae6}
+.k-ba-box{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:504/712;touch-action:pan-y;--p:50%}
+.k-ba-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.k-ba-box .bf{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.k-ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fbf8f3;box-shadow:0 0 0 1px #5a3e3433;pointer-events:none}
+.k-ba-knob{position:absolute;top:50%;left:var(--p);translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#fbf8f3;box-shadow:0 4px 14px #5a3e3459;display:grid;place-items:center;pointer-events:none}
+.k-ba-knob svg{width:26px;height:26px;color:#4a3d38}
+.k-ba-tag{position:absolute;top:12px;font:500 24px/1 var(--hand);color:#fbf8f3;text-shadow:0 1px 6px #0008;pointer-events:none}
+.k-ba-tag.l{left:14px}.k-ba-tag.r{right:14px}
+.k-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.k-ba-box:has(input:focus-visible){outline:3px solid #4a3d38;outline-offset:3px}
+.k-ba-cap{font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.8}
+.k-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.k-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.8}
+.k-list li img{width:30px;height:30px;object-fit:contain;flex-shrink:0;margin-top:-1px}
+
+/* 道具 */
+.k-tools{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.k-card{background:#fbf8f3;border-radius:var(--radius);box-shadow:var(--shadow-paper);padding:clamp(22px,2.6vw,32px)}
+.k-card h3{font:500 clamp(20px,2vw,24px)/1.5 var(--font-head);margin:0 0 6px;letter-spacing:.04em}
+.k-card p{margin:0}
+.k-card .sub{font-size:14px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+.k-card .en{font:500 24px/1 var(--hand);color:var(--muted);display:block;margin-bottom:8px}
+.k-pens{grid-column:span 5}
+.k-stamps{grid-column:span 7}
+.k-fonts{grid-column:span 12}
+.k-penlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.k-penlist li{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;background:#f6f0e9;border-radius:14px;padding:6px 12px 6px 14px;font-size:15px}
+.k-penlist canvas{width:100%;height:36px;display:block}
+.k-sheet{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;background:#f6f0e9;border-radius:16px;padding:18px 12px}
+.k-sheet img{width:clamp(44px,5.2vw,62px);height:clamp(44px,5.2vw,62px);object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.k-sheet img:nth-child(3n){rotate:-6deg}.k-sheet img:nth-child(4n+1){rotate:5deg}.k-sheet img:nth-child(5n+2){rotate:-3deg}
+.k-sheet img:hover{transform:scale(1.22) rotate(-6deg)}
+.k-groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.k-groups li{font-size:13px;padding:5px 13px;border-radius:999px;background:#f6f0e9;box-shadow:inset 0 0 0 1px #cdbeb3}
+.k-fontgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.k-fontgrid div{background:#f6f0e9;border-radius:14px;padding:16px 4px 10px;text-align:center;min-width:0}
+.k-fontgrid b{display:block;font-size:clamp(19px,2vw,25px);line-height:1.3;font-weight:400;color:#4a3d38;white-space:nowrap}
+.k-fontgrid span{display:block;font:500 11.5px/1.4 var(--font);color:var(--muted);margin-top:8px}
+.k-note{font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.8}
+
+/* 試してみる */
+.k-try{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.k-canvas{position:relative;rotate:-1.5deg;max-width:420px;width:100%;justify-self:center}
+.k-canvas .tape{top:-12px;left:24px;rotate:-6deg;background:#efe2c9e6}
+.k-canvas .tape.t2{left:auto;right:20px;rotate:7deg;background:#d9e2e6e6}
+.k-draw{position:relative;aspect-ratio:3/4;border-radius:2px;overflow:hidden;background:#d8cfc6}
+.k-draw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-draw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.k-draw.stamp canvas{cursor:copy}
+.k-draw .hint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;font:500 15px/1.5 var(--font-head);color:#fbf8f3;text-shadow:0 1px 6px #0009;pointer-events:none;transition:opacity .3s}
+.k-panel{background:#fbf8f3;border-radius:var(--radius);box-shadow:var(--shadow-paper);padding:clamp(18px,2.4vw,28px)}
+.k-panel h3{font:700 14px/1 var(--font);color:var(--muted);margin:0 0 10px;letter-spacing:.06em}
+.k-panel .row{margin:0 0 20px}
+.k-seg{display:flex;flex-wrap:wrap;gap:6px}
+.k-seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 14px;border-radius:999px;background:#f6f0e9;box-shadow:inset 0 0 0 1px #cdbeb3;font:500 14px/44px var(--font);color:#4a3d38}
+.k-seg button[aria-pressed=true]{background:#6a4e48;color:#fbf3ee;box-shadow:none}
+.k-swg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.k-swg p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap}
+.k-sw{display:flex;flex-wrap:wrap;gap:6px}
+.k-sw button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #5a3e3426;position:relative}
+.k-sw button[aria-pressed=true]:after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid #4a3d38}
+.k-stp{display:flex;flex-wrap:wrap;gap:6px}
+.k-stp button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:12px;background:#f6f0e9;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #cdbeb3}
+.k-stp button img{width:36px;height:36px;object-fit:contain}
+.k-stp button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #4a3d38;background:#fff}
+.k-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.k-ctl button{all:unset;box-sizing:border-box;cursor:pointer;min-height:46px;padding:0 18px;border-radius:999px;font:700 14px/46px var(--font);background:#f6f0e9;color:#4a3d38;box-shadow:inset 0 0 0 1.5px #6a4e48}
+.k-ctl button.main{background:#6a4e48;color:#fbf3ee;box-shadow:none}
+.k-ctl button:disabled{opacity:.45;cursor:default}
+.k-try-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:18px 0 0}
+
+/* おめかし・絵しりとり・アルバム：写真と文の段 */
+.k-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:center}
+.k-row.flip .k-media{order:2}
+.k-media{position:relative;display:flex;justify-content:center}
+.k-media .k-phone{width:min(76%,290px)}
+.k-media .st{position:absolute;width:64px;filter:drop-shadow(0 6px 8px #5a3e3426)}
+.k-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.k-chips li{font-size:14px;padding:6px 14px;border-radius:999px;background:#fbf8f3;box-shadow:var(--shadow-paper)}
+.k-chips li.on{background:#e4ccc6;color:#6a4e48}
+/* 絵しりとりの答え合わせ */
+.k-shiri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px;max-width:460px;margin:0 auto;position:relative}
+.k-shiri figure{margin:0;position:relative}
+.k-shiri .pp{background:#fbf8f3;padding:8px;box-shadow:var(--shadow-paper);border-radius:3px}
+.k-shiri figure:nth-child(1) .pp{rotate:-2deg}.k-shiri figure:nth-child(2) .pp{rotate:1.5deg}.k-shiri figure:nth-child(3) .pp{rotate:1deg}.k-shiri figure:nth-child(4) .pp{rotate:-1.5deg}
+.k-shiri .pp img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.k-shiri figcaption{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 20px/1.2 var(--font-head);letter-spacing:.18em;min-height:30px}
+.k-shiri figcaption i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex-shrink:0;font-style:normal;box-shadow:inset 0 0 0 1px #cdbeb3}
+.k-shiri figcaption i img{width:18px;aspect-ratio:1}
+.k-shiri .w{opacity:0;translate:0 6px;transition:opacity .4s,translate .4s var(--ease)}
+.k-shiri .w.on{opacity:1;translate:0 0}
+.k-shiri .w em{font-style:normal;color:#a0564f}
+.k-shiri .q{color:#8f7d74;letter-spacing:.1em}
+.k-shiri .mark{position:absolute;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fbf8f3;box-shadow:var(--shadow-paper);font:700 20px/1 var(--font);opacity:0;scale:.4;transition:opacity .3s,scale .4s cubic-bezier(.3,1.6,.5,1)}
+.k-shiri .mark.on{opacity:1;scale:1}
+.k-shiri .mark.ok{color:#b9756e}.k-shiri .mark.ng{color:#6f8fb5}
+.k-shiri .m1{left:50%;top:25%;translate:-50% -50%}
+.k-shiri .m2{left:50%;top:50%;translate:-50% -50%}
+.k-shiri .m3{left:50%;top:75%;translate:-50% -50%}
+.k-shiri-ctl{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.k-shiri-ctl .button{min-height:50px;padding:0 26px}
+.k-shiri-msg{text-align:center;font:500 16px/1.6 var(--font-head);min-height:1.6em;margin:14px 0 0}
+
+/* ほかにも */
+.k-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.k-more .k-card{padding:22px 20px 24px;transition:transform .4s var(--ease)}
+.k-more .k-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.k-more .ic{width:56px;height:56px;border-radius:16px;background:#f6f0e9;display:grid;place-items:center;margin-bottom:14px}
+.k-more .ic img{width:38px;height:38px;object-fit:contain}
+.k-more h3{font-size:18px}
+.k-more p{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* 安心 */
+.k-safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(30px,5vw,72px);align-items:center}
+.k-safe-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.k-safe-list .k-card{padding:20px 20px 22px}
+.k-safe-list h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.k-safe-list h3 img{width:28px;height:28px;object-fit:contain}
+.k-safe-list p{font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* 締め */
+.k-end{max-width:1080px;margin:0 auto;border-radius:40px;padding:clamp(48px,7vw,88px) var(--pad);text-align:center;position:relative;overflow:hidden;background:radial-gradient(60% 70% at 90% 0%,#dcb1ae,transparent 70%),radial-gradient(50% 60% at 0% 40%,#dcd3e6,transparent 70%),radial-gradient(60% 60% at 20% 110%,#c1d2cf,transparent 70%),radial-gradient(50% 50% at 100% 100%,#f3e3c3,transparent 70%),#f5ece6;box-shadow:var(--shadow-paper)}
+.k-end:after{content:'';position:absolute;inset:0;background:url('img/grain.png') 0 0/128px 128px;mix-blend-mode:multiply;opacity:.3;pointer-events:none}
+.k-end>*{position:relative;z-index:1}
+.k-end .icon{width:112px;height:112px;border-radius:26px;margin:0 auto 22px;display:block;box-shadow:0 14px 30px -10px #5a3e3466}
+.k-end h2{font:500 clamp(32px,5vw,58px)/1.4 var(--font-head);letter-spacing:.06em;margin:0}
+.k-end .sub{font-size:15px;color:var(--muted);margin:12px 0 28px}
+.k-end .button{min-height:58px;padding:0 32px;font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.k-end .button svg{width:20px;height:20px}
+.k-spec{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.k-spec li{font-size:13px;padding:6px 14px;border-radius:999px;background:#fbf8f3cc}
+.k-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:22px;font-size:14px}
+.k-links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b9756e}
+.k-end .st{position:absolute;width:70px;z-index:1;filter:drop-shadow(0 6px 8px #5a3e3426)}
+.footer{background:transparent}
+main{overflow-x:clip}
+
+@media (max-width:980px){
+ .k-steps{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:22px var(--pad) 12px;scrollbar-width:none}
+ .k-steps::-webkit-scrollbar{display:none}
+ .k-step{scroll-snap-align:center}
+ .k-pens,.k-stamps{grid-column:span 12}
+ .k-fontgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .k-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .k-hero-in,.k-ba-grid,.k-try,.k-row,.k-safe{grid-template-columns:minmax(0,1fr)}
+ .k-row.flip .k-media{order:0}
+ .k-stage{max-width:420px}
+ .k-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+ .k-safe-list{grid-template-columns:minmax(0,1fr)}
+ .k-fontgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .k-more{grid-template-columns:minmax(0,1fr)}
+ .k-acts .button{flex:1 1 100%;justify-content:center}
+ .k-pill{font-size:12px;padding:7px 12px 7px 8px}.k-pill b{font-size:15px}.k-pill i{width:28px;height:28px}
+ .k-pill.p1{left:-2%}.k-pill.p2{right:-2%}
+ .k-swg{grid-template-columns:minmax(0,1fr)}
+ .k-end .st{width:48px}
+}
+@media (prefers-reduced-motion:reduce){
+ .mk{transition:none}
+ .k-band{overflow-x:auto}.k-band ul[aria-hidden]{display:none}
+ .k-shiri .w,.k-shiri .mark,.k-sheet img,.k-more .k-card{transition:none}
+}
 </style>
 </head>
 <body>
@@ -150,243 +334,283 @@
  <a class="brand" href="../../" aria-label="i want トップへ"><span>i want</span></a>
  <a class="app-mini" href="#top"><img src="../../assets/kairan-icon.png" alt="" width="26" height="26">kairan</a>
  <nav aria-label="このページの中">
-  <a href="#cando">できること</a>
-  <a href="#features" data-secs="#features,#try">機能</a>
-  <a href="#plans">無料と安心</a>
+  <a href="#how">遊び方</a>
+  <a href="#doodle" data-secs="#ba,#doodle,#try">落書き</a>
+  <a href="#shiri" data-secs="#omekashi,#shiri,#album,#more">遊び</a>
+  <a href="#safe">安心</a>
  </nav>
  <a class="button get" href="#download">入手</a>
 </header>
 
 <main id="top">
-<div class="hero">
- <div class="hero-inner">
+<section class="k-hero">
+ <div class="k-hero-in">
   <div class="rv">
-   <div class="app-id">
-    <img src="../../assets/kairan-icon.png" alt="kairanのアプリアイコン" width="72" height="72">
-    <div><strong>kairan<small>かいらん</small></strong><span>写真の回覧板</span></div>
-   </div>
-   <h1><span class="l">落書きして、</span><span class="l"><em>まわそう</em>。</span></h1>
-   <p class="lead">招待した友だちだけの<wbr>グループで、<wbr>1枚の写真を<wbr>順番にまわします。<wbr>ひとりずつ<wbr>落書きを重ねて、<wbr>みんなで1枚を<wbr>仕上げる、<wbr>写真の回覧板です。</p>
-   <div class="hero-actions">
+   <svg class="k-logo" viewBox="0 0 112 56" role="img" aria-label="kairan">
+    <g fill="none" stroke="#6A4E48" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+     <path style="--pd:.1s" d="M4 6 V38 M4 28 L16 20 M8.5 25 L17 38"/>
+     <path style="--pd:.25s" d="M40 29 A9 9 0 1 0 22 29 A9 9 0 1 0 40 29 M40 20 V38"/>
+     <path style="--pd:.4s" d="M47 20 V38"/>
+     <path style="--pd:.5s" d="M54 20 V38 M54 28 C54 23 58 20 63 20.5"/>
+     <path style="--pd:.65s" d="M85 29 A9 9 0 1 0 67 29 A9 9 0 1 0 85 29 M85 20 V38"/>
+     <path style="--pd:.8s" d="M92 38 V20 M92 28 C92 23 96 20 100 20 C105 20 108 23 108 28 V38"/>
+     <path class="fill" style="--pd:1.1s" d="M47 15.2 C43.2 12.6 41.8 10.6 42.3 8.8 C42.9 6.9 45.4 6.6 47 8.6 C48.6 6.6 51.1 6.9 51.7 8.8 C52.2 10.6 50.8 12.6 47 15.2Z" fill="#B9756E" stroke="none"/>
+     <path style="--pd:1.15s" d="M108 43 C92 52 34 54 9 45" stroke="#B9756E"/>
+     <path style="--pd:1.5s" d="M15 41 L8.5 45 L14 50.5" stroke="#B9756E"/>
+    </g>
+   </svg>
+   <h1>1枚の写真に、<br><span class="mk">みんなの落書き</span>を<br>重ねよう。</h1>
+   <p class="k-lead">写真をえらんで落書きしたら、<wbr>次の子へ。<wbr>順番にまわって、<wbr>全員の落書きが重なると、<wbr>1枚が完成します。<wbr>招待した友だちだけで遊べる、<wbr>写真の回覧板です。</p>
+   <div class="k-acts">
     <a class="button" href="https://apps.apple.com/jp/app/kairan/id6832506499" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
-    <a class="button soft" href="#try">まわしてみる</a>
+    <a class="button soft" href="#try">落書きしてみる</a>
    </div>
-   <p class="hero-note"><span>無料・広告なし</span><span>会員登録なし</span><span>16人までのグループ</span><span>iPhone</span></p>
+   <ul class="k-notes"><li>無料・広告も課金もなし</li><li>招待した友だちだけ</li><li>iPhone</li></ul>
   </div>
-  <div class="hero-stage one rv" style="--d:.15s">
-   <span class="glow" aria-hidden="true"></span><span class="glow drift2" aria-hidden="true"></span>
-   <p class="tape" aria-hidden="true">順番に重ねて完成！</p>
-   <svg class="doodle d1" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>
-   <svg class="doodle d2" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>
-   <svg class="doodle d3" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg>
-   <div class="phone p1"><div class="scr"><img src="img/album.jpg" alt="完成した写真の画面。3人の写真に「放課後カフェ」の文字や王冠・ハートの落書きが重なり、下に回した順番（あなた・ゆい・さき・みお）が並ぶ" width="420" height="752"></div></div>
-   <div class="chip c1" aria-hidden="true">グループは<b><em>16</em>人まで</b></div>
-   <div class="chip c2" aria-hidden="true">まわす順番<b class="ord"><i class="t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></i><span>→</span><i class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i><span>→</span><i class="t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg></i><span>→</span><i class="t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11L5 7v8zM12 11l7-4v8zM12 11l-3 9M12 11l3 9"/></svg></i></b></div>
-  </div>
- </div>
-</div>
-<div class="stats-wrap">
- <div class="stats rv">
-  <div><b>16<small>人</small></b><span>グループの人数<wbr>（おすすめは8人）</span></div>
-  <div><b>24<small>時間</small></b><span>招待が<wbr>使える時間</span></div>
-  <div><b>0<small>円</small></b><span>広告も<wbr>購入もなし</span></div>
- </div>
-</div>
-
-<section id="cando">
- <div class="wrap">
-  <div class="head center rv">
-   <p class="label">できること</p>
-   <h2 class="sec-title">撮って、まわして、<br>みんなで仕上げる。</h2>
-   <p class="sec-lead">1枚の写真に、<wbr>友だちの落書きが<wbr>順番に重なっていきます。<wbr>呼ぶのも、描くのも、<wbr>残すのも、<wbr>ひとつのアプリで。</p>
-  </div>
-  <div class="groups">
-   <div class="group rv"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></i>撮って、描く</h3><p>写真に<wbr>思いきり落書き。</p><ul>
-    <li>写真を撮る・選ぶ<small>カメラか、<wbr>アルバムの写真から</small></li>
-    <li>線・スタンプ・文字<small>ペン<span class="todo">6</span>種類・色<span class="todo">24</span>色、<wbr>スタンプ<span class="todo">52</span>個</small></li>
-    <li>おめかし<small>写真をまわす前に、<wbr>顔の加工をかけられる</small></li>
-    <li>絵しりとり<small>写真を使わない、<wbr>もうひとつの遊び方</small></li></ul></div>
-   <div class="group rv" style="--d:.08s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></i>まわす</h3><p>招待した<wbr>友だちだけで。</p><ul>
-    <li>友だちを呼ぶ<small>招待カード・リンク・QR</small></li>
-    <li>招待は24時間<small>発行から24時間だけ使える</small></li>
-    <li>グループは16人まで<small>おすすめは8人まで</small></li>
-    <li>自分の番は通知で<small>持ち時間は<span class="todo">1時間か3時間</span></small></li></ul></div>
-   <div class="group rv" style="--d:.16s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></i>仕上げて、残す</h3><p>できた1枚を<wbr>みんなで楽しむ。</p><ul>
-    <li>反応を貼る<small>シールと、<wbr>15文字までのひとこと</small></li>
-    <li>アルバムに並ぶ<small>アルバムはスマホの中に<wbr>保存される</small></li>
-    <li>スマホに保存<small>グループの人なら<wbr>保存できる（透かし入り）</small></li>
-    <li>ウィジェット<small>ホーム画面<span class="todo">やロック画面</span>に<wbr>飾れる</small></li></ul></div>
-   <div class="group rv" style="--d:.24s"><h3><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg></i>安心して使う</h3><p>写真は<wbr>仲間の中だけ。</p><ul>
-    <li>会員登録なし<small>iCloudに<wbr>サインインして使う</small></li>
-    <li>写真と落書きは暗号化<small>鍵はグループの人の<wbr>スマホにだけ</small></li>
-    <li>通報とブロック<small>ブロックは<wbr>相手に知らせない</small></li>
-    <li>「自分が写ってるので消す」<small>全員の画面から消せる</small></li></ul></div>
+  <div class="k-stage rv" style="--d:.15s">
+   <div class="k-phone ph1"><img src="img/home.jpg" alt="ホームの画面。グループ「ほうかご部」の、落書きが重なった写真と、きょうのお題の付箋。下に「写真をまわす」「絵しりとり」のボタン。" width="480" height="854"></div>
+   <div class="k-phone ph2"><img src="img/turn.jpg" alt="完成した写真の画面。眠る猫の写真に「おやすみ〜」の文字や、ハート・月・王冠の落書きが重なり、下にまわした順番が並ぶ。" width="480" height="854"></div>
+   <img class="st s1" src="img/st/heart.webp" alt="" width="120" height="120">
+   <img class="st s2" src="img/st/crown.webp" alt="" width="120" height="120">
+   <img class="st s3" src="img/st/sparkle.webp" alt="" width="120" height="120">
+   <img class="st s4" src="img/st/zuttomo.webp" alt="" width="120" height="120">
+   <img class="st s5" src="img/st/ribbon.webp" alt="" width="120" height="120">
+   <p class="k-pill p1" aria-hidden="true"><i><img src="img/st/moon.webp" alt=""></i><span>ひとりの番は<br><b>1時間</b></span></p>
+   <p class="k-pill p2" aria-hidden="true"><i><img src="img/st/star.webp" alt=""></i><span>グループは<br><b>16人まで</b></span></p>
+   <div class="k-badge" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#fbf8f3"/><g class="ring"><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" fill="none"/><text><textPath href="#ring">無料 ✦ 広告なし ✦ 課金なし ✦</textPath></text></g><path d="M60 74 C48 66 44 59 45.5 53.5 C47.4 47.5 55 46.6 60 52.8 C65 46.6 72.6 47.5 74.5 53.5 C76 59 72 66 60 74Z" fill="#b9756e"/></svg>
+   </div>
   </div>
  </div>
 </section>
 
-<div class="marquee" aria-label="アプリに出てくることば（押すと説明が出ます）"><div class="marquee-track"><ul><li><button type="button" data-m="ホームのボタン。招待カード・リンク・QRのどれかで、友だちをグループに呼べます。"><b>友だちを呼ぶ</b></button></li><li><button type="button" data-m="招待は、発行から24時間だけ使えます。リンクとQRにはグループの鍵が入るので、大事な人にだけ送ります。"><b>招待カード</b></button></li><li><button type="button" data-m="アプリのいちばん大事なルール。悪口やいじめ、性的な写真、写っている人が嫌がる写真はまわしません。"><b>約束</b></button></li><li><button type="button" data-m="写真をまわす前にかけられる、顔の加工。顔の検出や肌のなめらか加工は、すべてスマホの中で行います。"><b>おめかし</b></button></li><li><button type="button" data-m="写真を使わない、もうひとつの遊び方。絵とことばでしりとりをつなぎます。"><b>絵しりとり</b></button></li><li><button type="button" data-m="完成した写真に貼る反応。ひとことは15文字まで。見たくない反応は、自分の画面だけで隠せます。"><b>シールとひとこと</b></button></li><li><button type="button" data-m="設定で就寝時間を決めると、順番の通知のタイミングを合わせます。"><b>就寝時間</b></button></li><li><button type="button" data-m="完成した写真は、グループの人ならスマホに保存できます。保存した写真には透かしが入ります。"><b>透かし入り</b></button></li><li><button type="button" data-m="完成した写真を、ホーム画面のウィジェットに出せます。写真はスマホの中で受け渡します。"><b>ウィジェット</b></button></li><li><button type="button" data-m="アルバムで長押しして押すと、自分が写っている写真を全員の画面から消せます。押した人の名前はグループに出ます。"><b>自分が写ってるので消す</b></button></li><li><button type="button" data-m="完成した写真のメニューから。通報した写真1枚だけが作り手に届き、作り手が確かめます。"><b>通報する</b></button></li><li><button type="button" data-m="グループの画面から、その人をブロックできます。相手には知らせません。"><b>ブロックする</b></button></li><li><button type="button" data-m="設定から。名前やアルバムが消え、元には戻せません。ほかの人のスマホの完成品は残ります。"><b>自分のデータを全部消す</b></button></li><li><button type="button" data-m="設定から、ご意見や不具合を作り手に送れます。個別のお返事はできませんが、すべて読んでいます。"><b>ご意見・不具合を送る</b></button></li></ul><ul aria-hidden="true"><li><button type="button" tabindex="-1" data-m="ホームのボタン。招待カード・リンク・QRのどれかで、友だちをグループに呼べます。"><b>友だちを呼ぶ</b></button></li><li><button type="button" tabindex="-1" data-m="招待は、発行から24時間だけ使えます。リンクとQRにはグループの鍵が入るので、大事な人にだけ送ります。"><b>招待カード</b></button></li><li><button type="button" tabindex="-1" data-m="アプリのいちばん大事なルール。悪口やいじめ、性的な写真、写っている人が嫌がる写真はまわしません。"><b>約束</b></button></li><li><button type="button" tabindex="-1" data-m="写真をまわす前にかけられる、顔の加工。顔の検出や肌のなめらか加工は、すべてスマホの中で行います。"><b>おめかし</b></button></li><li><button type="button" tabindex="-1" data-m="写真を使わない、もうひとつの遊び方。絵とことばでしりとりをつなぎます。"><b>絵しりとり</b></button></li><li><button type="button" tabindex="-1" data-m="完成した写真に貼る反応。ひとことは15文字まで。見たくない反応は、自分の画面だけで隠せます。"><b>シールとひとこと</b></button></li><li><button type="button" tabindex="-1" data-m="設定で就寝時間を決めると、順番の通知のタイミングを合わせます。"><b>就寝時間</b></button></li><li><button type="button" tabindex="-1" data-m="完成した写真は、グループの人ならスマホに保存できます。保存した写真には透かしが入ります。"><b>透かし入り</b></button></li><li><button type="button" tabindex="-1" data-m="完成した写真を、ホーム画面のウィジェットに出せます。写真はスマホの中で受け渡します。"><b>ウィジェット</b></button></li><li><button type="button" tabindex="-1" data-m="アルバムで長押しして押すと、自分が写っている写真を全員の画面から消せます。押した人の名前はグループに出ます。"><b>自分が写ってるので消す</b></button></li><li><button type="button" tabindex="-1" data-m="完成した写真のメニューから。通報した写真1枚だけが作り手に届き、作り手が確かめます。"><b>通報する</b></button></li><li><button type="button" tabindex="-1" data-m="グループの画面から、その人をブロックできます。相手には知らせません。"><b>ブロックする</b></button></li><li><button type="button" tabindex="-1" data-m="設定から。名前やアルバムが消え、元には戻せません。ほかの人のスマホの完成品は残ります。"><b>自分のデータを全部消す</b></button></li><li><button type="button" tabindex="-1" data-m="設定から、ご意見や不具合を作り手に送れます。個別のお返事はできませんが、すべて読んでいます。"><b>ご意見・不具合を送る</b></button></li></ul></div><div class="mq-pop" role="dialog" aria-label="ことばの説明" hidden><p class="mq-w"></p><p class="mq-m"></p><button type="button" class="mq-x" aria-label="閉じる">×</button></div></div>
+<div class="k-stats rv">
+ <div><b>16<small>人</small></b><span>1つのグループに<wbr>入れる人数<br>（おすすめは8人）</span></div>
+ <div><b>1<small>時間</small></b><span>ひとりの持ち時間<br>（3時間も選べる）</span></div>
+ <div><b>52<small>個</small></b><span>スタンプの数<br>（色は24色）</span></div>
+ <div><b>0<small>円</small></b><span>広告も課金も<wbr>ありません</span></div>
+</div>
 
-<section id="features">
- <div class="wrap">
-  <div class="head center rv">
-   <p class="label">機能</p>
-   <h2 class="sec-title">画面で見る<wbr>kairan。</h2>
+<div class="k-band" role="region" aria-label="アプリの画面に出てくることば"><div class="k-band-track"><ul><li>おやすみ〜</li><li><img src="img/st/moon.webp" alt=""></li><li class="h">best day</li><li><img src="img/st/heart.webp" alt=""></li><li>おいしすぎ</li><li><img src="img/st/sparkle.webp" alt=""></li><li>天才すぎない？</li><li><img src="img/st/crown.webp" alt=""></li><li>ずっ友</li><li><img src="img/st/ribbon.webp" alt=""></li><li class="h">from minna</li><li><img src="img/st/star.webp" alt=""></li><li>窓辺にあるもの</li><li><img src="img/st/flower.webp" alt=""></li><li>かわいすぎ</li><li><img src="img/st/cloud.webp" alt=""></li></ul><ul aria-hidden="true"><li>おやすみ〜</li><li><img src="img/st/moon.webp" alt=""></li><li class="h">best day</li><li><img src="img/st/heart.webp" alt=""></li><li>おいしすぎ</li><li><img src="img/st/sparkle.webp" alt=""></li><li>天才すぎない？</li><li><img src="img/st/crown.webp" alt=""></li><li>ずっ友</li><li><img src="img/st/ribbon.webp" alt=""></li><li class="h">from minna</li><li><img src="img/st/star.webp" alt=""></li><li>窓辺にあるもの</li><li><img src="img/st/flower.webp" alt=""></li><li>かわいすぎ</li><li><img src="img/st/cloud.webp" alt=""></li></ul></div></div>
+
+<section id="how" class="k-sec">
+ <div class="k-wrap">
+  <div class="k-head c rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>how to play</p>
+   <h2 class="k-h2">描いたら、<span class="mk">次の子へ</span>。</h2>
+   <p class="k-lead">ひとりの持ち時間は、<wbr>1時間か3時間。<wbr>全員の番が終わると、<wbr>1枚が完成します。</p>
   </div>
-  <div class="features">
- <article class="feature">
-  <figure class="stage rv"><span class="glow" aria-hidden="true"></span><div class="phone"><div class="scr"><img src="img/album.jpg" alt="完成した写真の画面。3人の写真に「放課後カフェ」「また行こ〜」「だいすき」の文字と、王冠・ハート・星の落書きが重なっている。下に、あなた・ゆい・さき・みおの順番の並びと、保存・描き足す・ウィジェット・シェアするのボタンがある。" width="420" height="752" loading="lazy"></div></div></figure>
-  <div class="rv" style="--d:.1s">
-   <p class="num" aria-hidden="true">01</p>
-   <p class="label">完成</p>
-   <h3>順番に重ねて、<wbr><em>完成</em>。</h3>
-   <p class="txt">ひとりが描いたら、<wbr>次の人へ。<wbr>まわり終えた写真には、<wbr>みんなの文字や<wbr>スタンプが重なります。<wbr>下には、<wbr>描いた順番が並びます。</p>
-   <ul class="points"><li>完成した写真は<wbr>スマホに保存したり、<wbr>ウィジェットに<wbr>飾ったりできる</li><li><span class="todo">「描き足す」で、<wbr>あとから描き加えられる</span></li></ul>
+  <ol class="k-steps">
+   <li class="k-step rv"><span class="no"><img src="img/st/heart.webp" alt=""></span><div class="k-phone"><img src="img/pen.jpg" alt="落書きの画面。トーストとカフェオレの写真に「おいしすぎ」の文字、リボンとハートのスタンプ、白いペンのにこにこ顔。下に色とペン・スタンプ・文字・切り抜き・フィルター、「ゆい にまわす」のボタン。" width="480" height="854" loading="lazy"></div><span class="r">round one</span><h3>写真をえらんで、<wbr>落書き。</h3><p>写真をえらんで、<wbr>ペンやスタンプ、<wbr>文字で飾ります。</p></li>
+   <li class="k-step rv" style="--d:.08s"><span class="no"><img src="img/st/star.webp" alt=""></span><div class="k-phone"><img src="img/board.jpg" alt="反応の画面。「from minna」の紙に、王冠やハートのシールと「次はパフェ」「天才すぎない？」のひとこと。下にまわした順番。" width="480" height="854" loading="lazy"></div><span class="r">round two</span><h3>次の子に、<wbr>まわす。</h3><p>描き終えたら次の子へ。<wbr>止まっている子には<wbr>「つつく」で<wbr>そっと合図を。</p></li>
+   <li class="k-step rv" style="--d:.16s"><span class="no"><img src="img/st/moon.webp" alt=""></span><div class="k-phone"><img src="img/done.jpg" alt="完成のお知らせ。チューリップの写真のポラロイドが重なり、「ほうかご部 完成したよ」の文字。" width="480" height="854" loading="lazy"></div><span class="r">round three</span><h3>全員分が<wbr>重なって、完成。</h3><p>だれがどこを描いたかは、<wbr>描いた順に<wbr>再生して見返せます。</p></li>
+   <li class="k-step rv" style="--d:.24s"><span class="no"><img src="img/st/crown.webp" alt=""></span><div class="k-phone"><img src="img/react.jpg" alt="反応を貼る画面。ハート・にこにこ・花・王冠などのシールと、「かわいすぎ」と入れたひとことの欄と「貼る」のボタン。" width="480" height="854" loading="lazy"></div><span class="r">finish!</span><h3>反応を、<wbr>ペタッと。</h3><p>完成した1枚に、<wbr>シールと15文字までの<wbr>ひとことを貼れます。</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="ba" class="k-sec" style="padding-top:0">
+ <div class="k-wrap k-ba-grid">
+  <div class="rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>before / after</p>
+   <h2 class="k-h2">いつもの1枚が、<br><span class="mk y">ちょっと特別</span>に。</h2>
+   <p class="k-lead">朝ごはんの写真に、<wbr>1人目が描いた落書きです。<wbr>写真の上の丸いつまみを<wbr>左右に動かして、<wbr>くらべてみてください。</p>
+   <ul class="k-list">
+    <li><img src="img/st/tbubble.webp" alt="">「おいしすぎ」の文字入れ</li>
+    <li><img src="img/st/ribbon.webp" alt="">リボンとハートのスタンプ</li>
+    <li><img src="img/st/smile.webp" alt="">白いペンで、<wbr>トーストににこにこ</li>
+   </ul>
   </div>
- </article>
-  </div>
-  <div class="more">
-   <article class="rv">
-    <p class="tape" aria-hidden="true">招待</p>
-    <h3>友だちを、<wbr><em>3つの方法</em>で呼ぶ。</h3>
-    <p class="txt">ホームの<wbr>「友だちを呼ぶ」から、<wbr>招待カード・リンク・QRの<wbr>どれかで呼べます。<wbr>招待は発行から<wbr>24時間だけ使えて、<wbr>グループには<wbr>16人まで入れます。</p>
-    <ul class="points"><li>招待リンクとQRには<wbr>グループの鍵が入る。<wbr>大事な人にだけ送る</li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="tape" aria-hidden="true">順番と通知</p>
-    <h3>自分の番は、<wbr><em>通知</em>で。</h3>
-    <p class="txt">自分の番が<wbr>回ってくると、<wbr>通知で知らせます。<wbr>ひとりの持ち時間は<wbr><span class="todo">1時間か3時間</span>。<wbr>止まっている人には<wbr><span class="todo">「つつく」</span>で<wbr>そっと知らせられます。</p>
-    <ul class="points"><li>就寝時間を決めると、<wbr>通知のタイミングを合わせる</li><li>通知の文には、<wbr>写真や名前は入らない</li></ul>
-   </article>
-   <article class="rv">
-    <p class="tape" aria-hidden="true">おめかし</p>
-    <h3>まわす前に、<wbr><em>おめかし</em>。</h3>
-    <p class="txt">写真には、<wbr>まわす前に<wbr>顔の加工をかけられます。<wbr><span class="todo">メイク（リップ・チーク・<wbr>アイシャドウ）や<wbr>カラコン、髪の色、<wbr>肌、顔の形。<wbr>動物になれる<wbr>「なりきり」や、<wbr>まとめて整う<wbr>「おまかせ」も。</span></p>
-    <ul class="points"><li>顔の検出や<wbr>肌のなめらか加工は、<wbr>すべてスマホの中。<wbr>そのために写真を<wbr>外へ送らない</li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="tape" aria-hidden="true">絵しりとり</p>
-    <h3>前の絵だけを見て、<wbr><em>しりとり</em>。</h3>
-    <p class="txt">写真を使わない、<wbr>もうひとつの遊び方。<wbr><span class="todo">前の人の絵だけを見て<wbr>（ことばは見えない）、<wbr>次の絵を描いて<wbr>まわします。<wbr>最後に答え合わせ。</span></p>
-    <ul class="points"><li><span class="todo">白い紙に描く回と、<wbr>写真でつなぐ回がある</span></li><li><span class="todo">「きょうのお題」から<wbr>始められる</span></li></ul>
-   </article>
-   <article class="rv">
-    <p class="tape" aria-hidden="true">反応</p>
-    <h3>できた1枚に、<wbr><em>反応</em>を貼る。</h3>
-    <p class="txt">完成した写真には、<wbr>シールや<wbr>15文字までの<wbr>ひとことを貼れます。<wbr>見たくない反応は、<wbr>自分の画面だけで<wbr>隠せます。</p>
-    <ul class="points"><li><span class="todo">だれがどこを描いたかを<wbr>順番に再生できる</span></li></ul>
-   </article>
-   <article class="rv" style="--d:.1s">
-    <p class="tape" aria-hidden="true">保存の期間</p>
-    <h3>iCloudに、<wbr><em>置きっぱなし</em>にしない。</h3>
-    <p class="txt">完成から7日以上たった回の<wbr>写真と落書きは、<wbr>その回を作った人の<wbr>スマホがグループを<wbr>開いたときに、<wbr>iCloudから<wbr>消そうとします。<wbr>完成した写真は、<wbr>スマホの中の<wbr>アルバムに残ります。</p>
-    <ul class="points"><li>作った人がアプリを<wbr>開かないあいだは、<wbr>iCloudに残る</li><li>機種変更や<wbr>アプリの削除で<wbr>アルバムは失われる。<wbr>残したい写真は<wbr>「写真」アプリへ</li></ul>
-   </article>
+  <div class="k-ba rv" style="--d:.1s">
+   <span class="tape" aria-hidden="true"></span>
+   <div class="polaroid">
+    <div class="k-ba-box" id="ba-box">
+     <img src="img/after.jpg" alt="落書きのあと。トーストの写真に「おいしすぎ」の文字、リボンとハートのスタンプ、にこにこ顔が描かれている。" width="504" height="712" loading="lazy">
+     <img class="bf" src="img/before.jpg" alt="落書きの前の、トーストとカフェオレの写真。" width="504" height="712" loading="lazy">
+     <span class="k-ba-line" aria-hidden="true"></span>
+     <span class="k-ba-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+     <span class="k-ba-tag l" aria-hidden="true">before</span><span class="k-ba-tag r" aria-hidden="true">after</span>
+     <input type="range" min="0" max="100" value="50" aria-label="落書きの前と後をくらべる位置">
+    </div>
+    <span class="sig" aria-hidden="true">kairan</span>
+   </div>
+   <p class="k-ba-cap">写真はアプリの見本の写真です。<wbr>落書きのあとは、<wbr>アプリの画面から<wbr>写真の部分を切り出したものです。</p>
   </div>
  </div>
 </section>
 
-<section id="try">
- <div class="wrap">
-  <div class="head center rv">
-   <p class="label">試してみる</p>
-   <h2 class="sec-title">1枚を、<wbr>まわしてみる。</h2>
-   <p class="sec-lead">kairanの<wbr>「順番に重ねる」流れを、<wbr>このページの上で<wbr>ひとりで試せます。<wbr>4人分の番を<wbr>順に描いて、<wbr>最後に重ねた順に<wbr>見返します。</p>
+<section id="doodle" class="k-sec" style="padding-top:0">
+ <div class="k-wrap">
+  <div class="k-head c rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>doodle tools</p>
+   <h2 class="k-h2">ペンもスタンプも、<br>ぜんぶ<span class="mk l">落書きの道具</span>。</h2>
+   <p class="k-lead">ペンは5種類と消しゴム、<wbr>色は24色。<wbr>スタンプは52個。<wbr>文字入れや切り抜き、<wbr>フィルターも使えます。</p>
   </div>
-  <div class="kv rv" id="kv">
-   <div class="kv-side">
-    <p class="try-label">まわす順番</p>
-    <ol class="kv-order">
-     <li class="kv-turn t1"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></i>1人め</li>
-     <li class="arr" aria-hidden="true">→</li>
-     <li class="kv-turn t2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>2人め</li>
-     <li class="arr" aria-hidden="true">→</li>
-     <li class="kv-turn t3"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg></i>3人め</li>
-     <li class="arr" aria-hidden="true">→</li>
-     <li class="kv-turn t4"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11L5 7v8zM12 11l7-4v8zM12 11l-3 9M12 11l3 9"/></svg></i>4人め</li>
-    </ol>
-    <p class="kv-status" aria-live="polite"></p>
-    <div class="kv-play-area">
-     <p class="kv-sub">紙に指やマウスで描くか、<wbr>飾りを押して置いてから、<wbr>「次の人へ」を押します。<wbr>番ごとにペンの色が変わります。</p>
-     <div class="kv-tools">
-      <button type="button" data-stamp="heart" aria-label="ハートを置く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>ハート</button>
-      <button type="button" data-stamp="star" aria-label="星を置く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>星</button>
-      <button type="button" data-stamp="crown" aria-label="王冠を置く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V8l4.5 4L12 6l3.5 6L20 8v10z"/></svg>王冠</button>
-      <button type="button" class="kv-undo">1つ戻す</button>
+  <div class="k-tools">
+   <div class="k-card k-pens rv">
+    <span class="en">pens</span>
+    <h3>5つのペン</h3>
+    <p class="sub">線の質感をかえて、<wbr>その日の気分で。</p>
+    <ul class="k-penlist">
+     <li><span>ペン</span><canvas data-pen="pen" data-c="#4a3d38" aria-hidden="true"></canvas></li>
+     <li><span>マーカー</span><canvas data-pen="marker" data-c="#d6a35c" aria-hidden="true"></canvas></li>
+     <li><span>ネオン</span><canvas data-pen="neon" data-c="#c2708a" aria-hidden="true"></canvas></li>
+     <li><span>もこもこ</span><canvas data-pen="moko" data-c="#d3ddf0" aria-hidden="true"></canvas></li>
+     <li><span>かすれ</span><canvas data-pen="kasure" data-c="#8e7cb0" aria-hidden="true"></canvas></li>
+    </ul>
+    <p class="k-note">線の見本は、<wbr>このページで描いたものです。</p>
+   </div>
+   <div class="k-card k-stamps rv" style="--d:.08s">
+    <span class="en">stamps</span>
+    <h3>52個のスタンプ</h3>
+    <p class="sub">6つの棚に、<wbr>手帳やデコ、<wbr>季節のものまで。</p>
+    <ul class="k-groups"><li>きほん</li><li>手帳</li><li>てがき</li><li>デコ</li><li>ギャル</li><li>季節</li></ul>
+    <div class="k-sheet" id="sheet" role="img" aria-label="スタンプの一部。ハート・星・月・リボン・王冠・花・にこにこ・くちびる・日めくり・日付の印・マスキングテープ・ずっ友・LOVE・ちょう・天使の輪・目など"></div>
+    <p class="k-note">きほん・手帳・デコ・ギャルの棚から、<wbr>アプリの画面で切り抜きました。</p>
+   </div>
+   <div class="k-card k-fonts rv">
+    <span class="en">14 fonts</span>
+    <h3>文字入れは、14の書体から。</h3>
+    <p class="sub">写真のふんいきに<wbr>合わせて選べます。</p>
+    <div class="k-fontgrid" id="fontgrid"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="try" class="k-sec" style="padding-top:0">
+ <div class="k-wrap">
+  <div class="k-head c rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>try it</p>
+   <h2 class="k-h2">ソーダの写真に、<br><span class="mk m">落書きしてみる</span>。</h2>
+   <p class="k-lead">ペンと色をえらんで、<wbr>写真の上に描いてみてください。<wbr>スタンプは、<wbr>えらんでから写真を押すと貼れます。<wbr>最後は「描いた順に再生」で。</p>
+  </div>
+  <div class="k-try">
+   <div class="k-canvas rv">
+    <span class="tape" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+    <div class="polaroid">
+     <div class="k-draw" id="draw">
+      <img src="img/try-soda.jpg" alt="窓辺のクリームソーダの写真" width="600" height="800" loading="lazy">
+      <canvas role="img" aria-label="写真の上に落書きするところ。指かマウスで描けます"></canvas>
+      <p class="hint">指かマウスで描いてね</p>
      </div>
-     <button type="button" class="button kv-next">次の人へ</button>
+     <span class="sig" aria-hidden="true">kairan</span>
     </div>
-    <div class="kv-end" hidden>
-     <p>4人分の落書きが重なって、<wbr>1枚が仕上がりました。<wbr>アプリでは、<wbr>この1枚がグループの<wbr>アルバムに並びます。</p>
-     <div class="row"><button type="button" class="kv-play">重ねた順に見る</button><button type="button" class="kv-again">もう一度</button></div>
-    </div>
-    <p class="kv-note">ページの上だけの簡単なペンと飾りです。<wbr>アプリのペン・色・スタンプとは<wbr>別のものです。</p>
    </div>
-   <div class="kv-paper">
-    <p class="tape" aria-hidden="true">順番に重ねて完成！</p>
-    <canvas id="kcanvas" width="400" height="480" role="img" aria-label="落書きを重ねる紙"></canvas>
-    <p class="kv-hint" aria-hidden="true">ここに描いてね</p>
-    <p class="kv-cap" aria-hidden="true">kairan</p>
+   <div class="k-panel rv" style="--d:.08s">
+    <div class="row"><h3>ペン</h3><div class="k-seg" id="pens" role="group" aria-label="ペン"><button type="button" data-p="pen" aria-pressed="true">ペン</button><button type="button" data-p="marker" aria-pressed="false">マーカー</button><button type="button" data-p="neon" aria-pressed="false">ネオン</button><button type="button" data-p="moko" aria-pressed="false">もこもこ</button><button type="button" data-p="kasure" aria-pressed="false">かすれ</button><button type="button" data-p="erase" aria-pressed="false">消しゴム</button></div></div>
+    <div class="row"><h3>色（24色）</h3><div class="k-swg" id="colors"></div></div>
+    <div class="row"><h3>スタンプ</h3><div class="k-stp" id="stps" role="group" aria-label="スタンプ"></div></div>
+    <div class="k-ctl"><button type="button" class="main" id="replay">描いた順に再生</button><button type="button" id="undo">ひとつ戻す</button><button type="button" id="clear">線をすべて消す</button></div>
+    <p class="k-try-note">このページで組み直した、<wbr>落書きの小さな体験です。<wbr>ペンの見た目は<wbr>アプリと少しちがいます。<wbr>写真はアプリの見本の写真で、<wbr>描いたものはどこにも送られません。</p>
    </div>
   </div>
  </div>
 </section>
 
-<section id="plans">
- <div class="wrap">
-  <div class="head center rv">
-   <p class="label">無料と安心</p>
-   <h2 class="sec-title">無料・広告なし。<wbr>写真は<wbr>仲間の中だけ。</h2>
-   <p class="sec-lead">kairanは<wbr>すべて無料で、<wbr>広告も購入も<wbr>ありません。<wbr>写真・落書き・名前は<wbr>暗号化して置き、<wbr>作り手は鍵を<wbr>持っていないので、<wbr>ふだんは見られません。</p>
+<section id="omekashi" class="k-sec" style="padding-top:0">
+ <div class="k-wrap k-row">
+  <div class="k-media rv"><div class="k-phone"><img src="img/omekashi.jpg" alt="おめかしの画面。風景のタブで、眠る猫の写真に「夕焼け」の色がかかっている。下にそのまま・空・夕焼け・街・ごはんの色。" width="480" height="854" loading="lazy"></div><img class="st" src="img/st/flower.webp" alt="" style="left:2%;top:8%;rotate:-10deg"><img class="st" src="img/st/kira.webp" alt="" style="right:6%;bottom:12%;width:54px"></div>
+  <div class="rv" style="--d:.1s">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>omekashi</p>
+   <h2 class="k-h2">自撮りも風景も、<br><span class="mk">おめかし</span>。</h2>
+   <p class="k-lead">自撮りには、<wbr>リップ・チーク・<wbr>アイシャドウのメイクに、<wbr>カラコン、髪の色、<wbr>肌、顔の形まで。<wbr>動物になれる「なりきり」や、<wbr>まとめて整う「おまかせ」も。<wbr>風景の写真には、<wbr>夕焼けや街などの<wbr>色が使えます。</p>
+   <ul class="k-chips"><li>おまかせ</li><li>なりきり</li><li>自撮り</li><li>肌</li><li>メイク</li><li>カラー</li><li>顔の形</li><li>かくす</li><li class="on">風景</li></ul>
+   <p class="k-note">顔の処理は、<wbr>すべてスマホの中で行います。</p>
   </div>
-  <div class="plans">
-   <div class="plan rv">
-    <p class="tag">料金</p>
-    <p class="price">0円</p>
-    <p class="desc">広告なし・購入なし・会員登録なし</p>
-    <ul>
-     <li>写真をまわして、落書きを重ねる<small>線・スタンプ・文字、おめかし、絵しりとり</small></li>
-     <li>招待カード・リンク・QRで呼ぶ<small>グループは16人まで（おすすめは8人まで）</small></li>
-     <li>順番の通知<small>就寝時間に合わせて届く</small></li>
-     <li>反応・スマホへの保存・ウィジェット</li>
-    </ul>
-   </div>
-   <div class="plan is-pro rv" style="--d:.1s">
-    <p class="tag">安心のしくみ</p>
-    <p class="price" style="font-size:clamp(26px,3vw,34px)">いやなことは、<wbr>させない。</p>
-    <ul>
-     <li>アプリの「約束」<small>悪口やいじめ、性的な写真、写っている人が嫌がる写真はまわさない</small></li>
-     <li>通報とブロック<small>通報した写真1枚だけが作り手に届き、確かめる。ブロックは相手に知らせない</small></li>
-     <li>「自分が写ってるので消す」<small>アルバムで長押しすると、全員の画面から消える</small></li>
-     <li>広告やアクセス解析の道具なし<small>位置情報・連絡先・広告識別子も集めない</small></li>
-     <li>「自分のデータを全部消す」<small>設定から。元には戻せない</small></li>
-    </ul>
-   </div>
-  </div>
-  <p class="plan-note">未成年の方は、<wbr>保護者の方と一緒に<wbr>利用規約とプライバシーポリシーを<wbr>読んでから使ってください。<wbr>通信料などは利用する人の負担です。</p>
  </div>
 </section>
 
-<section id="download" class="download">
- <div class="wrap rv">
-  <img src="../../assets/kairan-icon.png" alt="" width="112" height="112">
-  <div class="drawrow will-draw" aria-hidden="true"><svg viewBox="0 0 200 50"><path class="dw a" pathLength="1" d="M186 20C150 38 70 40 22 30M22 30l12-9M22 30l11 9"/><path class="dw h" pathLength="1" d="M100 16c-6-5-13-1-11 5 2 5 11 10 11 10s9-5 11-10c2-6-5-10-11-5z"/></svg></div>
-  <h2><span class="nw">落書きして、</span><span class="nw">まわそう。</span></h2>
-  <p class="sub">kairan<br>写真の回覧板</p>
-  <a class="button" href="https://apps.apple.com/jp/app/kairan/id6832506499" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
-  <ul class="spec">
-   <li>無料・広告なし</li>
-   <li>アプリ内課金なし</li>
-   <li>iPhone</li>
-   <li>iOS 17以降</li>
-   <li>iCloudへのサインインが必要</li>
-   <li>v1.0</li>
-  </ul>
-  <div class="related">
-   <a href="https://ottub.github.io/kairan/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a>
-   <a href="https://ottub.github.io/kairan/terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
-   <a href="https://ottub.github.io/kairan/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
-   <a href="../../#works">ほかのアプリ</a>
+<section id="shiri" class="k-sec" style="padding-top:0">
+ <div class="k-wrap k-row flip">
+  <div class="k-media rv" style="display:block">
+   <div class="k-shiri" id="shiri">
+    <figure><div class="pp"><img src="img/e-ringo.jpg" alt="1人目の絵：りんご" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#efe2c9"><img src="img/st/star.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden>りん<em>ご</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-gorira.jpg" alt="2人目の絵：ごりらの顔" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#e3daea"><img src="img/st/moon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ご</em>り<em>ら</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-rappa.jpg" alt="3人目の絵：らっぱ" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#edd3ce"><img src="img/st/heart.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ら</em>っ<em>ぱ</em></span></figcaption></figure>
+    <figure><div class="pp"><img src="img/e-rousoku.jpg" alt="4人目の絵：火のついたろうそく" width="300" height="300" loading="lazy"></div><figcaption><i style="background:#d9e2e6"><img src="img/st/ribbon.webp" alt=""></i><span class="q">？？？</span><span class="w" hidden><em>ろ</em>うそく</span></figcaption></figure>
+    <span class="mark ok m1" aria-hidden="true">○</span><span class="mark ok m2" aria-hidden="true">○</span><span class="mark ng m3" aria-hidden="true">×</span>
+   </div>
+   <div class="k-shiri-ctl"><button type="button" class="button" id="shiri-go">答え合わせ</button></div>
+   <p class="k-shiri-msg" id="shiri-msg" aria-live="polite"></p>
+  </div>
+  <div class="rv" style="--d:.1s">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>e-shiritori</p>
+   <h2 class="k-h2">答え合わせで、<br><span class="mk b">大笑い</span>。</h2>
+   <p class="k-lead">絵や写真でつなぐ、<wbr>絵しりとり。<wbr>見られるのは、<wbr>すぐ前の人の絵だけ。<wbr>ことばは<wbr>答え合わせまで出ません。<wbr>4枚の絵は、<wbr>アプリの見本の絵しりとりです。</p>
+   <ul class="k-list">
+    <li><img src="img/st/memo.webp" alt="">白い紙に描くか、<wbr>撮った写真に落書きするか</li>
+    <li><img src="img/st/sorena.webp" alt="">答えは、ひらがな12字まで</li>
+    <li><img src="img/st/himekuri.webp" alt="">迷ったら「きょうのお題」から。<wbr>5の倍数の日は、<wbr>お題も絵しりとり</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="album" class="k-sec" style="padding-top:0">
+ <div class="k-wrap k-row">
+  <div class="k-media rv"><div class="k-phone"><img src="img/album.jpg" alt="アルバムの画面。猫・チューリップ・トースト・クリームソーダなど、落書きの重なった写真が日付つきで並ぶ。" width="480" height="854" loading="lazy"></div><img class="st" src="img/st/dater.webp" alt="" style="right:4%;top:6%;width:72px;rotate:10deg"><img class="st" src="img/st/tape1.webp" alt="" style="left:6%;bottom:16%;width:80px;rotate:-12deg"></div>
+  <div class="rv" style="--d:.1s">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>album &amp; widget</p>
+   <h2 class="k-h2">みんなで作った<br>1枚を、<span class="mk y">いつもそばに</span>。</h2>
+   <p class="k-lead">完成した写真は、<wbr>アルバムに並んでいきます。<wbr>ホーム画面や<wbr>ロック画面のウィジェットに飾れば、<wbr>スマホを開くたびに<wbr>眺められます。</p>
+  </div>
+ </div>
+</section>
+
+<section id="more" class="k-sec" style="padding-top:0">
+ <div class="k-wrap">
+  <div class="k-head c rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>and more</p>
+   <h2 class="k-h2">ほかにも、<span class="mk l">いろいろ</span>。</h2>
+  </div>
+  <div class="k-more">
+   <article class="k-card rv"><div class="ic"><img src="img/st/himekuri.webp" alt=""></div><h3>きょうのお題</h3><p>日付でかわる30のお題。<wbr>何を撮ろうか<wbr>迷ったときに。</p></article>
+   <article class="k-card rv" style="--d:.06s"><div class="ic"><img src="img/st/arrow.webp" alt=""></div><h3>つつく</h3><p>止まっている子に、<wbr>そっと合図。<wbr>1時間の番は15分、<wbr>3時間の番は30分たつと<wbr>送れます。</p></article>
+   <article class="k-card rv" style="--d:.12s"><div class="ic"><img src="img/st/moon.webp" alt=""></div><h3>就寝時間</h3><p>寝ているあいだは<wbr>番が始まらず、<wbr>起きる時間から<wbr>持ち時間がはじまります。<wbr>長さは10時間まで。</p></article>
+   <article class="k-card rv" style="--d:.18s"><div class="ic"><img src="img/st/tbubble.webp" alt=""></div><h3>描いた順に再生</h3><p>だれがどこを描いたかを、<wbr>完成したあとに<wbr>順番に見返せます。</p></article>
+   <article class="k-card rv"><div class="ic"><img src="img/st/kira.webp" alt=""></div><h3>ためし描き</h3><p>見本の写真で、<wbr>おめかしと落書きを<wbr>練習できます。<wbr>だれにも送られません。</p></article>
+   <article class="k-card rv" style="--d:.06s"><div class="ic"><img src="img/st/gstar.webp" alt=""></div><h3>ひとりで描こう</h3><p>ひとりで描いて、<wbr>保存するモード。<wbr>グループがなくても<wbr>遊べます。</p></article>
+   <article class="k-card rv" style="--d:.12s"><div class="ic"><img src="img/st/tape2.webp" alt=""></div><h3>切り抜きとフィルター</h3><p>写真の一部を<wbr>切り抜いて貼ったり、<wbr>色をかえたり。</p></article>
+   <article class="k-card rv" style="--d:.18s"><div class="ic"><img src="img/st/banner.webp" alt=""></div><h3>招待カード</h3><p>カード・QR・リンクで<wbr>いつものメンバーを。<wbr>招待は24時間使えます。</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="safe" class="k-sec" style="padding-top:0">
+ <div class="k-wrap">
+  <div class="k-head c rv">
+   <p class="k-kick"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5c.9 5.6 3.4 8.6 10.5 10.5-7.1 1.9-9.6 4.9-10.5 10.5C11.1 16.9 8.6 13.9 1.5 12 8.6 10.1 11.1 7.1 12 1.5z"/></svg>safe &amp; free</p>
+   <h2 class="k-h2">招待した友だちだけの、<br><span class="mk m">小さな場所</span>。</h2>
+   <p class="k-lead">無料で、<wbr>広告も課金もありません。<wbr>写真は、<wbr>招待した友だちのあいだだけで<wbr>まわります。</p>
+  </div>
+  <div class="k-safe">
+   <div class="k-media rv"><div class="k-phone"><img src="img/invite.jpg" alt="招待カードの画面。クリームソーダの写真に「you're invited」とグループ名、QRコード、招待の期限。" width="480" height="854" loading="lazy"></div></div>
+   <div class="k-safe-list">
+    <article class="k-card rv"><h3><img src="img/st/heart.webp" alt="">招待した友だちだけ</h3><p>グループは招待制。<wbr>おすすめは8人で、<wbr>16人まで入れます。</p></article>
+    <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/smile.webp" alt="">会員登録はいらない</h3><p>パスワードもいりません。<wbr>iPhone の iCloud を<wbr>そのまま使います。</p></article>
+    <article class="k-card rv"><h3><img src="img/st/ribbon.webp" alt="">写真は暗号化して送る</h3><p>写真と落書きは、<wbr>スマホの中で暗号化してから<wbr>送ります。<wbr>開く鍵は、<wbr>グループのみんなの<wbr>スマホの中だけ。</p></article>
+    <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/cloud.webp" alt="">完成から7日で消す</h3><p>完成から7日たった写真と落書きは、<wbr>その回を作った人が<wbr>グループを開いたときに、<wbr>iCloud から消します。</p></article>
+    <article class="k-card rv"><h3><img src="img/st/bubble.webp" alt="">通知に写真は出ない</h3><p>「写真が回ってきたよ」<wbr>のように、<wbr>通知には写真も<wbr>名前も出ません。</p></article>
+    <article class="k-card rv" style="--d:.06s"><h3><img src="img/st/star.webp" alt="">通報とブロック</h3><p>いやな写真や落書きは、<wbr>通報とブロックを。<wbr>通報した1枚だけは、<wbr>確かめるために<wbr>暗号化せずに届きます。</p></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="download" class="k-sec" style="padding-top:0">
+ <div class="k-wrap">
+  <div class="k-end rv">
+   <img class="st" src="img/st/heart.webp" alt="" style="left:7%;top:12%;rotate:-12deg">
+   <img class="st" src="img/st/love.webp" alt="" style="right:8%;top:16%;rotate:10deg">
+   <img class="st" src="img/st/kira.webp" alt="" style="left:12%;bottom:12%;width:56px">
+   <img class="st" src="img/st/crown.webp" alt="" style="right:12%;bottom:14%;width:60px;rotate:-8deg">
+   <img class="icon" src="../../assets/kairan-icon.png" alt="kairanのアプリアイコン" width="112" height="112">
+   <h2>落書きして、<br><span class="mk">まわそう</span>。</h2>
+   <p class="sub">kairan（カイラン）<wbr>写真の回覧板</p>
+   <a class="button" href="https://apps.apple.com/jp/app/kairan/id6832506499" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Storeで見る</a>
+   <ul class="k-spec"><li>無料・広告なし</li><li>アプリ内課金なし</li><li>iPhone</li><li>iOS 17.0以降</li><li>iCloudへのサインインが必要</li><li>v1.1</li></ul>
+   <div class="k-links"><a href="https://ottub.github.io/kairan/support.html" target="_blank" rel="noopener noreferrer">アプリのサポート</a><a href="https://ottub.github.io/kairan/terms.html" target="_blank" rel="noopener noreferrer">利用規約</a><a href="https://ottub.github.io/kairan/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a><a href="../../#works">ほかのアプリ</a></div>
   </div>
  </div>
 </section>
@@ -402,107 +626,115 @@
    <a href="../../sugoku-print/">学習プリント</a>
   </nav>
   <small>© 2026 i want</small>
-  <p class="note">画面は<wbr>アプリの掲載用画像から<wbr>切り出したものです。<wbr>写真の人物は<wbr>見本の写真です。<wbr>アップデートで<wbr>表示が<wbr>変わることがあります。Apple、App Store、iPhone、iCloud は Apple Inc. の商標です。</p>
+  <p class="note">画面は実際のアプリのものです。<wbr>写真は、<wbr>アプリの見本の写真（生成AIで作った写真）です。<wbr>アップデートで<wbr>表示が<wbr>変わることがあります。<wbr>このページの字は、<wbr>アプリと同じ Kiwi Maru・Zen Maru Gothic・Caveat などで、<wbr>SIL Open Font License で配られているものです（<a href="fonts/OFL.txt">許諾の文</a>）。<wbr>Apple、App Store、iPhone、iCloud は Apple Inc. の商標です。</p>
  </div>
 </footer>
 <script>
 {
- const root=document.documentElement;root.classList.add('js');
- const still=matchMedia('(prefers-reduced-motion: reduce)');
- // 入手の帯が見えたら、矢印とハートを描く（⑤）
- if('IntersectionObserver' in window){const md=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('is-seen');md.unobserve(en.target)}},{threshold:.8});document.querySelectorAll('.will-draw').forEach(el=>md.observe(el))}
- else document.querySelectorAll('.will-draw').forEach(el=>el.classList.add('is-seen'));
- // 試してみる：4人分の番で紙に描いて重ね、最後に重ねた順に見返す
- const kv=document.getElementById('kv'),tc=document.getElementById('kcanvas');
- if(kv&&tc&&tc.getContext){
-  const ctx=tc.getContext('2d'),W=400,H=480,dpr=Math.min(2,window.devicePixelRatio||1);
-  tc.width=W*dpr;tc.height=H*dpr;ctx.scale(dpr,dpr);
-  const turns=[...kv.querySelectorAll('.kv-turn')],N=turns.length;
-  const COLORS=['#9e4a66','#4a3a36','#6e5aa0','#3f7a64'];
-  const SPOTS=[[92,92],[304,118],[206,250],[106,372],[300,382],[208,74],[70,240],[334,256],[196,408],[150,170]];
-  const $=q=>kv.querySelector(q);
-  const st=$('.kv-status'),hint=kv.querySelector('.kv-hint'),next=$('.kv-next'),undo=$('.kv-undo'),play=$('.kv-play-area'),end=$('.kv-end');
-  let turn=0,items=[],cur=null,done=false,playing=false,spot=0,raf=0;
-  const shapes={
-   heart:c=>{c.moveTo(0,12);c.bezierCurveTo(-22,-2,-14,-24,0,-11);c.bezierCurveTo(14,-24,22,-2,0,12)},
-   star:c=>{for(let k=0;k<10;k++){const r=k%2?8:19,a=-Math.PI/2+k*Math.PI/5;c[k?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}c.closePath()},
-   crown:c=>{c.moveTo(-18,10);c.lineTo(-18,-8);c.lineTo(-8,1);c.lineTo(0,-13);c.lineTo(8,1);c.lineTo(18,-8);c.lineTo(18,10);c.closePath()}
-  };
-  const paper=()=>{ctx.clearRect(0,0,W,H);ctx.fillStyle='#fffdfa';ctx.fillRect(0,0,W,H)};
-  const drawItem=(it,upto)=>{
-   if(it.stamp){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.r);ctx.scale(it.s,it.s);ctx.lineWidth=3/it.s;ctx.lineJoin='round';ctx.strokeStyle=it.c;ctx.fillStyle=it.c+'2e';ctx.beginPath();shapes[it.stamp](ctx);ctx.fill();ctx.stroke();ctx.restore();return}
-   const p=it.p,n=upto==null?p.length:Math.min(upto,p.length);if(!n)return;
-   ctx.strokeStyle=it.c;ctx.lineWidth=it.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
-   if(n===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<n;k++)ctx.lineTo(p[k][0],p[k][1]);ctx.stroke();
-  };
-  const redraw=()=>{paper();items.forEach(it=>drawItem(it))};
-  const mark=k=>turns.forEach((t,j)=>{t.classList.toggle('is-now',k===j);t.classList.toggle('is-done',done?k<0||j<k:j<k)});
-  const ui=()=>{
-   mark(done?-1:turn);
-   if(done){st.textContent='4人分が重なって、完成！'}
-   else st.textContent='いまは'+(turn+1)+'人めの番です。';
-   next.textContent=turn<N-1?'次の人へ':'完成させる';
-   undo.disabled=!items.some(it=>it.t===turn);
-   hint.hidden=items.length>0;play.hidden=done;end.hidden=!done;
-  };
-  const pos=e=>{const r=tc.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-  tc.addEventListener('pointerdown',e=>{if(done||playing)return;e.preventDefault();tc.setPointerCapture(e.pointerId);cur={t:turn,c:COLORS[turn],w:5,p:[pos(e)]};items.push(cur);drawItem(cur);ui()});
-  tc.addEventListener('pointermove',e=>{if(!cur)return;const q=pos(e),l=cur.p[cur.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])<1.5)return;cur.p.push(q);
-   ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()});
-  const lift=()=>{cur=null};tc.addEventListener('pointerup',lift);tc.addEventListener('pointercancel',lift);
-  kv.querySelectorAll('[data-stamp]').forEach(b=>b.addEventListener('click',()=>{
-   if(done||playing)return;const s=SPOTS[spot++%SPOTS.length];
-   const it={t:turn,c:COLORS[turn],stamp:b.dataset.stamp,x:s[0]+(turn*9%20)-10,y:s[1]+(turn*13%20)-10,r:((spot*37)%30-15)*Math.PI/180,s:1.1+(spot%3)*.25};
-   items.push(it);drawItem(it);ui();
-  }));
-  undo.addEventListener('click',()=>{for(let k=items.length-1;k>=0;k--)if(items[k].t===turn){items.splice(k,1);break}redraw();ui()});
-  next.addEventListener('click',()=>{if(playing)return;if(turn<N-1){turn++;ui();return}done=true;ui();$('.kv-play').focus()});
-  // 重ねた順に見る：線を番の順に、少しずつ描き直す（動きを減らす設定なら、すぐに全部出す）
-  $('.kv-play').addEventListener('click',()=>{
-   cancelAnimationFrame(raf);
-   if(still.matches||!items.length){redraw();return}
-   playing=true;paper();let i=0,k=0;
-   const step=()=>{
-    for(let n=0;n<5&&i<items.length;n++){const it=items[i];mark(it.t);
-     if(it.stamp){drawItem(it);i++;k=0;break}
-     k++;drawItem(it,k);if(k>=it.p.length){i++;k=0}}
-    if(i<items.length)raf=requestAnimationFrame(step);else{playing=false;mark(-1)}
-   };
-   raf=requestAnimationFrame(step);
+ document.documentElement.classList.add('js');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=t=>{t.classList.add(t.classList.contains('mk')?'on':'in');if(t.classList.contains('k-logo')){t.classList.add('drawn');t.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset='0');setTimeout(()=>t.querySelectorAll('path').forEach(p=>{p.style.strokeDasharray='';p.style.strokeDashoffset=''}),2800)}};
+ // ロゴは線の長さを測って、なぞるように描く（動きを減らす設定では、はじめから描いたまま）
+ const logo=document.querySelector('.k-logo');
+ if(logo&&!reduce){logo.querySelectorAll('path:not(.fill)').forEach(p=>{const L=Math.ceil(p.getTotalLength())+1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});logo.getBoundingClientRect();logo.classList.add('ready')}
+ // 出てくる動き・蛍光ペンの線・ロゴを描く
+ const targets=[...document.querySelectorAll('.rv,.mk,.k-logo')];
+ if(!reduce&&'IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);obs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});targets.forEach(el=>obs.observe(el))}else targets.forEach(show);
+
+ // スタンプの板と、文字入れの14書体
+ const sheet=document.getElementById('sheet');
+ ['heart','sparkle','star','moon','ribbon','cloud','crown','flower','note','smile','bubble','lips','himekuri','dater','banner','tbubble','sorena','tape1','tape2','memo','gheart','gheart2','lace','kira','tama','awa','zuttomo','love','chou','arrow','wing','gstar','hane','halo','akuma','guru','shizuku','eye'].forEach(n=>{const i=new Image();i.src='img/st/'+n+'.webp';i.alt='';i.loading='lazy';i.width=120;i.height=120;sheet.append(i)});
+ const fonts=[['Kiwi Maru','KiwiMaru'],['Kaisei Decol','f02'],['Zen Antique Soft','f03'],['Hachi Maru Pop','f04'],['Yusei Magic','f05'],['Mochiy Pop One','f06'],['DotGothic16','f07'],['Rampart One','f08'],['Klee One','f09'],['Yomogi','f10'],['Zen Kurenaido','f11'],['Reggae One','f12'],['Stick','f13'],['Dela Gothic One','f14']];
+ const fg=document.getElementById('fontgrid');
+ fonts.forEach(([n,f])=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent='かわいすぎ';b.style.fontFamily=f;s.textContent=n;d.append(b,s);fg.append(d)});
+
+ // 落書きの前と後：つまみ（見えない range）で境目を動かす。はじめて見えたとき、1回だけ左右にゆれて動かせることを見せる
+ const bb=document.getElementById('ba-box');
+ if(bb){
+  const r=bb.querySelector('input');let touched=false;const set=v=>bb.style.setProperty('--p',v+'%');
+  r.addEventListener('input',()=>{touched=true;set(r.value)});
+  if(!reduce&&'IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();const t0=performance.now();const f=t=>{if(touched)return;const k=Math.min(1,(t-t0)/1800);const v=50+Math.sin(k*Math.PI*2)*28*(1-k);set(v);if(k<1)requestAnimationFrame(f);else r.value=50};requestAnimationFrame(f)}},{threshold:.6});o.observe(bb)}
+ }
+
+ // ペンの描き方（試してみると、ペンの見本で使う）。点は 0〜1 の割合で持ち、描く面の幅に合わせて太さを変える
+ const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const path=(ctx,p)=>{ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length<3){p.forEach(q=>ctx.lineTo(q[0]+.01,q[1]))}else{for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my)}ctx.lineTo(p[p.length-1][0],p[p.length-1][1])}};
+ const stroke=(ctx,op,W,H,n,kw)=>{
+  const k=kw||W/300,p=op.pts.slice(0,n??op.pts.length).map(q=>[q[0]*W,q[1]*H]);if(!p.length)return;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  if(op.pen==='erase'){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=20*k;path(ctx,p);ctx.stroke()}
+  else if(op.pen==='pen'){ctx.strokeStyle=op.c;ctx.lineWidth=4.2*k;path(ctx,p);ctx.stroke()}
+  else if(op.pen==='marker'){ctx.globalAlpha=.5;ctx.strokeStyle=op.c;ctx.lineWidth=15*k;ctx.lineCap='square';path(ctx,p);ctx.stroke()}
+  else if(op.pen==='neon'){ctx.shadowColor=op.c;ctx.shadowBlur=12*k;ctx.strokeStyle=op.c;ctx.lineWidth=7*k;path(ctx,p);ctx.stroke();ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#fffaf6';ctx.lineWidth=2.6*k;path(ctx,p);ctx.stroke()}
+  else if(op.pen==='moko'){ctx.shadowColor='#5a3e3459';ctx.shadowBlur=3*k;ctx.shadowOffsetY=2*k;ctx.strokeStyle='#fbf8f3';ctx.lineWidth=17*k;path(ctx,p);ctx.stroke();ctx.shadowColor='transparent';ctx.strokeStyle=op.c;ctx.lineWidth=11*k;path(ctx,p);ctx.stroke();ctx.strokeStyle='#ffffff8c';ctx.lineWidth=3.4*k;ctx.translate(-1.6*k,-1.6*k);path(ctx,p);ctx.stroke()}
+  else if(op.pen==='kasure'){const R=rnd(op.seed||7);ctx.fillStyle=op.c;for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i],d=Math.hypot(x1-x0,y1-y0),m=Math.max(1,Math.ceil(d/(1.6*k)));for(let j=0;j<m;j++){const t=j/m,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;for(let q=0;q<5;q++){ctx.globalAlpha=.35+R()*.5;const a=R()*Math.PI*2,rr=R()*5.5*k;ctx.fillRect(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1.4*k,1.4*k)}}}}
+  ctx.restore();
+ };
+ const fit=(cv,draw)=>{const go=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);draw(c,r.width,r.height)};if('ResizeObserver' in window)new ResizeObserver(go).observe(cv);else addEventListener('resize',go);go()};
+ // ペンの見本：なみの線
+ document.querySelectorAll('.k-penlist canvas').forEach(cv=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([.06+t*.88,.5+Math.sin(t*Math.PI*2.2)*.2])}
+  fit(cv,(c,W,H)=>{c.clearRect(0,0,W,H);stroke(c,{pen:cv.dataset.pen,c:cv.dataset.c,pts,seed:11},W,H,undefined,.8)})});
+
+ // 試してみる：ソーダの写真に描く・貼る・ひとつ戻す・消す・描いた順に再生
+ const box=document.getElementById('draw');
+ if(box){
+  const cv=box.querySelector('canvas'),hint=box.querySelector('.hint');
+  const COLORS=[['定番',[['白','#fbf8f3'],['黒','#1f1b1a'],['こげ茶','#4a3d38'],['くすみピンク','#d9a9a3'],['すみれ','#b9a7c9'],['くすみ青','#a9bfc9']]],
+   ['ミルキーパステル',[['ミルクピンク','#f6d6dc'],['ミルクイエロー','#f3e3c3'],['ミルクミント','#d8e8d2'],['ミルクブルー','#d3ddf0'],['ミルクラベンダー','#e4d5f0'],['ミルクピーチ','#f7dcc8']]],
+   ['韓国カフェ',[['からし','#cdbb8e'],['キャラメル','#b08968'],['モカ','#8c6f5e'],['セージ','#a7b29a'],['オートミール','#e7d8c9'],['ローズブラウン','#c98f84']]],
+   ['推し色ミュート',[['ローズ','#c2708a'],['むらさき','#8e7cb0'],['あお','#6f8fb5'],['みどり','#7fa88f'],['きいろ','#d6a35c'],['あか','#b5565a']]]];
+  const STAMPS=[['heart','ハート'],['crown','王冠'],['sparkle','きらきら'],['ribbon','リボン'],['star','星'],['flower','花'],['zuttomo','ずっ友'],['love','LOVE'],['chou','ちょう'],['halo','天使の輪']];
+  const imgs={};STAMPS.forEach(([n])=>{const i=new Image();i.src='img/st/'+n+'.webp';imgs[n]=i});
+  let pen='pen',col='#fbf8f3',stamp=null,ops=[],cur=null,playing=false,W=1,H=1,ctx=null;
+  const sw=document.getElementById('colors');
+  COLORS.forEach(([g,list])=>{const p=document.createElement('p');p.textContent=g;const d=document.createElement('div');d.className='k-sw';d.setAttribute('role','group');d.setAttribute('aria-label',g);
+   list.forEach(([n,c])=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.dataset.c=c;b.setAttribute('aria-label',n);b.title=n;b.setAttribute('aria-pressed',String(c===col));d.append(b)});sw.append(p,d)});
+  const sp=document.getElementById('stps');
+  STAMPS.forEach(([n,l])=>{const b=document.createElement('button');b.type='button';b.dataset.s=n;b.setAttribute('aria-label',l+'のスタンプ');b.setAttribute('aria-pressed','false');const i=document.createElement('img');i.src='img/st/'+n+'.webp';i.alt='';b.append(i);sp.append(b)});
+  const penBtns=[...document.querySelectorAll('#pens button')],colBtns=[...sw.querySelectorAll('button')],stBtns=[...sp.querySelectorAll('button')];
+  const mode=()=>{penBtns.forEach(b=>b.setAttribute('aria-pressed',String(!stamp&&b.dataset.p===pen)));stBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===stamp)));box.classList.toggle('stamp',!!stamp)};
+  penBtns.forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.p;stamp=null;mode()}));
+  colBtns.forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;colBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(pen==='erase')pen='pen';stamp=null;mode()}));
+  stBtns.forEach(b=>b.addEventListener('click',()=>{stamp=stamp===b.dataset.s?null:b.dataset.s;mode()}));
+  const drawStamp=(c,op,s=1)=>{const i=imgs[op.s];if(!i||!i.complete||!i.naturalWidth)return;const w=op.size*W*s,h=w*(i.naturalHeight/i.naturalWidth);c.save();c.translate(op.x*W,op.y*H);c.rotate(op.r);c.drawImage(i,-w/2,-h/2,w,h);c.restore()};
+  const paint=(list=ops)=>{if(!ctx)return;ctx.clearRect(0,0,W,H);list.forEach(op=>op.t==='s'?drawStamp(ctx,op):stroke(ctx,op,W,H))};
+  fit(cv,(c,w,h)=>{ctx=c;W=w;H=h;paint()});
+  Object.values(imgs).forEach(i=>i.addEventListener('load',()=>paint()));
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  const [bReplay,bUndo,bClear]=['replay','undo','clear'].map(id=>document.getElementById(id));
+  const sync=()=>{[bReplay,bUndo,bClear].forEach(b=>b.disabled=playing||!ops.length);hint.style.opacity=ops.length?0:1};
+  cv.addEventListener('pointerdown',e=>{if(playing||e.button>0)return;e.preventDefault();const [x,y]=pos(e);
+   if(stamp){ops.push({t:'s',s:stamp,x,y,size:.24,r:(Math.random()-.5)*.5});paint();sync();return}
+   cv.setPointerCapture(e.pointerId);cur={t:'p',pen,c:col,pts:[[x,y]],seed:1+Math.floor(Math.random()*9999)};ops.push(cur);paint();sync()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const q=pos(e),l=cur.pts[cur.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.004){cur.pts.push(q);paint()}});
+  const end=()=>{cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  bUndo.addEventListener('click',()=>{ops.pop();paint();sync()});
+  bClear.addEventListener('click',()=>{ops=[];paint();sync()});
+  // 描いた順に再生：線は描いた点の順に伸び、スタンプはぽんと出る。動きを減らす設定では1つずつ置くだけ
+  bReplay.addEventListener('click',()=>{if(playing||!ops.length)return;playing=true;sync();bReplay.textContent='再生中…';
+   const all=ops.slice(),done=[];let i=0,t0=0;
+   const step=t=>{if(i>=all.length){playing=false;bReplay.textContent='描いた順に再生';paint();sync();return}
+    const op=all[i];if(!t0)t0=t;const dur=reduce?160:(op.t==='s'?320:Math.min(1100,Math.max(280,op.pts.length*14)));const k=reduce?1:Math.min(1,(t-t0)/dur);
+    paint(done);if(op.t==='s'){const s=k<.7?k/.7*1.15:1.15-(k-.7)/.3*.15;drawStamp(ctx,op,reduce?1:Math.max(.01,s))}else stroke(ctx,op,W,H,Math.max(1,Math.ceil(op.pts.length*k)));
+    if(t-t0>=dur){done.push(op);i++;t0=0}requestAnimationFrame(step)};
+   paint([]);requestAnimationFrame(step)});
+  mode();sync();
+ }
+
+ // 絵しりとりの答え合わせ：ことばを1枚ずつめくり、つながりに ○ と × を付ける
+ const sh=document.getElementById('shiri'),go=document.getElementById('shiri-go'),msg=document.getElementById('shiri-msg');
+ if(sh){
+  const caps=[...sh.querySelectorAll('figcaption')],marks=[...sh.querySelectorAll('.mark')];let shown=false,timers=[];
+  const reset=()=>{timers.forEach(clearTimeout);timers=[];caps.forEach(f=>{f.querySelector('.q').hidden=false;const w=f.querySelector('.w');w.hidden=true;w.classList.remove('on')});marks.forEach(m=>m.classList.remove('on'));msg.textContent=''};
+  go.addEventListener('click',()=>{
+   if(shown){reset();shown=false;go.textContent='答え合わせ';return}
+   shown=true;go.textContent='もう一度';const gap=reduce?0:650;
+   caps.forEach((f,k)=>timers.push(setTimeout(()=>{f.querySelector('.q').hidden=true;const w=f.querySelector('.w');w.hidden=false;requestAnimationFrame(()=>w.classList.add('on'));if(k>0)marks[k-1].classList.add('on');if(k===caps.length-1)msg.textContent='「らっぱ」の次は「ぱ」なのに「ろうそく」。ここでずれた！'},gap*k)));
   });
-  $('.kv-again').addEventListener('click',()=>{cancelAnimationFrame(raf);playing=false;items=[];turn=0;spot=0;done=false;redraw();ui();next.focus()});
-  redraw();ui();
  }
- // 流れる帯：ことばを押すと帯が止まり、その説明を出す
- const mq=document.querySelector('.marquee');
- if(mq){
-  const pop=mq.querySelector('.mq-pop');let cur=null;
-  // 吹き出しは画面に固定し、帯の下・押した語の真下に置く（スクロールや幅の変化でも追う）
-  const place=()=>{if(!cur)return;const r=cur.getBoundingClientRect(),mr=mq.getBoundingClientRect(),half=pop.offsetWidth/2,cx=r.left+r.width/2,x=Math.min(Math.max(cx,half+16),innerWidth-half-16);
-   pop.style.left=x+'px';pop.style.top=(mr.bottom+10)+'px';pop.style.setProperty('--ax',(cx-x+half)+'px')};
-  const back=b=>{if(b&&!b.closest('[aria-hidden]'))b.focus({preventScroll:true})};
-  const close=()=>{pop.hidden=true;mq.classList.remove('paused');if(cur)cur.classList.remove('on');cur=null};
-  mq.querySelectorAll('.marquee-track button').forEach(b=>b.addEventListener('click',e=>{
-   e.stopPropagation();if(cur===b){close();return}if(cur)cur.classList.remove('on');cur=b;b.classList.add('on');mq.classList.add('paused');
-   pop.querySelector('.mq-w').textContent=b.querySelector('b').textContent;
-   pop.querySelector('.mq-m').textContent=b.dataset.m;pop.hidden=false;
-   place();pop.querySelector('.mq-x').focus({preventScroll:true});
-  }));
-  pop.querySelector('.mq-x').addEventListener('click',()=>{const b=cur;close();back(b)});
-  addEventListener('resize',place);addEventListener('scroll',place,{passive:true});
-  mq.addEventListener('focusin',e=>{const b=e.target.closest('.marquee-track button');if(b&&b.matches(':focus-visible')){mq.classList.add('kbd');b.scrollIntoView({block:'nearest',inline:'center'})}});
-  mq.addEventListener('focusout',e=>{if(!mq.contains(e.relatedTarget))mq.classList.remove('kbd')});
-  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();back(b)}});
- }
- const els=[...document.querySelectorAll('.rv')];
- if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(el=>io.observe(el));
- }else els.forEach(el=>el.classList.add('in'));
- // いま読んでいる節だけをヘッダーで示す（画面の4割の高さを過ぎた最後の節。どれも過ぎていなければ示さない）
+
+ // いま読んでいる節だけをヘッダーで示す
  const links=[...document.querySelectorAll('.header nav a')];
- // 試してみるの節は「機能」の続きとして扱う（data-secs）
  const areas=links.map(a=>[a,[...document.querySelectorAll(a.dataset.secs||a.hash)]]);
  const spy=()=>{const y=innerHeight*.4;let cur=null;areas.forEach(([a,ts])=>{if(ts.some(t=>{const r=t.getBoundingClientRect();return r.top<=y&&r.bottom>y}))cur=a});links.forEach(a=>a.classList.toggle('is-here',a===cur))};
  const hd=document.querySelector('.header');
