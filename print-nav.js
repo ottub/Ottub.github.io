@@ -5,7 +5,8 @@
 (function () {
   var LEVELS = [
     { key: "jhs", name: "中学", subjects: [
-      { dir: "jhs-math-print", name: "数学" }
+      { dir: "jhs-math-print", name: "数学" },
+      { dir: "jhs-sci-print", name: "理科" }
     ] },
     { key: "high", name: "高校", subjects: [
       { dir: "sugoku-print", name: "数学" },
