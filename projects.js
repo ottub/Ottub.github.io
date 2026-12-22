@@ -1,13 +1,19 @@
 // projects.js を変えたら python3 tools/build_apps_json.py を流す。
 window.IWANT_PROJECTS = [
   {
+    "id": "sugoku",
+    "shelf": 1,
+    "short": "数極",
+    "ch": "数",
+    "tone": "black",
+    "accent": "#1b3fbf",
     "name": "数極",
     "en": "SUGOKU",
     "category": "MATHEMATICS / LEARNING",
     "label": "01 / MATHEMATICS",
-    "copy": "高校数学を、単元ごとの演習と「極位戦」で。\n解いた分だけ、力になる。",
+    "copy": "高校数学を、115講の講義と単元演習、共通テスト対策で。\n分数もルートも、教科書どおりの形で答えを入れます。",
     "note": "iPhone・iPad / iOS 26.0以降",
-    "headline": "解く。競う。\n数学が、面白くなる。",
+    "headline": "解く。競う。\n数学を、極める。",
     "icon": "assets/sugoku-icon.png",
     "screen": "assets/sugoku-screen.png",
     "adImage": "assets/sugoku-ad.jpg",
@@ -20,7 +26,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "範囲に合わせて",
-        "数学I・A・II・B・C・IIIの幅広い単元と、共通テスト形式の単元別教材（全15分野）を演習。"
+        "数学I・A・II・B・C・IIIの単元演習に加え、共通テスト15分野の冊子と通し模試を解けます。"
       ],
       [
         "難しさを選んで",
@@ -41,14 +47,24 @@ window.IWANT_PROJECTS = [
     "field": "高校数学",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "高校数学を、単元ごとの演習と「極位戦」で。",
+    "appHeadline": "解く。競う。\n数学が、面白くなる。",
+    "print": "sugoku-print",
+    "privacy": "https://ottub.github.io/sugoku/privacy-policy.html"
   },
   {
+    "id": "physics",
+    "shelf": 2,
+    "short": "物理",
+    "ch": "物",
+    "tone": "white",
+    "accent": "#d3221a",
     "name": "物理マスター",
     "en": "PHYSICS MASTER",
     "category": "SCIENCE / LEARNING",
     "label": "02 / PHYSICS",
-    "copy": "高校物理を、図解・アニメーション・実験で。\n公式の意味から、問題演習まで。",
+    "copy": "物理基礎と物理を、講義・アニメーション・実験で。\n公式の意味を確かめてから、問題演習と模試へ進めます。",
     "note": "iPhone・iPad / iOS 18.0以降",
     "headline": "公式の向こうで、\n何が起きている？",
     "icon": "assets/physics-icon.png",
@@ -63,7 +79,7 @@ window.IWANT_PROJECTS = [
       ],
       [
         "動かして納得",
-        "83本のアニメーションと89本のバーチャル実験室。"
+        "83本のアニメーションは値を変えて、89本のバーチャル実験室は手順に沿って試せます。"
       ],
       [
         "電波がなくても",
@@ -80,15 +96,24 @@ window.IWANT_PROJECTS = [
     "field": "高校物理",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "高校物理を、図解・アニメーション・実験で。",
+    "print": "phys-print",
+    "privacy": "https://ottub.github.io/physics/privacy.html"
   },
   {
+    "id": "chemistry",
+    "shelf": 3,
+    "short": "化学",
+    "ch": "化",
+    "tone": "black",
+    "accent": "#0072bc",
     "name": "化学マスター",
     "category": "SCIENCE / LEARNING",
     "label": "03 / CHEMISTRY",
-    "copy": "高校化学の9章48分野を、ひとつのアプリで。\n講義・模試・復習・学習記録まで。",
+    "copy": "化学基礎から高分子まで9章48分野を、講義と3D・体験ラボで。\n毎日の演習から共通テスト模試、間違えた問題の復習まで進めます。",
     "note": "iPhone・iPad / iOS 18.0以降",
-    "headline": "化学基礎から、\n高分子まで。",
+    "headline": "化学を、\n見て、解く。",
     "icon": "assets/chemistry-icon.png",
     "screen": "assets/chemistry-screen.png",
     "adImage": "assets/chemistry-ad.jpg",
@@ -105,11 +130,11 @@ window.IWANT_PROJECTS = [
       ],
       [
         "続ける仕組み",
-        "「きょうの1セット」と、共通テスト推定点・習得マップ。"
+        "「きょうの1セット」を毎日解き、共通テスト推定点と習得マップで進み具合を確かめられます。"
       ],
       [
         "さらに深く",
-        "買い切りのProで、旧帝大対策コースと分子スタジオ。"
+        "買い切りのProで、旧帝大対策コースと、原子から分子を組み立てる分子スタジオを使えます。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E5%8C%96%E5%AD%A6%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6788745347",
@@ -122,13 +147,23 @@ window.IWANT_PROJECTS = [
     "field": "高校化学",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "高校化学の9章48分野を、ひとつのアプリで。",
+    "appHeadline": "化学基礎から、\n高分子まで。",
+    "print": "chem-print",
+    "privacy": "https://ottub.github.io/chemistry/privacy.html"
   },
   {
+    "id": "biology",
+    "shelf": 4,
+    "short": "生物",
+    "ch": "生",
+    "tone": "black",
+    "accent": "#0e7d3f",
     "name": "生物マスター",
     "category": "SCIENCE / LEARNING",
     "label": "04 / BIOLOGY",
-    "copy": "生物基礎と生物を、問題集・講義・3D・バーチャル実験で。\n解いて、見て、試して、わかる。",
+    "copy": "生物基礎と生物を、問題集・講義・3D・バーチャル実験で。\n定期テスト対策から、グラフや資料を読む共通テスト対策まで進めます。",
     "note": "iPhone・iPad / iOS 18.0以降",
     "headline": "図で読み、\n実験で確かめる。",
     "icon": "assets/biology-icon.png",
@@ -139,15 +174,15 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "図で理解する",
-        "図版179種類、3Dが10本、アニメーション45本。"
+        "図版179種類とアニメーション45本に加え、10本の3Dを指で回して見られます。"
       ],
       [
         "生物基礎と生物",
-        "全2,554問。生物基礎と生物を切り替えて演習できます。"
+        "全2,554問。定期テスト対策と共通テスト対策を、科目を切り替えて演習できます。"
       ],
       [
         "実験室で試す",
-        "14本のバーチャル実験室で、手を動かして試せます。"
+        "14本のバーチャル実験室を目的から考察まで順に進め、気づいたことも書き残せます。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E7%94%9F%E7%89%A9%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6796595184",
@@ -160,13 +195,21 @@ window.IWANT_PROJECTS = [
     "field": "高校生物",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "print": "bio-print",
+    "privacy": "https://ottub.github.io/biology/privacy.html"
   },
   {
+    "id": "kobunzo",
+    "shelf": 8,
+    "short": "古文蔵",
+    "ch": "古",
+    "tone": "white",
+    "accent": "#75461a",
     "name": "古文蔵",
     "category": "LANGUAGE / LEARNING",
     "label": "05 / CLASSICS",
-    "copy": "古文9作品を、読んで、声に出して、解いて。\n言語文化・古典探究の学習に。",
+    "copy": "古文9作品の本文を縦書きで読み、朗読を聞いて、問題で確かめられます。\n言語文化・古典探究の学習に使えます。",
     "note": "iPhone・iPad / iOS 16.4以降",
     "headline": "古文を、\n縦書きで読む。",
     "icon": "assets/kobunzo-icon.png",
@@ -176,16 +219,16 @@ window.IWANT_PROJECTS = [
     "screenNote": "アプリの掲載用画像 / 本文を見ながら解く問題",
     "features": [
       [
-        "本文を読む",
-        "9作品の本文を、縦書きで読んで音読できます。"
+        "本文と朗読",
+        "9作品の本文を縦書きで読めます。8作品26章は朗読つきで、読んでいる句に色がつきます。"
       ],
       [
         "問題で確かめる",
-        "定期テスト対策11教材と共通テスト対策2教材、計104問。"
+        "定期テスト対策11教材と共通テスト対策2教材、計104問を解けます。"
       ],
       [
         "文法を押さえる",
-        "古典文法の講義12回と確認問題72問。"
+        "活用の基礎から助動詞の見分け方まで、講義12回と確認問題72問で学べます。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E5%8F%A4%E6%96%87%E8%94%B5/id6811652501",
@@ -198,16 +241,25 @@ window.IWANT_PROJECTS = [
     "field": "高校国語",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "古文9作品を、読んで、声に出して、解いて。",
+    "print": "kobun-print",
+    "privacy": "https://ottub.github.io/kobun-zo-site/privacy.html"
   },
   {
+    "id": "english",
+    "shelf": 6,
+    "short": "英語",
+    "ch": "英",
+    "tone": "white",
+    "accent": "#c74a00",
     "name": "英語マスター",
     "en": "ENGLISH MASTER",
     "category": "LANGUAGE / LEARNING",
     "label": "06 / LANGUAGE",
-    "copy": "英単語・イディオム・文法から、共通テストのリーディング・リスニングまで。\n覚えた語は、翌日以降の復習でも確かめられます。",
+    "copy": "英単語・イディオム・文法から、共通テストのリーディング・リスニングまで。\n答えを見た語は、翌日以降の復習でもう一度確かめられます。",
     "note": "iPhone・iPad / iOS 18.0以降",
-    "headline": "英語の基礎から、\n共通テストへ。",
+    "headline": "単語から、\n本番まで。",
     "icon": "assets/english-icon.png",
     "screen": "assets/english-screen.png",
     "adImage": "assets/english-ad.jpg",
@@ -216,15 +268,15 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "単語を覚える",
-        "CEFR-J A1〜B2の5,047語と、イディオム390件。"
+        "CEFR-J A1〜B2の5,047語とイディオム390件を、めくって確かめられます。"
       ],
       [
         "文法を学ぶ",
-        "26単元の講義と確認問題78問。"
+        "英文を読むための文法を26単元の講義で順に学び、確認問題78問で確かめられます。"
       ],
       [
         "模試で解く",
-        "リーディング56題・リスニング30題の演習と、各7回の通し模試。"
+        "リーディング56題・リスニング30題の演習と、各7回の通し模試を解けます。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E8%8B%B1%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6816360716",
@@ -237,16 +289,25 @@ window.IWANT_PROJECTS = [
     "field": "英語学習",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appHeadline": "英語の基礎から、\n共通テストへ。",
+    "print": "eng-print",
+    "privacy": "https://ottub.github.io/englishmaster/privacy.html"
   },
   {
+    "id": "junior",
+    "shelf": 9,
+    "short": "数極中学",
+    "ch": "中",
+    "tone": "black",
+    "accent": "#007f73",
     "name": "数極 中学",
     "en": "SUGOKU JUNIOR",
     "category": "MATHEMATICS / LEARNING",
     "label": "07 / MATHEMATICS",
-    "copy": "中学1〜3年の数学を、単元と難易度を選んで練習。\n解いた問題を振り返り、学習の進み具合を確かめられます。",
+    "copy": "中学1〜3年の数学を、単元と3段階の難しさを選んで練習できます。\n都道府県ごとの高校入試の傾向と対策も見られます。",
     "note": "iPhone・iPad / iOS 17.0以降",
-    "headline": "中学数学を、\n自分のペースで。",
+    "headline": "今日の練習を、\n単元から。",
     "icon": "assets/junior-icon.png",
     "screen": "assets/junior-screen.png",
     "adImage": "assets/junior-ad.jpg",
@@ -276,16 +337,26 @@ window.IWANT_PROJECTS = [
     "field": "中学数学",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "中学1〜3年の数学を、単元と難易度を選んで練習。",
+    "appHeadline": "中学数学を、\n自分のペースで。",
+    "print": "jhs-math-print",
+    "privacy": "https://ottub.github.io/sugoku-junior/privacy-policy.html"
   },
   {
+    "id": "informatics",
+    "shelf": 5,
+    "short": "情報",
+    "ch": "情",
+    "tone": "gray",
+    "accent": "#5a3fc0",
     "name": "情報マスター",
     "en": "INFORMATION MASTER",
     "category": "INFORMATICS / LEARNING",
     "label": "08 / INFORMATICS",
-    "copy": "情報Ⅰの講義・単元演習・大問型セットから、60分の共通テスト模試まで。\nプログラムとデータ分析も、手を動かして確かめられます。",
+    "copy": "情報Ⅰの講義・単元演習・大問型セットから、60分の共通テスト模試まで。\nプログラムは1行ずつ、データ分析はグラフを動かして確かめられます。",
     "note": "iPhone・iPad / iOS 18.0以降",
-    "headline": "情報Ⅰを、\n講義から模試まで。",
+    "headline": "情報Ⅰを、\n手を動かして。",
     "icon": "assets/informatics-icon.png",
     "screen": "assets/informatics-screen.png",
     "adImage": "assets/informatics-ad.jpg",
@@ -298,7 +369,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "講義と要点確認",
-        "情報Ⅰの四つの領域・20単元を学べます。"
+        "情報Ⅰの4つの領域・20単元を学べます。"
       ],
       [
         "プログラムを実行",
@@ -319,13 +390,22 @@ window.IWANT_PROJECTS = [
     "field": "情報Ⅰ",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appHeadline": "情報Ⅰを、\n講義から模試まで。",
+    "print": "joho-print",
+    "privacy": "https://ottub.github.io/informatics/privacy.html"
   },
   {
+    "id": "kateki",
+    "shelf": 10,
+    "short": "カテキ",
+    "ch": "教",
+    "tone": "gray",
+    "accent": "#1f6fd6",
     "name": "カテキ",
     "category": "TUTORING / MANAGEMENT",
     "label": "09 / TUTORING",
-    "copy": "家庭教師のための指導管理アプリ。\n生徒・指導日・成績・月謝を、まとめて管理。",
+    "copy": "家庭教師のための指導管理アプリです。\n生徒・指導日・成績・月謝をまとめて管理し、書いた記録は生徒と保護者のアプリに届きます。",
     "note": "iPhone / iOS 17.0以降",
     "headline": "指導の予定も、\n月謝の計算も。",
     "icon": "assets/kateki-icon.png",
@@ -336,11 +416,11 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "予定と計算",
-        "指導日カレンダー、給料の自動計算、確定申告用の集計。"
+        "指導日カレンダー、受け取る金額の自動計算、確定申告用の集計が使えます。"
       ],
       [
         "生徒・保護者と",
-        "QRコードで、生徒や保護者とつながれます。"
+        "生徒と保護者は無料です。QRコードを読み取ってつながれます。"
       ],
       [
         "指導を見える形に",
@@ -357,15 +437,23 @@ window.IWANT_PROJECTS = [
     "field": "指導管理",
     "devText": "",
     "devNote": "",
-    "group": "teach"
+    "group": "teach",
+    "appCopy": "家庭教師のための指導管理アプリ。",
+    "privacy": "https://ottub.github.io/kateki-site/privacy.html"
   },
   {
+    "id": "kokugo",
+    "shelf": 7,
+    "short": "国語",
+    "ch": "国",
+    "tone": "black",
+    "accent": "#b3123f",
     "name": "国語マスター",
     "category": "LANGUAGE / LEARNING",
     "label": "10 / JAPANESE",
-    "copy": "共通テストの国語を、本番と同じ紙面の冊子で解く。\n入試頻出現代語の単語帳と、常用漢字表も。",
+    "copy": "共通テストの国語を、本番と同じ紙面の冊子で解けます。\n入試頻出現代語の単語帳と、常用漢字の書き取りも使えます。",
     "note": "iPhone・iPad / iOS 18.0以降",
-    "headline": "共通テスト国語を、\n本番と同じ紙面で。",
+    "headline": "本番の紙面で、\n解く。",
     "icon": "assets/kokugo-icon.png",
     "screen": "assets/kokugo-screen.png",
     "adImage": "assets/kokugo-ad.jpg",
@@ -374,15 +462,15 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "設問別演習",
-        "評論・小説・古文を、本番と同じ紙面の冊子で解けます。"
+        "評論・小説・古文に加え、資料や表・グラフを読み比べる第3問の実用文も解けます。"
       ],
       [
         "冊子に書き込み",
-        "Apple Pencil または指で書き込めます。"
+        "Apple Pencilまたは指で書き込めます。"
       ],
       [
         "現代語と漢字",
-        "入試頻出現代語998語の単語帳と、常用漢字表2,136字の書き取り。"
+        "入試頻出現代語998語の単語帳と、常用漢字2,136字の書き取りで練習できます。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E5%9B%BD%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6832473283",
@@ -395,15 +483,22 @@ window.IWANT_PROJECTS = [
     "field": "高校国語",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "共通テストの国語を、本番と同じ紙面の冊子で解く。",
+    "appHeadline": "共通テスト国語を、\n本番と同じ紙面で。",
+    "privacy": "https://ottub.github.io/kokugo/privacy-policy.html"
   },
   {
+    "id": "geography",
+    "shelf": 14,
+    "short": "地理",
+    "ch": "地",
     "name": "地理マスター",
     "category": "GEOGRAPHY / IN DEVELOPMENT",
     "label": "11 / GEOGRAPHY",
-    "copy": "共通テストの地理を、資料の型ごとに解く。\n雨温図・散布図・統計表などを、型で練習する。",
+    "copy": "共通テストの地理を、出題される資料の型ごとに練習できます。\n30問の模試も2回分解けます。",
     "note": "App Storeでは未公開",
-    "headline": "共通テスト地理を、\n資料の型から解く。",
+    "headline": "雨温図も統計表も、\n資料の型から解く。",
     "icon": "",
     "screen": "",
     "screenAlt": "",
@@ -427,14 +522,21 @@ window.IWANT_PROJECTS = [
     "field": "高校地理",
     "devText": "共通テスト地理を、\n資料の型から解く。",
     "devNote": "地理マスター / 開発中",
-    "group": "dev"
+    "group": "dev",
+    "privacy": "https://ottub.github.io/geography/privacy.html"
   },
   {
+    "id": "kairan",
+    "shelf": 11,
+    "short": "kairan",
+    "ch": "回",
+    "tone": "black",
+    "accent": "#b0476a",
     "name": "kairan",
     "category": "SOCIAL / PHOTO",
     "label": "12 / PHOTO",
-    "copy": "招待した友だちだけのグループで、1枚の写真を順番にまわす。\n落書きを重ねて、1枚を仕上げる。",
-    "note": "iPhone / iOS 17以降",
+    "copy": "招待した友だちだけのグループで、1枚の写真を順番に飾ります。\n完成したら、だれがどこを描いたかを順に再生して見返せます。",
+    "note": "iPhone / iOS 17.0以降",
     "headline": "写真をまわして、\n落書きを重ねる。",
     "icon": "assets/kairan-icon.png",
     "screen": "assets/kairan-screen.png",
@@ -461,13 +563,21 @@ window.IWANT_PROJECTS = [
     "field": "写真の回覧板",
     "devText": "",
     "devNote": "",
-    "group": "play"
+    "group": "play",
+    "appCopy": "招待した友だちだけのグループで、1枚の写真を順番にまわす。",
+    "privacy": "https://ottub.github.io/kairan/privacy.html"
   },
   {
+    "id": "nihonshi",
+    "shelf": 12,
+    "short": "日本史",
+    "ch": "史",
+    "tone": "white",
+    "accent": "#1f3f78",
     "name": "日本史マスター",
     "category": "HISTORY / LEARNING",
     "label": "13 / HISTORY",
-    "copy": "共通テストの日本史を、本番と同じ紙面の冊子で解く。\n大問1つ分を、1冊ずつ。",
+    "copy": "共通テストの日本史を、本番と同じ紙面の冊子で解けます。\n大問1つ分を、1冊ずつ。",
     "note": "iPhone・iPad / iOS 18.0以降",
     "headline": "共通テスト日本史を、\n大問ごとに解く。",
     "icon": "assets/nihonshi-icon.png",
@@ -498,9 +608,15 @@ window.IWANT_PROJECTS = [
     "field": "高校日本史",
     "devText": "",
     "devNote": "",
-    "group": "learn"
+    "group": "learn",
+    "appCopy": "共通テストの日本史を、本番と同じ紙面の冊子で解く。",
+    "privacy": "https://ottub.github.io/nihonshi/privacy.html"
   },
   {
+    "id": "junior-science",
+    "shelf": 16,
+    "short": "中学理科",
+    "ch": "理",
     "name": "中学理科マスター",
     "category": "SCIENCE / IN DEVELOPMENT",
     "label": "14 / SCIENCE",
@@ -530,15 +646,21 @@ window.IWANT_PROJECTS = [
     "field": "中学理科",
     "devText": "中学理科を、\n読んで、解いて、動かして。",
     "devNote": "中学理科マスター / 開発中",
-    "group": "dev"
+    "group": "dev",
+    "print": "jhs-sci-print",
+    "privacy": "https://ottub.github.io/junior-science/privacy.html"
   },
   {
+    "id": "seikei",
+    "shelf": 15,
+    "short": "政治経済",
+    "ch": "政",
     "name": "政治経済マスター",
     "category": "CIVICS / IN DEVELOPMENT",
     "label": "15 / CIVICS",
-    "copy": "共通テスト「公共，政治・経済」の対策教材。",
+    "copy": "共通テスト「公共，政治・経済」の対策教材です。",
     "note": "App Storeでは未公開",
-    "headline": "共通テストの、\n公共，政治・経済へ。",
+    "headline": "公共，政治・経済の\n共通テストに備える。",
     "icon": "",
     "screen": "",
     "screenAlt": "",
@@ -553,13 +675,18 @@ window.IWANT_PROJECTS = [
     "field": "公共，政治・経済",
     "devText": "共通テストの、\n公共，政治・経済へ。",
     "devNote": "政治経済マスター / 開発中",
-    "group": "dev"
+    "group": "dev",
+    "privacy": ""
   },
   {
+    "id": "kouhitsu",
+    "shelf": 17,
+    "short": "硬筆",
+    "ch": "筆",
     "name": "硬筆のけいこ",
     "category": "HANDWRITING / IN DEVELOPMENT",
     "label": "16 / HANDWRITING",
-    "copy": "Apple Pencilで、硬筆（ペン字）を練習する。\n普段書く字を、少しきれいに。",
+    "copy": "iPadとApple Pencilで、硬筆（ペン字）を練習できます。",
     "note": "iPad / App Storeでは未公開",
     "headline": "普段の字を、\n少しきれいに。",
     "icon": "",
@@ -585,13 +712,20 @@ window.IWANT_PROJECTS = [
     "field": "ペン字",
     "devText": "普段の字を、\n少しきれいに。",
     "devNote": "硬筆のけいこ / 開発中",
-    "group": "dev"
+    "group": "dev",
+    "privacy": ""
   },
   {
+    "id": "tokoshie",
+    "shelf": 13,
+    "short": "トコシエ",
+    "ch": "街",
+    "tone": "black",
+    "accent": "#4d666b",
     "name": "トコシエ",
     "category": "GAME / CITY",
     "label": "17 / CITY",
-    "copy": "日本の街を舞台に、市長として都市を育てる。\n財政と住民の要望を見ながら、街をつくる。",
+    "copy": "日本の街を舞台に、市長として都市を育てます。\n財政と住民の要望を見ながら、街をつくります。",
     "note": "iPhone / iOS 17.0以降",
     "headline": "街を育てる、\n市長になる。",
     "icon": "assets/tokoshie-icon.png",
@@ -622,13 +756,19 @@ window.IWANT_PROJECTS = [
     "field": "都市育成",
     "devText": "",
     "devNote": "",
-    "group": "play"
+    "group": "play",
+    "appCopy": "日本の街を舞台に、市長として都市を育てる。",
+    "privacy": "https://ottub.github.io/tokoshie/privacy.html"
   },
   {
+    "id": "seisho",
+    "shelf": 18,
+    "short": "星章戦記",
+    "ch": "星",
     "name": "星章戦記",
     "category": "GAME / IN DEVELOPMENT",
     "label": "18 / TACTICS",
-    "copy": "騎士たちを率いて戦う、3Dのシミュレーションゲーム。\nマス目の戦場で、仲間を動かして戦う。",
+    "copy": "騎士たちを率いる、3Dのシミュレーションゲームです。\nマス目の戦場で戦い、仲間を育てて進みます。",
     "note": "App Storeでは未公開",
     "headline": "仲間を動かし、\n戦場を進む。",
     "icon": "",
@@ -654,6 +794,7 @@ window.IWANT_PROJECTS = [
     "field": "シミュレーションゲーム",
     "devText": "仲間を動かし、\n戦場を進む。",
     "devNote": "星章戦記 / 開発中",
-    "group": "dev"
+    "group": "dev",
+    "privacy": ""
   }
 ];

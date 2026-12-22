@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build apps.json from the published entries in projects.js."""
+"""Build apps.json from the published entries in projects.js.
+
+appCopy / appHeadline は、アプリの中の紹介欄だけに出す文。無ければ copy の1行目と headline を使う。
+"""
 
 import argparse
 import json
@@ -44,10 +47,10 @@ def build_payload(projects: list[dict]) -> dict:
                 "id": app_id,
                 "name": project["name"],
                 "field": project["field"],
-                "copy": project["copy"].split("\n", 1)[0],
+                "copy": project.get("appCopy") or project["copy"].split("\n", 1)[0],
                 "icon": BASE_URL + project["icon"].lstrip("/"),
                 "url": f"https://apps.apple.com/jp/app/id{app_id}",
-                "headline": project.get("headline", ""),
+                "headline": project.get("appHeadline") or project.get("headline", ""),
                 "screen": BASE_URL + project["screen"].lstrip("/") if project.get("screen") else "",
                 "ad": BASE_URL + project["adImage"].lstrip("/") if project.get("adImage") else "",
             }
