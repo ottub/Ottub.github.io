@@ -20,7 +20,7 @@ const LOOK={
  '古文蔵':['#e8b872','tategaki'],'英語マスター':['#ff9a76','penmanship'],'数極 中学':['#46d6c2','geometry'],'情報マスター':['#6f9cff','bits'],
  'カテキ':['#7fb6ff','calendar'],'国語マスター':['#e6c97a','genko'],'地理マスター':['#ff8a5c','globe'],
  'kairan':['#f0a3b5','penmanship'],'日本史マスター':['#d9a066','tategaki'],'中学理科マスター':['#58c4d9','molecule'],'政治経済マスター':['#b9a2ff','calendar'],
- '硬筆のけいこ':['#e86a5c','genko'],'とこしえ':['#8fd16a','geometry'],'星章戦記':['#ffcf5c','geometry']};
+ '硬筆のけいこ':['#e86a5c','genko'],'トコシエ':['#8fd16a','geometry'],'星章戦記':['#ffcf5c','geometry']};
 const look=name=>LOOK[name]||['#70eda8','math'];
 // images that are a bare screenshot (no device drawn in them) get a device body in CSS
 const RAW=new Set(['物理マスター','英語マスター','情報マスター']);

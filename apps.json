@@ -121,6 +121,28 @@
       "headline": "写真をまわして、\n落書きを重ねる。",
       "screen": "https://ottub.github.io/assets/kairan-screen.png",
       "ad": "https://ottub.github.io/assets/kairan-ad.jpg"
+    },
+    {
+      "id": "6844525507",
+      "name": "日本史マスター",
+      "field": "高校日本史",
+      "copy": "共通テストの日本史を、本番と同じ紙面の冊子で解く。",
+      "icon": "https://ottub.github.io/assets/nihonshi-icon.png",
+      "url": "https://apps.apple.com/jp/app/id6844525507",
+      "headline": "共通テスト日本史を、\n大問ごとに解く。",
+      "screen": "https://ottub.github.io/assets/nihonshi-screen.png",
+      "ad": "https://ottub.github.io/assets/nihonshi-ad.jpg"
+    },
+    {
+      "id": "6843297765",
+      "name": "トコシエ",
+      "field": "都市育成",
+      "copy": "日本の街を舞台に、市長として都市を育てる。",
+      "icon": "https://ottub.github.io/assets/tokoshie-icon.png",
+      "url": "https://apps.apple.com/jp/app/id6843297765",
+      "headline": "街を育てる、\n市長になる。",
+      "screen": "https://ottub.github.io/assets/tokoshie-screen.png",
+      "ad": "https://ottub.github.io/assets/tokoshie-ad.jpg"
     }
   ]
 }

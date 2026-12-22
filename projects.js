@@ -465,31 +465,40 @@ window.IWANT_PROJECTS = [
   },
   {
     "name": "日本史マスター",
-    "category": "HISTORY / IN DEVELOPMENT",
+    "category": "HISTORY / LEARNING",
     "label": "13 / HISTORY",
     "copy": "共通テストの日本史を、本番と同じ紙面の冊子で解く。\n大問1つ分を、1冊ずつ。",
-    "note": "App Storeでは未公開",
+    "note": "iPhone・iPad / iOS 18.0以降",
     "headline": "共通テスト日本史を、\n大問ごとに解く。",
-    "icon": "",
-    "screen": "",
-    "screenAlt": "",
-    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "icon": "assets/nihonshi-icon.png",
+    "screen": "assets/nihonshi-screen.png",
+    "adImage": "assets/nihonshi-ad.jpg",
+    "screenAlt": "日本史マスターの掲載用画像。大問別演習・模試・記録・単語集・年代表の入口が並ぶホーム画面。",
+    "screenNote": "App Store掲載画像 / ホーム画面",
     "features": [
       [
         "大問別演習",
-        "本番の大問1つ分（5問15点）を、1冊ずつ解けます。"
+        "全16冊。本番の大問1つ分（5問15点）を、1冊ずつ解けます。"
+      ],
+      [
+        "通し模試",
+        "第1問から第6問まで、33問・100点を通して解けます。"
+      ],
+      [
+        "単語集と年代表",
+        "重要語3,195語の単語集と、1,023項目の年代表で確かめられます。"
       ]
     ],
-    "url": "",
-    "support": "",
-    "version": "IN DEVELOPMENT",
-    "state": "開発中",
-    "price": "開発中のため、内容は変更される場合があります。",
+    "url": "https://apps.apple.com/jp/app/%E6%97%A5%E6%9C%AC%E5%8F%B2%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC-%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E5%AF%BE%E7%AD%96/id6844525507",
+    "support": "https://ottub.github.io/nihonshi/support.html",
+    "version": "v1.0",
+    "state": "App Storeで公開中",
+    "price": "無料 / 広告・アプリ内課金なし",
     "kind": "学ぶ",
     "field": "高校日本史",
-    "devText": "共通テスト日本史を、\n大問ごとに解く。",
-    "devNote": "日本史マスター / 開発中",
-    "group": "dev"
+    "devText": "",
+    "devNote": "",
+    "group": "learn"
   },
   {
     "name": "中学理科マスター",
@@ -579,36 +588,41 @@ window.IWANT_PROJECTS = [
     "group": "dev"
   },
   {
-    "name": "とこしえ",
-    "category": "GAME / IN DEVELOPMENT",
+    "name": "トコシエ",
+    "category": "GAME / CITY",
     "label": "17 / CITY",
     "copy": "日本の街を舞台に、市長として都市を育てる。\n財政と住民の要望を見ながら、街をつくる。",
-    "note": "App Storeでは未公開",
+    "note": "iPhone / iOS 17.0以降",
     "headline": "街を育てる、\n市長になる。",
-    "icon": "",
-    "screen": "",
-    "screenAlt": "",
-    "screenNote": "開発中 / 実際のアプリ画面ではありません",
+    "icon": "assets/tokoshie-icon.png",
+    "screen": "assets/tokoshie-screen.png",
+    "adImage": "assets/tokoshie-ad.jpg",
+    "screenAlt": "トコシエの掲載用画像。高層ビルが並ぶ2025年の渋谷を、立体の地図で育てる画面。",
+    "screenNote": "App Store掲載画像 / 渋谷の街",
     "features": [
       [
         "舞台を選ぶ",
-        "夕張・広島・長野など、5つの都市から選べます。"
+        "広島・堅田・長野・夕張・渋谷の、5つの街から選べます。"
+      ],
+      [
+        "立体の地図",
+        "道路や線路を引き、住宅地・商業地・工業地と施設を置いて街を広げます。"
       ],
       [
         "年表と図鑑",
         "街の歩みと建物を、年表と図鑑で振り返れます。"
       ]
     ],
-    "url": "",
-    "support": "",
-    "version": "IN DEVELOPMENT",
-    "state": "開発中",
-    "price": "開発中のため、内容は変更される場合があります。",
+    "url": "https://apps.apple.com/jp/app/%E3%83%88%E3%82%B3%E3%82%B7%E3%82%A8/id6843297765",
+    "support": "https://ottub.github.io/tokoshie/support.html",
+    "version": "v1.0.0",
+    "state": "App Storeで公開中",
+    "price": "無料・広告あり / アプリ内課金あり（トコシエ 完全版 買い切り500円）",
     "kind": "遊ぶ",
     "field": "都市育成",
-    "devText": "街を育てる、\n市長になる。",
-    "devNote": "とこしえ / 開発中",
-    "group": "dev"
+    "devText": "",
+    "devNote": "",
+    "group": "play"
   },
   {
     "name": "星章戦記",
