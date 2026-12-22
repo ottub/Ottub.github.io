@@ -6,7 +6,7 @@ window.IWANT_PROJECTS = [
     "category": "MATHEMATICS / LEARNING",
     "label": "01 / MATHEMATICS",
     "copy": "高校数学を、単元ごとの演習と「極位戦」で。\n解いた分だけ、力になる。",
-    "note": "iPhone・iPad / iOS 17.0以降",
+    "note": "iPhone・iPad / iOS 26.0以降",
     "headline": "解く。競う。\n数学が、面白くなる。",
     "icon": "assets/sugoku-icon.png",
     "screen": "assets/sugoku-screen.png",
@@ -59,7 +59,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "問題から理解へ",
-        "全1,045問に解説つき。定期テスト対策と共通テスト対策を切り替えられます。"
+        "全1,670問に解説つき。定期テスト対策と共通テスト対策を切り替えられます。"
       ],
       [
         "動かして納得",
@@ -75,7 +75,7 @@ window.IWANT_PROJECTS = [
     "page": "apps/butsuri/",
     "version": "v2.7.0",
     "state": "App Storeで公開中",
-    "price": "無料 / 広告・アプリ内課金なし",
+    "price": "無料 / アプリ内課金あり（物理マスター Pro 買い切り500円）・広告なし",
     "kind": "学ぶ",
     "field": "高校物理",
     "devText": "",
@@ -101,7 +101,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "解いて身につける",
-        "全2,936問。教科書レベルと共通テストレベルを切り替えて練習できます。"
+        "全2,990問。教科書レベルと共通テストレベルを切り替えて練習できます。"
       ],
       [
         "続ける仕組み",
@@ -143,7 +143,7 @@ window.IWANT_PROJECTS = [
       ],
       [
         "生物基礎と生物",
-        "全1,518問。生物基礎と生物を切り替えて演習できます。"
+        "全2,554問。生物基礎と生物を切り替えて演習できます。"
       ],
       [
         "実験室で試す",
@@ -216,7 +216,7 @@ window.IWANT_PROJECTS = [
     "features": [
       [
         "単語を覚える",
-        "CEFR-J A1〜B1の4,447語と、イディオム300件。"
+        "CEFR-J A1〜B2の5,047語と、イディオム390件。"
       ],
       [
         "文法を学ぶ",
@@ -382,7 +382,7 @@ window.IWANT_PROJECTS = [
       ],
       [
         "現代語と漢字",
-        "入試頻出現代語543語の単語帳と、常用漢字表2,136字の書き取り。"
+        "入試頻出現代語998語の単語帳と、常用漢字表2,136字の書き取り。"
       ]
     ],
     "url": "https://apps.apple.com/jp/app/%E5%9B%BD%E8%AA%9E%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6832473283",
