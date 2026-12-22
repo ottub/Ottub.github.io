@@ -25,16 +25,16 @@ ${[-1,1].map(d=>{const q=near(p,d);return `<a class="side ${d<0?'l':'r'} ${q.liv
 <nav class="mini" aria-label="ほかのアプリ"><a class="listall" href="#shelf">本棚へ</a><div>${ORDER.map(q=>`<a class="${q.live?'':'blank'}" href="#${q.id}" data-hero="${q.id}" style="${vars(q)}" ${q===p?'aria-current="page"':''} aria-label="${q.name}"><span>${q.short}</span></a>`).join('')}</div></nav>`;
 
 const TITLE=document.title,PART=['prints','updates','song','about','support'];
-const spot={get home(){return+store.get('top-y')||0},set home(y){store.set('top-y',y)}};let state=null;
-const parse=()=>{const h=decodeURIComponent(location.hash.slice(1));return byId[h]?{v:'app',id:h}:{v:'home',id:'',part:PART.includes(h)?h:''}};
+const spot={get home(){return+store.get('top-y')||0},set home(y){store.set('top-y',y)}};let state=null,turn=0;
+const parse=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}return Object.hasOwn(byId,h)?{v:'app',id:h}:{v:'home',id:'',part:PART.includes(h)?h:''}};
 const jumpTo=(y,s)=>scrollTo({top:y,behavior:s&&moving()?'smooth':'instant'});
 const to=(el,s=true)=>el&&jumpTo(el.getBoundingClientRect().top+scrollY-$('.top').offsetHeight,s);
-function route(){const next=parse(),prev=state;
+function route(){const next=parse(),prev=state,mine=++turn;
  if(prev&&prev.v==='home'){spot.home=scrollY;if(next.v==='home'){state=next;next.part?to($('#'+next.part)):jumpTo(0,true);return}}
  const back=!prev&&/reload|back_forward/.test((performance.getEntriesByType('navigation')[0]||{}).type);
  const hero=next.id||(prev&&prev.id),mark=()=>{const e=hero&&$(`[data-hero="${hero}"]`,root);if(e)e.style.viewTransitionName='hero';return e};
- const paint=()=>{state=next;root.innerHTML=next.id?app(byId[next.id]):home();breaks(root);
-  if(next.part&&!back)to($('#'+next.part),false);else jumpTo(!next.id&&(prev||back)?spot.home:0);
+ const paint=()=>{if(mine!==turn)return;state=next;root.innerHTML=next.id?app(byId[next.id]):home();breaks(root);
+  if(next.part&&!(back&&store.get('top-y')))to($('#'+next.part),false);else jumpTo(!next.id&&(prev||back)?spot.home:0);
   const c=$('.mini [aria-current]');if(c){const b=c.parentElement;b.scrollLeft=c.offsetLeft-b.offsetLeft-b.clientWidth/2+c.offsetWidth/2}
   $$('.mini a').forEach(a=>a.dataset.hero===next.id&&a.removeAttribute('data-hero'));
   $$('p',root).forEach(e=>e.childNodes.forEach(n=>{if(n.nodeType===3)n.data=n.data.replace(/マスター Pro (?=買)/g,'マスター\u00a0Pro\u00a0').replace(/(化学|基礎) (?=第\d)/g,'$1\u00a0')}));
@@ -48,7 +48,7 @@ document.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return
  if('play' in t.dataset){e.preventDefault();const v=document.createElement('video');Object.assign(v,{src:t.getAttribute('href'),poster:'assets/q-lyric-poster.jpg',controls:true,autoplay:true,playsInline:true,width:1280,height:720});v.setAttribute('aria-label','数極のイメージソング「Q」のリリックビデオ');t.replaceWith(v);v.focus();return}
  if(state.v==='home'){e.preventDefault();'top' in t.dataset?jumpTo(0,true):to($('#'+t.dataset.to))}
  else if('top' in t.dataset)spot.home=0});
-addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||state.v!=='app'||e.metaKey||e.ctrlKey||e.altKey)return;location.hash=near(byId[state.id],d).id});
+addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];const now=parse();if(!d||now.v!=='app'||e.metaKey||e.ctrlKey||e.altKey)return;location.hash=near(byId[now.id],d).id});
 let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('.mini,.cards')||e.touches.length>1?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 addEventListener('touchend',e=>{if(!tx||state.v!=='app')return;const x=e.changedTouches[0].clientX-tx[0],y=e.changedTouches[0].clientY-tx[1];if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))location.hash=near(byId[state.id],x<0?1:-1).id},{passive:true});
 history.scrollRestoration='manual';route();

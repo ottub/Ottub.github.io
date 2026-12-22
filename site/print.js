@@ -65,7 +65,7 @@ if(typeof COURSES!=='undefined'){
 
 /* 1枚ずつ */
 else{
- const q=new URLSearchParams(location.search),k=WORD[q.get('k')]?q.get('k'):'problems',o=k==='problems'?'answers':'problems',id=q.get('id');
+ const q=new URLSearchParams(location.search),k=q.get('k')==='answers'?'answers':'problems',o=k==='problems'?'answers':'problems',id=q.get('id');
  const FLAT=IDS.flatMap(i=>{const l=LEC[i];const parts=l.p.map((p,n)=>({l,id:p.id,t:p.t,n})),sum={l,id:l.id,t:'まとめ',n:-1};return S.sumFirst?[sum,...parts]:[...parts,sum]});
  const x=FLAT.find(y=>y.id===id);
  if(!x){root.innerHTML=`${head()}<main class="p-view"><div class="v-head" style="grid-column:1/-1"><a class="v-back" href="./">一覧へ戻る</a><p>プリントが見つかりませんでした。一覧から選び直してください。</p></div></main>${foot()}`;breaks(root)}
