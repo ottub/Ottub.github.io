@@ -383,7 +383,7 @@ window.IWANT_PROJECTS = [
     "url": "https://apps.apple.com/jp/app/%E6%83%85%E5%A0%B1%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6818530141",
     "support": "https://ottub.github.io/informatics/support.html",
     "page": "apps/joho/",
-    "version": "v1.3.1",
+    "version": "v1.3.2",
     "state": "App Storeで公開中",
     "price": "無料・広告あり / アプリ内課金あり（有料版・買い切り）",
     "kind": "学ぶ",
