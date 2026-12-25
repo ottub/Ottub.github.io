@@ -22,7 +22,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nl=s=>s.replace(/
 const ext='target="_blank" rel="noopener noreferrer"';
 const TONE={black:['#0b0b0b','#ffffff'],white:['#ffffff','#0b0b0b'],gray:['#d4d5d3','#0b0b0b']};
 const vars=p=>{const[bg,ink]=TONE[p.tone]||TONE.white;return`--n:${p.name.length};--bg:${bg};--ink:${ink};--ac:${p.accent||'#0b0b0b'};--w:700;--face:'Zen Old Mincho',sans-serif`};
-const icon=(p,c='')=>p.live?`<img class="icon ${c}" src="${IMG}${p.id}-icon.webp" alt="" width="192" height="192">`:'';
+const icon=(p,c='')=>p.live&&p.icon?`<img class="icon ${c}" src="${IMG}${p.id}-icon.webp" alt="" width="192" height="192">`:'';
 const printHref=()=>{const d=store.get('print-last');return BASE+(SUBJECTS.some(s=>s.dir===d)?d:'sugoku-print')+'/'};
 const head=()=>`<header class="top"><a class="brand" href="${BASE||'#shelf'}" data-top>i want</a><nav aria-label="メニュー"><a href="${BASE}#shelf" data-to="shelf">本棚</a><a href="${printHref()}">学習プリント</a><a href="${BASE}#updates" data-to="updates">更新情報</a><a href="${BASE}#support" data-to="support">サポート</a></nav></header>`;
 const foot=()=>`<footer><div class="wrap"><a class="brand" href="${BASE||'#shelf'}" data-top>i want</a><p>好奇心を、動く体験に。</p><nav><a href="https://www.instagram.com/iwant_develop" ${ext}>Instagram</a><a href="https://www.threads.com/@iwant_develop" ${ext}>Threads</a><button type="button" id="motion">${still?'画面の動きを再開する':'画面の動きを止める'}</button></nav><small>© 2026 i want</small></div></footer>`;

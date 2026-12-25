@@ -84,8 +84,8 @@ else{
  <nav class="v-next" aria-label="前後のプリント">${go(all[n-1],'前のプリント')}${go(all[n+1],'次のプリント')}</nav></main>${foot()}`;
  breaks(root);document.title=`${name}｜${S.title}`;
  const c=$('.v-mates [aria-current]');if(c&&innerWidth<=900)c.parentElement.scrollLeft=c.offsetLeft-40;
- const ad=$('.v-ad');let i=Math.max(0,LIVE.findIndex(a=>a.id===(SUB.app==='junior-science'?'junior':SUB.app))),hold=false;
- const show=()=>{const p=LIVE[i%LIVE.length];ad.innerHTML=`<a href="../#${p.id}"><img src="${IMG}${p.id}-screen.webp" alt="" width="600" height="1298"><span>${icon(p)}<b>${p.name}</b><span>${nl(p.headline)}</span></span></a>`;breaks(ad)};show();
+ const ad=$('.v-ad'),ADS=LIVE.filter(p=>p.screen);let i=Math.max(0,ADS.findIndex(a=>a.id===(SUB.app==='junior-science'?'junior':SUB.app))),hold=false;
+ const show=()=>{const p=ADS[i%ADS.length];ad.innerHTML=`<a href="../#${p.id}"><img src="${IMG}${p.id}-screen.webp" alt="" width="600" height="1298"><span>${icon(p)}<b>${p.name}</b><span>${nl(p.headline)}</span></span></a>`;breaks(ad)};show();
  ad.onmouseenter=ad.onfocusin=()=>hold=true;ad.onmouseleave=ad.onfocusout=()=>hold=false;
  setInterval(()=>{if(hold||document.hidden||!moving())return;i++;show()},8000);
  }
