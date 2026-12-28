@@ -89,7 +89,7 @@ window.IWANT_PROJECTS = [
     "url": "https://apps.apple.com/jp/app/%E7%89%A9%E7%90%86%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6796362607",
     "support": "https://ottub.github.io/physics/support.html",
     "page": "apps/butsuri/",
-    "version": "v2.7.0",
+    "version": "v2.7.1",
     "state": "App Storeで公開中",
     "price": "無料 / アプリ内課金あり（物理マスター Pro 買い切り500円）・広告なし",
     "kind": "学ぶ",
